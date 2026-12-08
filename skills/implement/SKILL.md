@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Sizes the work first: small is built here, medium to large is sent to the advisor (ask-advisor → Cursor). States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -25,6 +25,25 @@ The build side of plan → build: the decisions are settled and the next move is
 - Only when there is no caller to return to and the question is how the work should be *shaped*, reach for a planning pass yourself, and say which and why.
 
 **A build step with a skill of its own runs through that skill** — tests for new behavior, a bug that doesn't yield at first look, UI or visual work, a new boundary or module reshape, a review, a merge conflict, a prototype, docs research, a step only a person can take. **Read skill `build-steps` before such a step**: it maps each to its skill, says what proof is still owed, and holds the install commands and fallbacks. That skill supplies the how; this walk still decides what has to be proven (Kind, §3). Check each one this change needs is there before §1; missing → say so at once, do its step from this walk, and say so in §8.
+
+## Size gate — before the goal, before any edit
+
+The user's split (`~/.claude/CLAUDE.md` › Working rules 4g, 10; the user 2026-11-24, 2026-11-28, and 2026-12-08 after
+sessions built medium work themselves: "ทำไมตอน implementation ไม่ใช้ที่เลือกไว้?" → "เพิ่มเลย"). Say the call in
+one line before anything else: "ขนาด: เล็ก → ทำที่นี่ (<why>)" or "ขนาด: กลาง/ใหญ่ → advisor (<why>)".
+
+- **Small → build here, through this walk**: every decision made, the files and exact change known (about 1–3 files
+  in one repo), no migration, no money / security / user-data logic, no new design or UX choice, no boundary or module
+  reshape.
+- **Medium to large, or unsure → don't edit; send it to the advisor with skill `ask-advisor`** (Ask: work): several
+  files or layers, a migration, money / security / user data, a design question, a cause not yet found, tests to plan,
+  or items that build on each other. The advisor slices it and sends it to Cursor. Then stop this piece: one owner per
+  piece of work.
+- **Skip the gate** when the caller is the advisor or the brief comes from it (a worker session, a Cursor slice), when
+  this session is the advisor and the work is small, or when the user said in this conversation to build it here.
+- Advisor unreachable (`ask-advisor` can neither find nor start it) → build here through this walk and say so in §8.
+- In a run-to-the-end list (§10), a medium-to-large item goes to the advisor and the run goes on with the next item; it
+  is listed in the end-of-run report.
 
 ## Goal and tier — before the first edit
 

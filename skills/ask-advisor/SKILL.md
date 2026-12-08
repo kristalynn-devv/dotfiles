@@ -26,7 +26,8 @@ and merges what they return.
    `~/WORK/advisor` and which is not archived. Found → `SendMessage` with `to` = its `local_…` id.
 2. None → start it: `start_session` with `initiation: "user_asked"` (the engineer's word, or this skill's standing
    rule, sent it there), `context: "fresh"`, `cwd: "~/WORK/advisor"` (absolute path), `use_worktree: false`,
-   `title: "advisor"`, the message below as its brief, prefixed with "Load skill advisor first." Before the call: a bold
+   `title: "advisor"`, `model` and `effort` unset (the advisor is a main session and keeps the user's pick,
+   `~/.claude/CLAUDE.md` › Working rules 4h), the message below as its brief, prefixed with "Load skill advisor first." Before the call: a bold
    title line and one sentence.
 3. The message, in this shape:
 

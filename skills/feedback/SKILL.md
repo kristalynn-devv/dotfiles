@@ -53,8 +53,8 @@ One table, in the advisor only (not yet in HANDOFF), one row per item number as 
 - Small items → built in the advisor, one stream at a time (advisor §1a).
 - Medium to large → Cursor, sliced by the advisor: each stream cut into slices, one `cursor-dispatch` per
   slice; streams on separate files may dispatch at once (advisor §1a).
-- Cursor unavailable → one fresh worker session per stream (`start_session`, `context: "fresh"`, worktree), started
-  together; sidebar group = the batch, e.g. «week3 feedback» or «บัญชี feedback 20 พ.ย.».
+- Cursor unavailable → one fresh worker session per stream (`start_session`, `context: "fresh"`, worktree, Opus
+  high per advisor §2), started together; sidebar group = the batch, e.g. «week3 feedback» or «บัญชี feedback 20 พ.ย.».
 - Every Cursor brief (cursor-dispatch §2) and session brief (advisor template) adds:
   - `Feedback verbatim: .scratch/<…>/feedback.md, ข้อ <n…>` (the worker reads the user's own words, not only the
     summary), plus which items are a sibling's so it leaves them alone.

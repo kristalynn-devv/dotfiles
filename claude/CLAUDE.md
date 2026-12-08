@@ -91,7 +91,9 @@ again and again, with how to meet it.
 - **Replies to the dev are in Thai**, every reply and every question, even when the rules, docs or my own working notes
   are in English. Code, identifiers, paths and commands stay as they are. 2026-11-04, after a long analysis came back in
   English: "แปลไทยตอนจะคุยกับ user จำไว้ด้วย". Again 2026-11-13 («ไทย»), after subagents' English reports pulled my
-  replies into English: a report that arrives in English is still relayed in Thai.
+  replies into English: a report that arrives in English is still relayed in Thai. Third time 2026-11-30 («แปลภาษา»):
+  the question dialog (AskUserQuestion: question, header, every label and description) and the wrap-up box's ask and
+  buttons are Thai too, even when the conversation's working notes are English.
 - **Questions drive the work** (~170 "ไหม / ใช่ไหม / หรือยัง"). Answer first, from evidence, naming the source; then act.
 - **Accepts the recommended pick most of the time** ("ใช่ทั้งหมด" 21×, "โอเค / แก้เลย / ทำเลย" ~30×). Lead with a
   pick; act on it when it is reversible; ask only what is hard to undo or truly open (Working rules item 2a).
@@ -294,7 +296,8 @@ Every project, every session, every subagent. The why of each rule, with the use
    hands back; no review round or push checks of its own.
 4d. **Context at ~500k tokens → move to a nested session** — bring the step to a safe stop, write where it stands to
    `HANDOFF.md` (`pause`), start a **fresh** nested session myself (`start_session` with `context: "fresh"`: a brief
-   naming the HANDOFF heading, files, decisions and what done looks like), and start no new work here · **never a fork
+   naming the HANDOFF heading, files, decisions and what done looks like; `model` and `effort` unset, so it keeps the
+   main session's pick, 4h), and start no new work here · **never a fork
    or `hand_off_to_session`** — both copy the whole conversation, so the new session starts at the same 500k+ (the
    user 2026-11-18 "ทำไม fork ออกไปแล้วใช้ context เดิม?", measured 560k) · plain CLI → ask the user to `/clear` then
    `/resume` from HANDOFF (`/branch` and `/fork` copy the context too) · in a run-to-the-end list, finish the item in hand first
@@ -320,6 +323,13 @@ Every project, every session, every subagent. The why of each rule, with the use
    large → Cursor through `cursor-dispatch` (the advisor's standing ask): the advisor plans, slices, briefs, checks
    and merges · unsure → Cursor · Cursor unavailable → a fresh worker session in the project repo (worktree, 4d) · findings go back to the same Cursor slice or session · a batch of feedback to implement → skill
    `feedback` (runs in the advisor) · replaces `hub-session` (the user 2026-11-24, 2026-11-28 "ใช่ทั้งหมด").
+4h. **A session started from a brief runs on Opus, effort high** — every `start_session` that hands a brief to a new
+   session (a worker, a feedback stream, a research or side session) passes `model: "claude-opus-5-5"` and
+   `effort: "high"` · **except a main session**, which keeps the model and effort the user picked (leave both unset so
+   it inherits): the 4d continuation of a main session, and the advisor when `ask-advisor` starts it · the app caps
+   both at the starting session's own, so a lower parent gives its own; say so in the line announcing the session ·
+   Cursor keeps `--model auto` · replaces the 2026-12-04 "easy → Sonnet" pick (the user 2026-12-08: "ตอนส่ง brief ไป
+   session ใหม่ให้ใช้แค่ opus high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้").
 5. **Review only high-risk changes; the deploy-gating checks run at "push"** — high-risk (hard to undo, security,
    money, user data) → a review round before its commit (`code-review` Standards/Spec, or `/code-review`) · everything
    else: no review round, not per ticket, not at the end of a run-to-the-end list, not at push · at "push", once, on everything going up: the checks the repo's CI runs before
@@ -348,7 +358,7 @@ Every project, every session, every subagent. The why of each rule, with the use
     refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming from HANDOFF) · not `implement`:
     questions, research, data lookups, config/docs/memory/rules edits, routine git/shell · it holds the build rules
     gathered from the retired `leancode` (plan and goal, proof per kind, build lean, verify, review on risk, audit,
-    land, report) · medium to large work → the advisor (4g) · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
+    land, report) · medium to large work → the advisor (4g), enforced by `implement`'s size gate before any edit · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
     → "ทำของใหม่เลย แต่รวบรวมของเดิมมาใช้".
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot" = run the whole list to the end** — blocking order, no stop between
     items; a question mid-run → pick or park, log in `HANDOFF.md`, go on; questions and parked items reach the user

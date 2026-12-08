@@ -154,7 +154,14 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
    advisor: its own repo `~/WORK/advisor` holding every project's wiki, project sessions consult it (`ask-advisor`),
    it sends work to workers and checks and merges (the user's sketch "advisor codebase จะเก็บพวก memory wiki ต่างๆ
    ของโปรเจค … ส่ง worker ทำงาน เช่น claude, cursor (รับมาจาก advisor)", then "ใช่ทั้งหมด" to: own repo, central
-   wiki, advisor checks, `hub-session` renamed `advisor`)
+   wiki, advisor checks, `hub-session` renamed `advisor`); 2026-12-08 the split moved into skill `implement` as a size
+   gate before any edit, after project sessions built medium work themselves (the user: "ทำไมตอน implementation
+   ไม่ใช้ที่เลือกไว้?" → "เพิ่มเลย")
+4h. **A session started from a brief runs on Opus, effort high** — 2026-11-28 workers were to pick "auto" ("ตอน
+   implement ของ worker ให้เลือก อัตโนมัติ"; Claude sessions have no auto, so they inherited the parent's model);
+   2026-12-04 easy work → Sonnet ("งานง่ายใช้ Sonnet"); 2026-12-08 replaced by Opus high for every briefed session,
+   main sessions (4d continuation, the advisor) keeping the user's pick ("ตอนส่ง brief ไป session ใหม่ให้ใช้แค่ opus
+   high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้")
 5. **Review only high-risk changes; the full test suite runs at "push"** — as `leancode` tunables:
    **`review.when: risky only`** and **`autopilot.review: by risk`** (leancode 5.12.0+) · a high-risk change (hard to
    undo, or touching security, money or user data) gets its review round before its commit — leancode's round plus the

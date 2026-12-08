@@ -97,16 +97,13 @@ session with `SendMessage` (its `local_…` id), not to a new one.
 - The advisor sits in its own repo, so every worker is pointed at the project: `cwd` = the project's repo path from
   `projects.md` (absolute), and every Cursor worktree is cut in that repo (`git -C <repo> worktree add …`). The
   engineer named these folders by approving this workflow (2026-11-28); the app may still ask to trust a folder once.
-- Model, every worker (the user 2026-11-28: "ตอน implement ของ worker ให้เลือก อัตโนมัติ"): Cursor → `--model auto`
-  (cursor-dispatch). A Claude worker session has no "auto": `start_session` without `model` inherits the advisor's own
-  model, `model` can only name the same or a cheaper one (a higher one is ignored), and a fork always inherits.
-  Checked 2026-12-04 after the user asked why spawned sessions ran on the parent's model. The pick (the user
-  2026-12-04: "งานง่ายใช้ Sonnet"):
-  - **Easy → `model: "claude-sonnet-5-5"`**: read-only work (research, reading code or data), or a mechanical slice
-    whose brief gives the exact files and change, with no design or UX choice, no migration, no money / security /
-    user-data logic and no boundary reshape.
-  - **Everything else → leave `model` unset** (= the advisor's model). Unsure → unset.
-  - The user names a model → use that one. Say the pick in the line announcing the session ("→ Sonnet (ง่าย: <why>)").
+- Model, every worker: Cursor → `--model auto` (cursor-dispatch; the user 2026-11-28). **Every Claude worker session
+  → `model: "claude-opus-5-5"`, `effort: "high"`** (`~/.claude/CLAUDE.md` › Working rules 4h; the user 2026-12-08:
+  "ตอนส่ง brief ไป session ใหม่ให้ใช้แค่ opus high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้", replacing the
+  2026-12-04 "easy → Sonnet" pick). The app caps both at the advisor's own (a higher value is ignored; a fork always
+  inherits), so an advisor on a lower model or effort gives its own: say so. The advisor's own 4d continuation is a
+  main session: `model` and `effort` unset. The user names a model → use that one. Say it in the line announcing the
+  session ("→ Opus high").
 - `source_branch` = the `base` column of `projects.md`; "repo rules" there → the repo's coding base branch as its memory or CLAUDE.md names it (tlt-ops: `features/toll`, the
   user 2026-11-24), else the dev branch. The brief tells the worker to merge `--no-ff` into that branch when done, then
   remove its own worktree and return to that branch, as the repo's memory says.
