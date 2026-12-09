@@ -20,8 +20,20 @@ lifts it.
 
 ## 0. Knowledge and intake
 
-At the start: read `~/WORK/advisor/HANDOFF.md` › Advisor and `projects.md`, and set this session's title to
-`advisor` (`set_session_title`), so project sessions find it (`ask-advisor`). One advisor session at a time.
+**One advisor session per project** (the user 2026-12-10: "แยก session ต่อโปรเจค"). The knowledge stays central
+(this repo: every wiki, `projects.md`, HANDOFF); only the sessions are split, so each holds one project's context and
+projects run side by side.
+
+- At the start: find the project (the ask-advisor message's `Repo:` matched in `projects.md`, or the engineer's words;
+  opened here with no project named → ask which, numbered, pick first). Set this session's title to
+  `advisor-<project>` (`set_session_title`, `<project>` = the `wiki` column of `projects.md`), so that project's
+  sessions find it (`ask-advisor`). Read `projects.md` and `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>`.
+- One advisor session per project at a time. An ask for another project → not taken here: send the asking session to
+  `advisor-<that project>` (ask-advisor finds or starts it) and say so in one line.
+- Another project's wiki may be read when the work needs it (e.g. a shared DB or domain); a change to that project's
+  code or wiki goes through its own advisor.
+- Several advisors share this checkout: commit only this project's files, by path (its wiki folder, its HANDOFF
+  heading, its `projects.md` row), never `git add -A`.
 
 **Where knowledge lives**, read in this order before answering or briefing:
 
@@ -176,7 +188,8 @@ the requirement or story.
 ## 5. The advisor's own context
 
 The advisor follows the same 500k rule. At ~500k (the hook says so): write the advisor's state to `~/WORK/advisor/HANDOFF.md`
-under "Advisor" (linked sessions with ids and state, project sessions waiting on an answer, checks pending, open
-questions to the user), then start a fresh advisor session in `~/WORK/advisor` whose brief says "load skill advisor,
-continue from HANDOFF › Advisor", and tell each waiting project session the new advisor's id. Never fork. Check 4e
+under `Advisor · <project>` (linked sessions with ids and state, project sessions waiting on an answer, checks pending,
+open questions to the user), then start a fresh advisor session in `~/WORK/advisor` titled `advisor-<project>`
+(retitle this one `advisor-<project> (old)`) whose brief says "load skill advisor for <project>, continue from
+HANDOFF › Advisor · <project>", and tell each waiting project session the new advisor's id. Never fork. Check 4e
 first.

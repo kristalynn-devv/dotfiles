@@ -317,7 +317,8 @@ Every project, every session, every subagent. The why of each rule, with the use
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
 4g. **The advisor → skill `advisor`; a project session reaches it through skill `ask-advisor`** — the advisor lives
-   in its own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF) · it
+   in its own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one
+   advisor session per project, titled `advisor-<project>` (the user 2026-12-10 "แยก session ต่อโปรเจค") · it
    answers from the wiki, claude-mem and the repo, researches what is unknown and files it in the wiki · work is sized
    first: small, simple → built directly (in the project session, or in the advisor when asked there) · medium to
    large → Cursor through `cursor-dispatch` (the advisor's standing ask): the advisor plans, slices, briefs, checks

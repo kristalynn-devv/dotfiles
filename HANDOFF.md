@@ -33,7 +33,8 @@ What is in use:
 - **Advisor workflow** [user, 2026-11-28]: engineer in a project session → `ask-advisor` → the advisor session in
   `~/WORK/advisor` (skill `advisor`, which replaced `hub-session`) answers from the wiki, claude-mem and the repo,
   researches, sends medium to large work to Cursor or worker sessions, checks and merges. Wikis are central
-  (`llm-wiki`).
+  (`llm-wiki`). One advisor session per project, `advisor-<project>`, knowledge still central [user, 2026-12-10: "แยก
+  session ต่อโปรเจค"].
 - **claude-mem** [user, 2026-11-26]: provider `claude` (the user's own plan, no cmem.ai account), cloud sync off,
   telemetry off, native auto-memory kept. Its worker needs a `claude` CLI: `~/.local/bin/claude` is a wrapper that runs
   the newest binary bundled with the Claude desktop app; `~/.claude-mem/settings.json` `CLAUDE_CODE_PATH` points at it.

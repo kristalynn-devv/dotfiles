@@ -22,12 +22,15 @@ and merges what they return.
 
 ## Sending
 
-1. Find the advisor: `mcp__ccd_session_mgmt__list_sessions` and look for a session titled `advisor` whose folder is
-   `~/WORK/advisor` and which is not archived. Found → `SendMessage` with `to` = its `local_…` id.
+1. Find this project's advisor (one advisor session per project, the user 2026-12-10: "แยก session ต่อโปรเจค"):
+   `<project>` = the `wiki` column of this repo's row in `~/WORK/advisor/projects.md` (no row → the repo folder name
+   in kebab-case; the advisor adds the row). `mcp__ccd_session_mgmt__list_sessions` and look for a session titled
+   `advisor-<project>` whose folder is `~/WORK/advisor` and which is not archived. Found → `SendMessage` with `to` =
+   its `local_…` id. A session titled only `advisor` is not this project's advisor.
 2. None → start it: `start_session` with `initiation: "user_asked"` (the engineer's word, or this skill's standing
    rule, sent it there), `context: "fresh"`, `cwd: "~/WORK/advisor"` (absolute path), `use_worktree: false`,
-   `title: "advisor"`, `model` and `effort` unset (the advisor is a main session and keeps the user's pick,
-   `~/.claude/CLAUDE.md` › Working rules 4h), the message below as its brief, prefixed with "Load skill advisor first." Before the call: a bold
+   `title: "advisor-<project>"`, `model` and `effort` unset (the advisor is a main session and keeps the user's pick,
+   `~/.claude/CLAUDE.md` › Working rules 4h), the message below as its brief, prefixed with "Load skill advisor first; you are the advisor for <project>." Before the call: a bold
    title line and one sentence.
 3. The message, in this shape:
 
@@ -41,7 +44,7 @@ Decisions made: <each with the engineer's words and date>; open: <questions stil
 Reply to: this session, in Thai
 ```
 
-4. Tell the engineer in one line what was sent and to which session, linked as [advisor](#local_<id>).
+4. Tell the engineer in one line what was sent and to which session, linked as [advisor-<project>](#local_<id>).
 
 ## After sending
 
