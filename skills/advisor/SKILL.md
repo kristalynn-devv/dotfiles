@@ -28,6 +28,10 @@ projects run side by side.
   opened here with no project named → ask which, numbered, pick first). Set this session's title to
   `advisor-<project>` (`set_session_title`, `<project>` = the `wiki` column of `projects.md`), so that project's
   sessions find it (`ask-advisor`). Read `projects.md` and `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>`.
+- File this session in the sidebar section `advisor` (the user 2026-12-10: "ทำกลุ่ม advisor ใน sidebar เลย"):
+  `list_groups` → the one named `advisor` (none → `create_group`), then `move_sessions` with `self`. An advisor that
+  `ask-advisor` started is nested under that project session, and the tool will not move a nested row alone: say in
+  one line that the user can file it from the row's menu (Move to section › advisor).
 - One advisor session per project at a time. An ask for another project → not taken here: send the asking session to
   `advisor-<that project>` (ask-advisor finds or starts it) and say so in one line.
 - Another project's wiki may be read when the work needs it (e.g. a shared DB or domain); a change to that project's
@@ -139,7 +143,7 @@ returns its id. The user 2026-11-20: "ทุกครั้งที่มีก
 - The brief names the group (line `Group:` in the template), so a nested session the worker starts at ~500k is filed in
   the same group (`move_sessions` with `self` from the nested session, or the worker moving it).
 - A follow-up sent to an existing worker with `SendMessage` changes nothing: it is already in its group.
-- The advisor itself stays outside the worker groups (it checks every stream).
+- The advisor itself stays outside the worker groups (it checks every stream); it sits in the section `advisor` (§0).
 - Say the group in the line announcing the session, e.g. "→ กลุ่ม week3 feedback".
 
 ### Brief template
