@@ -26,7 +26,7 @@ Write the brief to a file (scratchpad, not the repo). It has, in this order:
 3. **Files and changes** — every file it may touch and the exact change in each; everything else is off limits. Name what is *not* its slice.
 4. **Decisions already made** — with their source (user, ticket, TD).
 5. **Repo rules that bind it** — copied from the repo's CLAUDE.md/AGENTS.md (money types, migrations, colours, "no commit/push").
-6. **How to check** — the exact commands (narrow tests, then the project's full check), including any local setup the machine needs (test DB, browser).
+6. **How to check** — the exact commands for the light check only (build, lint/type-check of the touched code, the tests for the touched paths; never the whole suite or full e2e, which the advisor runs once on the finished work, advisor §4), including any local setup the machine needs (test DB, browser).
 7. **Done = report** — `git status --short`, `git diff --stat`, each new test seen failing before its change and passing after, the check results, and any question it stopped on.
 8. **Never** — commit, push, stash, rebase, touch files outside the list, run against production or shared databases, or install global tools.
 
@@ -50,7 +50,7 @@ bash ~/.claude/skills/cursor-dispatch/dispatch.sh --workspace <worktree> --brief
 
 ## 5. Verify what comes back
 
-Read the full diff yourself. Run the checks yourself (narrow, then full). Review it as the repo's workflow says (`~/.claude/CLAUDE.md` › Working rules 5: a review round only on high-risk work). Files outside the brief's list are a finding: revert them or send them back. A failure goes back to Cursor with `--resume` and the exact output, or gets fixed in the main session — say which.
+Read the full diff yourself. Run the checks yourself: the light check per slice; the whole check once on the finished work (advisor §4). Review it as the repo's workflow says (`~/.claude/CLAUDE.md` › Working rules 5: a review round only on high-risk work). Files outside the brief's list are a finding: revert them or send them back. A failure goes back to Cursor with `--resume` and the exact output, or gets fixed in the main session — say which.
 
 ## 6. Land and clean up
 

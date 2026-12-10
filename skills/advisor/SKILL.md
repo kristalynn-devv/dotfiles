@@ -167,7 +167,9 @@ Repo / area: <repo path, files + lines, HANDOFF heading if resuming>
 Group: <sidebar group of this work stream; a nested session you start goes into it too>
 Decisions already made: <each with the user's words and date>
 The change: <exact behaviour, UI copy, data rules>
-Done when: <tests / checks that must pass, screens to match, data to hold>
+Done when: <the narrow tests for the touched paths, screens to match, data to hold>
+Checks: light check only, high-risk included: build, lint/type-check of the touched code, the tests for the touched
+paths. Do not run the whole suite or the full e2e; the advisor runs it once on the finished work.
 Rules: build through skill implement (`~/.claude/CLAUDE.md` › Working rules 10). At ~500k context follow `~/.claude/CLAUDE.md` › Working rules 4d/4e (the context-check hook
 reminds): safe stop, HANDOFF, fresh nested session, never fork. Worktree work merges --no-ff into <base branch> when
 light-checked (`~/.claude/CLAUDE.md` › Git), then you remove your own worktree and return to <base branch> (repo memory); push only on the
@@ -191,7 +193,11 @@ missed.
 A note is the worker's report, not proof. Before telling the user it is done:
 
 1. Read the diff on its branch or in the local dev branch (`git log`, `git diff <base>..<branch>`), against the brief.
-2. Re-run the light check (`~/.claude/CLAUDE.md` › Working rules 6) on what changed: build, typecheck, the relevant tests. Money work →
+2. Re-run the light check (`~/.claude/CLAUDE.md` › Working rules 6) on what changed: build, typecheck, the relevant tests.
+   **The whole check (the CI jobs before deploy, e2e included) runs once per piece of work, by the advisor**: for
+   high-risk work on the base branch after the last slice is merged, before reporting done; otherwise at "push".
+   Workers never run it (brief `Checks:`; the user 2026-12-10: "แก้เลย", after a 3-hour build where every builder ran the full toll e2e). A test that fails, then passes on a
+   rerun with nothing changed, is flaky: record it in the repo's HANDOFF, do not rerun it in a loop. Money work →
    item 14's round walk and every place a figure shows.
 3. UI → compare with the prototype; wording/layout change → grep the old word on that screen and its neighbours
    (`~/.claude/CLAUDE.md` › The dev, drift).
