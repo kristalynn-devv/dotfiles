@@ -156,7 +156,11 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
    ของโปรเจค … ส่ง worker ทำงาน เช่น claude, cursor (รับมาจาก advisor)", then "ใช่ทั้งหมด" to: own repo, central
    wiki, advisor checks, `hub-session` renamed `advisor`); 2026-12-08 the split moved into skill `implement` as a size
    gate before any edit, after project sessions built medium work themselves (the user: "ทำไมตอน implementation
-   ไม่ใช้ที่เลือกไว้?" → "เพิ่มเลย")
+   ไม่ใช้ที่เลือกไว้?" → "เพิ่มเลย"); 2026-12-10 one advisor session per project ("แยก session ต่อโปรเจค"), then the
+   hybrid ("ใช้แบบผสม แก้เลย"): dispatch moved back to the project's main session (skill `dispatch`) and the advisor
+   keeps knowledge only, after the app refused the advisor's session starts (its turns begin with another session's
+   message) so workers ran as invisible subagents, a 3-hour build ran full e2e in every builder, and two tlt-ops main
+   sessions dispatched on one branch in two patterns
 4h. **A session started from a brief runs on Opus, effort high** — 2026-11-28 workers were to pick "auto" ("ตอน
    implement ของ worker ให้เลือก อัตโนมัติ"; Claude sessions have no auto, so they inherited the parent's model);
    2026-12-04 easy work → Sonnet ("งานง่ายใช้ Sonnet"); 2026-12-08 replaced by Opus high for every briefed session,
