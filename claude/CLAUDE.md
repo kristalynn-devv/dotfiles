@@ -138,6 +138,12 @@ again and again, with how to meet it.
   state (none, flat, per unit, …) for every sibling column and make the words match, applying the user's earlier
   rule for that state (here "ค่าไหนไม่มีให้ใส่ 0", 17 Nov) to all of them, not only the column in hand.
 
+- **A project's own CLAUDE.md / AGENTS.md is the team's, not mine** (2026-12-10, after I wrote the dev's Cursor and
+  dispatch picks into tlt-ops `CLAUDE.md`: "ไม่ต้องแก้ใน claude ลบออก … เพราะใช้หลายคน"). Rules about how the dev
+  and I work (workflow, models, Cursor, advisor, dispatch) go in `~/.claude/CLAUDE.md`, the skills, or the project's
+  Claude memory, never in a repo file the team shares. A repo file changes only for facts about the code that every
+  reader needs, and only when asked.
+
 - **A subagent's finding is checked against the code and the data before it reaches the dev** (2026-11-09, after I
   relayed a reviewer's "the tonnage report loses 499 kg" as a question to decide, when no ตามล้อ product is sold in กก.:
   "มาจากไหน?"). Its example is a hypothesis until a query shows it can happen; a finding the data rules out is dropped,
