@@ -18,7 +18,7 @@ What is in use:
 - Plugins, user scope: `mattpocock-skills`, `context7`, `impeccable`, `daisyui`, `caveman`, `claude-mem` (16.1.6),
   `task-observer` (3.12.2). claude.ai-synced: `design`.
 - Cursor: `cursor/rules/*.mdc`, `cursor/hooks.json` → `cursor/guard.sh`.
-- The advisor repo `~/WORK/advisor` (its own git, no remote) holds `projects.md`, its HANDOFF and every project's wiki.
+- The advisor repo `~/WORK/advisor` (its own git, private GitLab remote since 2026-12-10) holds `projects.md`, its HANDOFF and every project's wiki.
 
 ### Decisions
 - **leancode retired** [user, 2026-11-28]: `skills/leancode/` deleted (history in git, last at `7488c6a`, 5.14.0);
