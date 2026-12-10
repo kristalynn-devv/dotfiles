@@ -322,7 +322,8 @@ Every project, every session, every subagent. The why of each rule, with the use
    answers from the wiki, claude-mem and the repo, researches what is unknown and files it in the wiki · work is sized
    first: small, simple → built directly (in the project session, or in the advisor when asked there) · medium to
    large → Cursor through `cursor-dispatch` (the advisor's standing ask): the advisor plans, slices, briefs, checks
-   and merges · unsure → Cursor · Cursor unavailable → a fresh worker session in the project repo (worktree, 4d) · findings go back to the same Cursor slice or session · a batch of feedback to implement → skill
+   and merges · unsure → Cursor · Cursor unavailable → a fresh worker session in the project repo (worktree, 4d), or builder subagents in a worktree
+   when the app refuses the start (advisor §2) · findings go back to the same Cursor slice or session · a batch of feedback to implement → skill
    `feedback` (runs in the advisor) · replaces `hub-session` (the user 2026-11-24, 2026-11-28 "ใช่ทั้งหมด").
 4h. **A session started from a brief runs on Opus, effort high** — every `start_session` that hands a brief to a new
    session (a worker, a feedback stream, a research or side session) passes `model: "claude-opus-5-5"` and

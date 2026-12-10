@@ -110,6 +110,19 @@ session with `SendMessage` (its `local_…` id), not to a new one.
 - `start_session` with `initiation: "user_asked"` (this role is the user's standing word to send work out),
   `context: "fresh"` (never `fork`: a fork copies the advisor's whole context), `use_worktree: true` for anything that writes
   code or docs in a repo. Two writers never share files; work that touches the same files waits for the first to land.
+- **The app refuses the start** on a turn that another session's message or an automated event began, and the
+  advisor's turns usually begin with a project session's `ask-advisor` message (first seen 2026-12-09, tlt-ops booth
+  key file). Then, without retrying (the user 2026-12-10: "แก้เลย"):
+  1. Build through **builder subagents** (`Agent`, `isolation: "worktree"`, model Opus as `~/.claude/CLAUDE.md` ›
+     Working rules 4h), one per slice. The brief is the template below without the session lines (`Group:`, 500k
+     nested session); the worktree is cut in the project repo (`git -C <repo> worktree add …` from the base branch),
+     the subagent commits there and hands back. Independent slices → several subagents in one message.
+  2. The advisor checks (§4), merges `--no-ff` into the base branch, removes the worktree and branch, and reports, as
+     with any worker.
+  3. Only when the work needs a session the engineer will talk to (long back-and-forth, a stream that outlives this
+     turn): `start_session` with `initiation: "own_initiative"` and the full brief instead, so it waits as a card;
+     tell the engineer in one line to click it, and tell the project session it is waiting on that.
+  Say the route in the line announcing the work ("→ builder subagent (เปิด session ไม่ได้ในรอบนี้)").
 - The advisor sits in its own repo, so every worker is pointed at the project: `cwd` = the project's repo path from
   `projects.md` (absolute), and every Cursor worktree is cut in that repo (`git -C <repo> worktree add …`). The
   engineer named these folders by approving this workflow (2026-11-28); the app may still ask to trust a folder once.
