@@ -1,17 +1,18 @@
 ---
 name: "feedback"
-description: "Take a batch of feedback (a numbered list from a team, a weekly review, testers, screenshots) and run it to the end from the advisor: save it verbatim, split it into items, settle the questions, build each item (small → built in the advisor, medium to large → Cursor), check every result, and report item by item. Use when the user pastes or forwards feedback to implement (feedback, ข้อเสนอแนะ, แก้ตาม feedback, Week N feedback, ทีมบัญชีส่งมา, /feedback). Works in any repo."
+description: "Take a batch of feedback (a numbered list from a team, a weekly review, testers, screenshots) and run it to the end from the project's main session: save it verbatim, split it into items, settle the questions, build each item (small → built here, medium to large → a worker session per stream), check every result, and report item by item. Use when the user pastes or forwards feedback to implement (feedback, ข้อเสนอแนะ, แก้ตาม feedback, Week N feedback, ทีมบัญชีส่งมา, /feedback). Works in any repo."
 ---
 
-# feedback — one batch of feedback, run from the advisor to the end
+# feedback — one batch of feedback, run from the main session to the end
 
 Built 2026-11-23 from the user's ask "Feedback ขอ skill เหมือน โปรเจค kt-labor week3" → "ทำ feedback แบบ hub". The
 model is how kt-labor ran its week 3 and 20 พ.ย. feedback (Dashboard, บัญชีและการเงิน): saved verbatim, split by item,
-one worker per work stream, the advisor checking each and merging into the local dev branch.
+one worker per work stream, the main session checking each and merging into the local dev branch.
 
-This session becomes the advisor for the batch: **load skill `advisor` first** and follow it for everything this file
-does not say (small → built in the advisor and medium to large → `cursor-dispatch` in §1a,
-sidebar groups, brief template, checking, the 500k rule).
+The project's main session runs the batch (the user 2026-12-10: "ใช้แบบผสม แก้เลย"): **load skill `dispatch`
+first** and follow it for everything this file does not say (worker sessions, sidebar sections, brief template,
+checking and merging, the 500k rule). Past decisions or research the repo does not settle → ask the advisor
+(`ask-advisor`).
 
 ## 1. Save the batch verbatim
 
@@ -29,7 +30,7 @@ Before anything else, so nothing is lost to a compaction:
 
 ## 2. Read every item before sending anything
 
-One table, in the advisor only (not yet in HANDOFF), one row per item number as the user numbered it:
+One table, in this session only (not yet in HANDOFF), one row per item number as the user numbered it:
 
 | ข้อ | สิ่งที่ขอ (สั้น) | หน้าจอ / ไฟล์ | ขนาด | กลุ่มงาน | คำถาม |
 
@@ -37,8 +38,8 @@ One table, in the advisor only (not yet in HANDOFF), one row per item number as 
   file:line). Look at the screen when the item is about UI.
 - **What the thing is** before deciding: a word in the feedback may name a different thing in the code (`~/.claude/CLAUDE.md` › The dev,
   "what the thing is"). List the candidates and take one, saying which.
-- **Size** by advisor §1a: small → built in the advisor · medium to large → Cursor · unsure →
-  Cursor.
+- **Size** by implement's size gate: small → built here · medium to large → a worker session · unsure → a worker
+  session.
 - **Work stream**: items touching the same screen or files go together in one stream (one worker), so two writers
   never share files. Unrelated streams run in parallel. Name each stream for its area in the user's words, e.g.
   «บัญชี feedback ข้อ 1–4, 9: ใบเสร็จ».
@@ -50,13 +51,11 @@ One table, in the advisor only (not yet in HANDOFF), one row per item number as 
 
 ## 3. Build the streams
 
-- Small items → built in the advisor, one stream at a time (advisor §1a).
-- Medium to large → Cursor, sliced by the advisor: each stream cut into slices, one `cursor-dispatch` per
-  slice; streams on separate files may dispatch at once (advisor §1a).
-- Cursor unavailable → one fresh worker session per stream (`start_session`, `context: "fresh"`, worktree, Opus
-  high per advisor §2), started together; sidebar group = the batch, e.g. «week3 feedback» or «บัญชี feedback 20 พ.ย.».
-  The app refuses the start (a turn another session began) → builder subagents, or a card, per advisor §2.
-- Every Cursor brief (cursor-dispatch §2) and session brief (advisor template) adds:
+- Small items → built here, one stream at a time (implement).
+- Medium to large → one worker session per stream (dispatch §2: worktree, Opus high), started together; sidebar
+  section = the batch, e.g. «week3 feedback» or «บัญชี feedback 20 พ.ย.». Cursor instead only when the user says so
+  (`cursor-dispatch`).
+- Every session brief (dispatch template) and Cursor brief (cursor-dispatch §2) adds:
   - `Feedback verbatim: .scratch/<…>/feedback.md, ข้อ <n…>` (the worker reads the user's own words, not only the
     summary), plus which items are a sibling's so it leaves them alone.
   - The answers the user gave for its items, verbatim with the date.
@@ -68,7 +67,7 @@ One table, in the advisor only (not yet in HANDOFF), one row per item number as 
 
 ## 4. Check each result
 
-As advisor §4, per item, against the verbatim text in `feedback.md`, not against the worker's summary of it. An
+As dispatch §4, per item, against the verbatim text in `feedback.md`, not against the worker's summary of it. An
 item that does what the worker understood but not what the user wrote goes back to the same worker.
 
 ## 5. Report, item by item

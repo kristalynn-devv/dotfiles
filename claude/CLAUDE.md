@@ -11,8 +11,8 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
-code, `implement` takes it, whatever the size (Working rules 10). Medium to large work goes to the advisor
-(Working rules 4g). `implement` gathers the rules of the retired `leancode` (2026-11-28).
+code, `implement` takes it, whatever the size (Working rules 10). Medium to large work is sliced and sent to worker
+sessions by the project's main session (skill `dispatch`, Working rules 4g). `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -32,7 +32,7 @@ Before starting anything that isn't a quick question, check in this order:
    → Plan first, don't write code yet (`mattpocock-skills:wayfinder` in Chart mode, or another planner that fits
    better).
 3. **The way is clear — you know what to change and where**
-   → Build through `implement` (small here, medium to large through the advisor).
+   → Build through `implement` (small here, medium to large through `dispatch` to worker sessions).
 
 Not sure whether it's 2 or 3 → plan first, then ask the user one question.
 
@@ -316,19 +316,20 @@ Every project, every session, every subagent. The why of each rule, with the use
    (e) check the context size at the start of every user turn; past ~500k, 4d first · a request building on nothing
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
-4g. **The advisor → skill `advisor`; a project session reaches it through skill `ask-advisor`** — the advisor lives
-   in its own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one
-   advisor session per project, titled `advisor-<project>` (the user 2026-12-10 "แยก session ต่อโปรเจค") · it
-   answers from the wiki, claude-mem and the repo, researches what is unknown and files it in the wiki · work is sized
-   first: small, simple → built directly (in the project session, or in the advisor when asked there) · medium to
-   large → Cursor through `cursor-dispatch` (the advisor's standing ask): the advisor plans, slices, briefs, checks
-   and merges · unsure → Cursor · Cursor unavailable → a fresh worker session in the project repo (worktree, 4d), or builder subagents in a worktree
-   when the app refuses the start (advisor §2) · findings go back to the same Cursor slice or session · a batch of feedback to implement → skill
-   `feedback` (runs in the advisor) · replaces `hub-session` (the user 2026-11-24, 2026-11-28 "ใช่ทั้งหมด").
+4g. **The main session dispatches, the advisor keeps knowledge** (the user 2026-12-10 "ใช้แบบผสม แก้เลย";
+   replaces the 2026-11-28 advisor-dispatch design and `hub-session`) · **one main session per project**, the one the
+   engineer talks to: it discusses and settles, builds small work itself, and sends medium to large work through skill
+   `dispatch` — slices, a worker session per slice (worktree, 4h), one sidebar section per work stream holding the main
+   session and its workers, follows them, checks and merges · Cursor (`cursor-dispatch`) only when the user says ·
+   a batch of feedback → skill `feedback`, run by the main session · **the advisor** → skill `advisor`, in its own repo
+   `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor session per
+   project titled `advisor-<project>`, in the sidebar section `advisor` · it answers from the wiki, claude-mem and the
+   repo, researches, files decisions in the wiki and reviews a diff on request; it sends no work and edits no project
+   repo · a project session reaches it through skill `ask-advisor`.
 4h. **A session started from a brief runs on Opus, effort high** — every `start_session` that hands a brief to a new
    session (a worker, a feedback stream, a research or side session) passes `model: "claude-opus-5-5"` and
    `effort: "high"` · **except a main session**, which keeps the model and effort the user picked (leave both unset so
-   it inherits): the 4d continuation of a main session, and the advisor when `ask-advisor` starts it · the app caps
+   it inherits): the 4d continuation of a main session, and an advisor session when `ask-advisor` starts it · the app caps
    both at the starting session's own, so a lower parent gives its own; say so in the line announcing the session ·
    Cursor keeps `--model auto` · replaces the 2026-12-04 "easy → Sonnet" pick (the user 2026-12-08: "ตอนส่ง brief ไป
    session ใหม่ให้ใช้แค่ opus high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้").
@@ -337,7 +338,7 @@ Every project, every session, every subagent. The why of each rule, with the use
    else: no review round, not per ticket, not at the end of a run-to-the-end list, not at push · at "push", once, on everything going up: the checks the repo's CI runs before
    deploy, nothing more (Git §What "push" runs first).
 6. **A commit gets a light check only** — it builds, lint/type-check of the touched code passes, the relevant tests
-   are green, nothing errors · for a worker's commit, run by the session that checks it (the advisor) · the full suite
+   are green, nothing errors · for a worker's commit, run by the main session that checks it (dispatch §4) · the full suite
    waits for "push" (item 5).
 6a. **Work left uncommitted or unpushed → ask once, saying what each would do** — "commit → light check + commit
    <files> on <branch>" · "push → deploy-gating checks + merge `--no-ff` to <dev> + `git push origin <dev>`, plus other
@@ -360,7 +361,7 @@ Every project, every session, every subagent. The why of each rule, with the use
     refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming from HANDOFF) · not `implement`:
     questions, research, data lookups, config/docs/memory/rules edits, routine git/shell · it holds the build rules
     gathered from the retired `leancode` (plan and goal, proof per kind, build lean, verify, review on risk, audit,
-    land, report) · medium to large work → the advisor (4g), enforced by `implement`'s size gate before any edit · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
+    land, report) · medium to large work → `dispatch` from the main session (4g), enforced by `implement`'s size gate before any edit · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
     → "ทำของใหม่เลย แต่รวบรวมของเดิมมาใช้".
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot" = run the whole list to the end** — blocking order, no stop between
     items; a question mid-run → pick or park, log in `HANDOFF.md`, go on; questions and parked items reach the user

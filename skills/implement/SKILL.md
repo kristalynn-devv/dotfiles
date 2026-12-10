@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Sizes the work first: small is built here, medium to large is sent to the advisor (ask-advisor → Cursor). States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Sizes the work first: small is built here, medium to large is sliced and sent to worker sessions from this main session (skill dispatch). States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -13,7 +13,7 @@ The build side of plan → build: the decisions are settled and the next move is
 
 ## §0 Entry and return
 
-**You are reached by capability, not by name.** What hands over to this skill is a *state*: the decisions are settled and the next move is editing code. **Note the return address before §1** — one line: who handed the work over (a planning skill, an orchestrator, the advisor, or the user) and what came with it. No caller means the user is the caller.
+**You are reached by capability, not by name.** What hands over to this skill is a *state*: the decisions are settled and the next move is editing code. **Note the return address before §1** — one line: who handed the work over (a planning skill, an orchestrator, the main session that briefed you, or the user) and what came with it. No caller means the user is the caller.
 
 **Hit something you can't decide → return it, don't route around it.** An open decision, a contradiction in the spec, a missing constraint that no amount of reading the code or looking it up resolves: stop and hand it back to whoever called you — what you were doing, the exact question, the options, and which one you'd pick. Don't guess past it, don't invent the decision, don't pass it to a third skill of your own choosing.
 
@@ -30,20 +30,22 @@ The build side of plan → build: the decisions are settled and the next move is
 
 The user's split (`~/.claude/CLAUDE.md` › Working rules 4g, 10; the user 2026-11-24, 2026-11-28, and 2026-12-08 after
 sessions built medium work themselves: "ทำไมตอน implementation ไม่ใช้ที่เลือกไว้?" → "เพิ่มเลย"). Say the call in
-one line before anything else: "ขนาด: เล็ก → ทำที่นี่ (<why>)" or "ขนาด: กลาง/ใหญ่ → advisor (<why>)".
+one line before anything else: "ขนาด: เล็ก → ทำที่นี่ (<why>)" or "ขนาด: กลาง/ใหญ่ → แตก worker (<why>)".
 
 - **Small → build here, through this walk**: every decision made, the files and exact change known (about 1–3 files
   in one repo), no migration, no money / security / user-data logic, no new design or UX choice, no boundary or module
   reshape.
-- **Medium to large, or unsure → don't edit; send it to the advisor with skill `ask-advisor`** (Ask: work): several
-  files or layers, a migration, money / security / user data, a design question, a cause not yet found, tests to plan,
-  or items that build on each other. The advisor slices it and sends it to Cursor. Then stop this piece: one owner per
-  piece of work.
-- **Skip the gate** when the caller is the advisor or the brief comes from it (a worker session, a Cursor slice), when
-  this session is the advisor and the work is small, or when the user said in this conversation to build it here.
-- Advisor unreachable (`ask-advisor` can neither find nor start it) → build here through this walk and say so in §8.
-- In a run-to-the-end list (§10), a medium-to-large item goes to the advisor and the run goes on with the next item; it
-  is listed in the end-of-run report.
+- **Medium to large, or unsure → don't edit here; dispatch it with skill `dispatch`** from this session (the main
+  session): several files or layers, a migration, money / security / user data, a design question, a cause not yet
+  found, tests to plan, or items that build on each other. This session settles the decisions, slices the work, starts
+  a worker session per slice, follows, checks and merges (the user 2026-12-10: "ใช้แบบผสม แก้เลย"). Past decisions
+  or research the repo doesn't settle → ask the advisor first (`ask-advisor`).
+- **Skip the gate** when this session is a worker (its brief came from a main session's `dispatch`, or it is a Cursor
+  slice), or when the user said in this conversation to build it here.
+- No worker can be started (the start is refused on this turn and the engineer is away) → dispatch §2 says what waits;
+  build here only on the engineer's word.
+- In a run-to-the-end list (§10), a medium-to-large item is dispatched to a worker and the run goes on with the next
+  item; it is listed in the end-of-run report.
 
 ## Goal and tier — before the first edit
 
@@ -72,7 +74,7 @@ one line before anything else: "ขนาด: เล็ก → ทำที่�
 
 Can't read a gate's file → its step's rule here is the rule; a split or autopilot without its file doesn't happen (serialize, or walk the first task the ordinary way) and §8 says so.
 
-**Checks and review, as set for this user.** A commit inside the walk gets a light check only: it builds, lint and type-check of the touched code pass, the relevant tests are green, nothing errors. The project's whole check — the jobs its CI runs before deploy — runs once at "push" (`~/.claude/CLAUDE.md` › Git §What "push" runs first). The delegated review round runs only on a high-risk change (hard to undo, or touching security, money, or user data), before its commit; no round on other changes, at Land, at push, or at the end of an autopilot run, and §8 says those were not reviewed. A high-risk change also runs the whole check before its commit, except in a worker: a slice briefed by the advisor (a worker session, a builder subagent, a Cursor slice) runs the light check only, high-risk included, and the advisor runs the whole check once on the finished work (advisor §4; the user 2026-12-10: "แก้เลย", after a 3-hour build where every builder ran the full toll e2e).
+**Checks and review, as set for this user.** A commit inside the walk gets a light check only: it builds, lint and type-check of the touched code pass, the relevant tests are green, nothing errors. The project's whole check — the jobs its CI runs before deploy — runs once at "push" (`~/.claude/CLAUDE.md` › Git §What "push" runs first). The delegated review round runs only on a high-risk change (hard to undo, or touching security, money, or user data), before its commit; no round on other changes, at Land, at push, or at the end of an autopilot run, and §8 says those were not reviewed. A high-risk change also runs the whole check before its commit, except in a worker: a slice briefed by the main session (a worker session, a builder subagent, a Cursor slice) runs the light check only, high-risk included, and the main session runs the whole check once on the finished work (dispatch §4; the user 2026-12-10: "แก้เลย", after a 3-hour build where every builder ran the full toll e2e).
 
 ## §2 Safety rules while building
 

@@ -1,22 +1,25 @@
 ---
 name: "ask-advisor"
-description: "From a project session, bring a problem, a research question or a piece of work to the advisor session (~/WORK/advisor), which keeps every project's wiki and memory and sends work to workers (Cursor, Claude). Use when the engineer says to ask / consult / send to the advisor (ถาม advisor, ปรึกษา advisor, ส่งให้ advisor, ส่ง worker, /ask-advisor), when a question needs research or the project's past knowledge beyond this repo, and when work is medium to large (several files or layers, migration, money / security / user data, design question)."
+description: "From a project session, bring a question, a research ask, a review or a decision to file to the project's advisor session (~/WORK/advisor), which keeps the project's wiki and memory. Use when the engineer says to ask / consult the advisor (ถาม advisor, ปรึกษา advisor, /ask-advisor), when a question needs research or the project's past knowledge beyond this repo, when a high-risk diff wants a review against past decisions, and when a decision is worth keeping in the wiki. Not for sending work out: the main session does that (skill dispatch)."
 ---
 
 # ask-advisor — the project session's line to the advisor
 
-The workflow, set by the user 2026-11-28: the engineer gives orders in a project session; the advisor (its own repo,
-`~/WORK/advisor`, skill `advisor`) holds each project's wiki and memory, researches, sends work to workers and checks
-and merges what they return.
+The workflow, set by the user 2026-12-10 ("ใช้แบบผสม แก้เลย"): the engineer talks to the project's main session,
+which builds small work itself and sends medium to large work to worker sessions (skill `dispatch`). The advisor (its
+own repo, `~/WORK/advisor`, skill `advisor`) keeps the project's wiki and memory: it answers, researches, files and
+reviews; it sends no work.
 
 ## What goes to the advisor, what stays here
 
 - **Stays here**: questions this repo answers (code, its HANDOFF, docs), and small work with every decision made
   (about 1–3 files, no migration, no money / security / user data, no design choice) — built here (`~/.claude/CLAUDE.md` › Working rules 10).
+- **Stays here too**: medium to large work → this session slices it and starts worker sessions (skill `dispatch`).
 - **Goes to the advisor**:
   - a question that needs research, or what the project knew or decided before (the wiki, past sessions);
-  - medium to large work, or unsure of the size: the advisor slices it and sends it to Cursor or a worker session;
-  - anything the engineer says to send there.
+  - a review of a high-risk diff against past decisions (dispatch §4);
+  - a decision or finding worth keeping across sessions, to file in the wiki;
+  - anything the engineer says to ask there.
 - Before sending, search here first (`~/.claude/CLAUDE.md` › Working rules 2a) and put what was found in the message, so the advisor does
   not redo it.
 
@@ -37,8 +40,9 @@ and merges what they return.
 ```
 From: <project> session <this session's local_… id, if known>
 Repo: <absolute repo path> · branch <current branch>
-Ask: question | research | work
-What: <the problem or the work, in the engineer's words where possible, with the date they said it>
+Ask: question | research | review | file
+What: <the question, or for review the branch + base and the brief, or for file the decision; the engineer's words
+where possible, with the date they said it>
 Found here already: <files:lines, HANDOFF headings, what was ruled out>
 Decisions made: <each with the engineer's words and date>; open: <questions still open, numbered, pick first>
 Reply to: this session, in Thai
@@ -49,7 +53,6 @@ Reply to: this session, in Thai
 ## After sending
 
 - Do not poll. The advisor's reply arrives as a message or a side-session note.
-- A reply is the advisor's report: for work, check that the merge it names is on this repo's base branch
-  (`git log --oneline -3 <base>`) before telling the engineer it is in.
+- A reply is the advisor's report: its review findings are hypotheses until checked here against the code or data.
 - A follow-up on the same ask goes to the same advisor session, not a new one.
-- Work the advisor took over is not built here as well: one owner per piece of work.
+- This session does not wait idle on an answer it can work around: carry on with what does not depend on it.

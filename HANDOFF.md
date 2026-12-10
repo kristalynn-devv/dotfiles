@@ -11,7 +11,7 @@ What is in use:
 - Rules: `claude/CLAUDE.md` (sections Workflow, The dev, Git, Cross-repo docs, Working rules) imports
   `DB-ACCESS.md` (gitignored) — two files loaded per session, about 11k tokens. Merged from six files 2026-11-28 [user:
   "memory files 7ไฟล์ ให้เหลือไฟล์เดียวได้ไหม" → "1 เหลือ 2 ไฟล์"]. `RULES-HISTORY.md` is not imported.
-- Skills in `skills/`: `implement`, `advisor`, `ask-advisor`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `pause`,
+- Skills in `skills/`: `implement`, `dispatch`, `advisor`, `ask-advisor`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `pause`,
   `resume`, `db-access` (gitignored).
 - Skills outside this repo, in `~/.claude/skills`: `graphify`, `humanizer`, `impeccable`, `playwright-cli`,
   `security-audit`.
@@ -35,6 +35,13 @@ What is in use:
   researches, sends medium to large work to Cursor or worker sessions, checks and merges. Wikis are central
   (`llm-wiki`). One advisor session per project, `advisor-<project>`, knowledge still central [user, 2026-12-10: "แยก
   session ต่อโปรเจค"].
+- **Hybrid: the main session dispatches, the advisor keeps knowledge** [user, 2026-12-10: "ใช้แบบผสม แก้เลย"],
+  replacing the advisor's dispatch role above. Why: the app refuses `start_session` on a turn another session's
+  message began, which is every advisor turn, so its workers became invisible subagents; and two tlt-ops main sessions
+  on `features/toll` ran two patterns at once. Now: skill `dispatch` (new) runs medium to large work from the
+  project's main session (worker sessions, one sidebar section per stream, check, merge, whole check once); `advisor`
+  answers, researches, files and reviews on request; Cursor only when the user says (the 2026-11-24 standing ask
+  ended).
 - **claude-mem** [user, 2026-11-26]: provider `claude` (the user's own plan, no cmem.ai account), cloud sync off,
   telemetry off, native auto-memory kept. Its worker needs a `claude` CLI: `~/.local/bin/claude` is a wrapper that runs
   the newest binary bundled with the Claude desktop app; `~/.claude-mem/settings.json` `CLAUDE_CODE_PATH` points at it.

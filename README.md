@@ -21,11 +21,13 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `resume/` — `/resume`: find the note, check it against reality, settle the open decision, continue
   - `build-steps/` — which skill runs each build step and the proof it still owes, the plugin check and the fallbacks
     (loads only when a build step needs it)
-  - `advisor/` — run a session in `~/WORK/advisor` as the advisor: every project's wiki and memory, research, work sent
-    to Cursor or worker sessions, checked and merged there
-  - `ask-advisor/` — from a project session: bring a question, research or medium to large work to the advisor
+  - `dispatch/` — the project's main session slices medium to large work, starts a worker session per slice, follows,
+    checks and merges
+  - `advisor/` — a session in `~/WORK/advisor` per project (`advisor-<project>`): the project's wiki and memory,
+    answers, research, filing, review on request; sends no work
+  - `ask-advisor/` — from a project session: bring a question, research, a review or a decision to file to the advisor
   - `llm-wiki/` — Karpathy's LLM Wiki pattern; each project's wiki lives in `~/WORK/advisor/wiki/<project>/`
-  - `feedback/` — run a batch of feedback to the end from the advisor
+  - `feedback/` — run a batch of feedback to the end from the main session
   - `db-access/` — gitignored (internal hosts): the full DB rules and the DB map; copy it to a new machine by hand
   - `cursor-dispatch/` — only when the user asks: hand a settled build slice to Cursor's agent CLI (`cursor-agent -p`)
     in its own git worktree, then verify the result in Claude · needs `cursor-agent` (`curl https://cursor.com/install -fsS | bash`)
@@ -89,7 +91,7 @@ is optional: a missing one is named with the command to install it, and the step
 
 | What | From | Install |
 |---|---|---|
-| `implement`, `pause`, `resume`, `advisor`, `ask-advisor`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch` | `skills/` in this repo | `sync.sh` |
+| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch` | `skills/` in this repo | `sync.sh` |
 | `mattpocock-skills` (wayfinder, tdd, diagnosing-bugs, code-review, research, …) | plugin | `claude plugin marketplace add anthropics/claude-plugins-official` (a fresh machine may not have it yet), then `claude plugin install mattpocock-skills@claude-plugins-official` |
 | `context7` (library docs) | plugin | `claude plugin install context7@claude-plugins-official` |
 | `impeccable` (UI structure and checks) | plugin | `claude plugin marketplace add pbakaus/impeccable && claude plugin install impeccable@impeccable` |
