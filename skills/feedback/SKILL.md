@@ -1,18 +1,19 @@
 ---
 name: "feedback"
-description: "Take a batch of feedback (a numbered list from a team, a weekly review, testers, screenshots) and run it to the end from the project's main session: save it verbatim, split it into items, settle the questions, build each item (small → built here, medium to large → a worker session per stream), check every result, and report item by item. Use when the user pastes or forwards feedback to implement (feedback, ข้อเสนอแนะ, แก้ตาม feedback, Week N feedback, ทีมบัญชีส่งมา, /feedback). Works in any repo."
+description: "Take a batch of feedback (a numbered list from a team, a weekly review, testers, screenshots) and run it to the end: the project session saves it verbatim, splits it into items and settles the questions; the advisor builds each work stream through its workers (Sonnet / Opus / Cursor by size), checks every result, and the report comes back item by item. Use when the user pastes or forwards feedback to implement (feedback, ข้อเสนอแนะ, แก้ตาม feedback, Week N feedback, ทีมบัญชีส่งมา, /feedback). Works in any repo."
 ---
 
-# feedback — one batch of feedback, run from the main session to the end
+# feedback — one batch of feedback, run to the end
 
 Built 2026-11-23 from the user's ask "Feedback ขอ skill เหมือน โปรเจค kt-labor week3" → "ทำ feedback แบบ hub". The
 model is how kt-labor ran its week 3 and 20 พ.ย. feedback (Dashboard, บัญชีและการเงิน): saved verbatim, split by item,
-one worker per work stream, the main session checking each and merging into the local dev branch.
+one worker per work stream, each checked and merged into the local base branch.
 
-The project's main session runs the batch (the user 2026-12-10: "ใช้แบบผสม แก้เลย"): **load skill `dispatch`
-first** and follow it for everything this file does not say (worker sessions, sidebar sections, brief template,
-checking and merging, the 500k rule). Past decisions or research the repo does not settle → ask the advisor
-(`ask-advisor`).
+Who does what (the user 2026-12-14, `~/.claude/CLAUDE.md` › Working rules 4g): **the project session** does §1–2
+(save, read, size, questions) and sends the settled streams to the advisor (`ask-advisor`, Ask: work); **the advisor**
+does §3–4 with skill `dispatch` (workers, brief template, checking and merging) and reports each step back; the
+project session relays the §5 report to the engineer. A batch the engineer pastes straight into the advisor → the
+advisor does it all.
 
 ## 1. Save the batch verbatim
 
@@ -38,8 +39,8 @@ One table, in this session only (not yet in HANDOFF), one row per item number as
   file:line). Look at the screen when the item is about UI.
 - **What the thing is** before deciding: a word in the feedback may name a different thing in the code (`~/.claude/CLAUDE.md` › The dev,
   "what the thing is"). List the candidates and take one, saying which.
-- **Size** by implement's size gate: small → built here · medium to large → a worker session · unsure → a worker
-  session.
+- **Size** per stream for the advisor's pick (`~/.claude/CLAUDE.md` › Working rules 4h): small to medium · large ·
+  high-risk.
 - **Work stream**: items touching the same screen or files go together in one stream (one worker), so two writers
   never share files. Unrelated streams run in parallel. Name each stream for its area in the user's words, e.g.
   «บัญชี feedback ข้อ 1–4, 9: ใบเสร็จ».
@@ -49,13 +50,12 @@ One table, in this session only (not yet in HANDOFF), one row per item number as
 - An item that is already done, or that a past decision rules out, is not sent: it goes in the report with the
   evidence (file:line, commit, decision and date).
 
-## 3. Build the streams
+## 3. Build the streams (the advisor)
 
-- Small items → built here, one stream at a time (implement).
-- Medium to large → one worker session per stream (dispatch §2: worktree, Opus high), started together; sidebar
-  section = the batch, e.g. «week3 feedback» or «บัญชี feedback 20 พ.ย.». Cursor instead only when the user says so
-  (`cursor-dispatch`).
-- Every session brief (dispatch template) and Cursor brief (cursor-dispatch §2) adds:
+- The project session's work message carries the table, the path to `feedback.md` and the engineer's answers.
+- One worker per stream by size (dispatch §1–2: Sonnet subagent, Opus subagent for high-risk, Cursor for large), each
+  in its own worktree, independent streams started together.
+- Every brief (dispatch template) and Cursor brief (cursor-dispatch §2) adds:
   - `Feedback verbatim: .scratch/<…>/feedback.md, ข้อ <n…>` (the worker reads the user's own words, not only the
     summary), plus which items are a sibling's so it leaves them alone.
   - The answers the user gave for its items, verbatim with the date.
@@ -79,8 +79,8 @@ When every stream is checked (or parked), one consolidated answer in Thai:
 - สถานะ: ✅ เสร็จและตรวจแล้ว · ⏸ รอคำตอบ (the question) · ➖ ไม่ทำ (why, with the evidence) · ⚠️ ทำแล้วแต่ต่างจากที่ขอ
   (what differs and why).
 - Every item number from `feedback.md` appears once; none is dropped or merged silently.
-- What was merged into the local dev branch, what is not pushed, other sessions still running (table of linked
-  sessions, `~/.claude/CLAUDE.md` › Working rules 7).
+- What was merged into the local base branch, what is not pushed, workers still running (the advisor's table,
+  `~/.claude/CLAUDE.md` › Working rules 7).
 
 A weekly report the user keeps (e.g. kt-labor's `WeekN_Report.xlsx`, «งานแก้ไขและข้อเสนอแนะ») is updated only when the
 user asks for it.

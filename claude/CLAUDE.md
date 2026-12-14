@@ -11,8 +11,8 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
-code, `implement` takes it, whatever the size (Working rules 10). Medium to large work is sliced and sent to worker
-sessions by the project's main session (skill `dispatch`, Working rules 4g). `implement` gathers the rules of the retired `leancode` (2026-11-28).
+code, `implement` takes it, whatever the size (Working rules 10). The project session sends the settled work to the
+project's advisor, which slices it and sends each slice to a worker by size (skill `dispatch`, Working rules 4g, 4h). `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -32,7 +32,8 @@ Before starting anything that isn't a quick question, check in this order:
    → Plan first, don't write code yet (`mattpocock-skills:wayfinder` in Chart mode, or another planner that fits
    better).
 3. **The way is clear — you know what to change and where**
-   → Build through `implement` (small here, medium to large through `dispatch` to worker sessions).
+   → Build through `implement`: the project session sends it to the advisor (`ask-advisor`, Ask: work), which runs
+   `dispatch`.
 
 Not sure whether it's 2 or 3 → plan first, then ask the user one question.
 
@@ -153,6 +154,10 @@ again and again, with how to meet it.
   ข and ค because I had recommended it, when the dev had only said "ทำทั้ง 3 กลุ่ม": "ทำไมกลับมาแบบนี้ยังไม่ได้เลือกเลย").
   An instruction about something else does not answer a pending pick. Do the work with the options still in place, and
   never remove an option the dev has not ruled out.
+
+- **Questions and reports name things by name, not by code** (2026-12-11, after I asked about "บริการ 950101–950104
+  ตลาด 6205": "แสดงเป็นชื่อได้ไหมเป็นรหัสแล้วงง"). Products, markets, booths, groups are said by their name; a code
+  goes in parentheses only when it is needed to find the thing.
 
 ## Keep learning
 
@@ -322,29 +327,34 @@ Every project, every session, every subagent. The why of each rule, with the use
    (e) check the context size at the start of every user turn; past ~500k, 4d first · a request building on nothing
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
-4g. **The main session dispatches, the advisor keeps knowledge** (the user 2026-12-10 "ใช้แบบผสม แก้เลย";
-   replaces the 2026-11-28 advisor-dispatch design and `hub-session`) · **one main session per project**, the one the
-   engineer talks to: it discusses and settles, builds small work itself, and sends medium to large work through skill
-   `dispatch` — slices, a worker session per slice (worktree, 4h), one sidebar section per work stream holding the main
-   session and its workers, follows them, checks and merges · Cursor (`cursor-dispatch`) only when the user says ·
-   a batch of feedback → skill `feedback`, run by the main session · **the advisor** → skill `advisor`, in its own repo
-   `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor session per
-   project titled `advisor-<project>`, in the sidebar section `advisor` · it answers from the wiki, claude-mem and the
-   repo, researches, files decisions in the wiki and reviews a diff on request; it sends no work and edits no project
-   repo · a project session reaches it through skill `ask-advisor`.
-4h. **A session started from a brief runs on Opus, effort high** — every `start_session` that hands a brief to a new
-   session (a worker, a feedback stream, a research or side session) passes `model: "claude-opus-5-5"` and
-   `effort: "high"` · **except a main session**, which keeps the model and effort the user picked (leave both unset so
-   it inherits): the 4d continuation of a main session, and an advisor session when `ask-advisor` starts it · the app caps
-   both at the starting session's own, so a lower parent gives its own; say so in the line announcing the session ·
-   Cursor keeps `--model auto` · replaces the 2026-12-04 "easy → Sonnet" pick (the user 2026-12-08: "ตอนส่ง brief ไป
-   session ใหม่ให้ใช้แค่ opus high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้").
+4g. **Talk in the project session, build through the advisor** (the user 2026-12-14: "session ที่คุย คุยไปปกติ แต่เมื่อ
+   สรุปแล้ว ส่งให้ advisor ทุกอย่าง แล้วถึงตอน implement ให้ advisor แยกแต่ละงานเอง และเราสามารถตามงานจาก session ที่ส่ง
+   หรือตามจาก advisor ได้" → "เอาแบบนี้ แก้เลย"; replaces the 2026-12-10 hybrid, where the main session dispatched) ·
+   **the project session** (the one the engineer talks to) discusses and settles as usual; once a discussion is summed
+   up it sends everything to the advisor through skill `ask-advisor`, unasked: decisions to file, and the work to build
+   · it does not build code itself, unless the user says to build it here · **the advisor** → skill `advisor`, in its
+   own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor
+   session per project titled `advisor-<project>`, in the sidebar section `advisor` · it answers, researches and files
+   in the wiki, and runs the build through skill `dispatch`: slices, sends each slice to a worker by size (4h), checks,
+   merges `--no-ff` into the base branch and reports back to the sending session at each step · the work is followed
+   from either side: the advisor's table, or the reports in the sending session · one advisor per project = one
+   dispatcher, so two sessions never send work on one branch · a batch of feedback → skill `feedback`.
+4h. **Who builds a slice, by size** (the user 2026-12-14: "งานใหญ่ส่ง cursor งานเล็ก-กลางส่ง sonnet" → "เอาแบบนี้")
+   · the advisor's workers are subagents and Cursor, because the app refuses a session start on a turn another
+   session's message began, and the advisor's turns begin that way · small to medium → a Sonnet subagent
+   (`model: "sonnet"`) in its own worktree · large → Cursor (`cursor-dispatch`, `--model auto`; this rule is the user's
+   standing ask) · high-risk (money, security, user data, migration, hard to undo), any size → an Opus subagent
+   (`model: "opus"`) or Cursor, never Sonnet · a Sonnet slice that fails its check twice → redone by an Opus subagent ·
+   other sessions started from a brief (research, side work, a session the user asks for) pass
+   `model: "claude-opus-5-5"`, `effort: "high"` (the user 2026-12-08) · **a main session keeps the user's pick**
+   (`model` and `effort` unset): the 4d continuation, and an advisor session when `ask-advisor` starts it · the app caps
+   both at the starting session's own; say so in the line announcing the session.
 5. **Review only high-risk changes; the deploy-gating checks run at "push"** — high-risk (hard to undo, security,
    money, user data) → a review round before its commit (`code-review` Standards/Spec, or `/code-review`) · everything
    else: no review round, not per ticket, not at the end of a run-to-the-end list, not at push · at "push", once, on everything going up: the checks the repo's CI runs before
    deploy, nothing more (Git §What "push" runs first).
 6. **A commit gets a light check only** — it builds, lint/type-check of the touched code passes, the relevant tests
-   are green, nothing errors · for a worker's commit, run by the main session that checks it (dispatch §4) · the full suite
+   are green, nothing errors · for a worker's commit, run by the advisor that checks it (dispatch §4) · the full suite
    waits for "push" (item 5).
 6a. **Work left uncommitted or unpushed → ask once, saying what each would do** — "commit → light check + commit
    <files> on <branch>" · "push → deploy-gating checks + merge `--no-ff` to <dev> + `git push origin <dev>`, plus other
@@ -367,7 +377,7 @@ Every project, every session, every subagent. The why of each rule, with the use
     refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming from HANDOFF) · not `implement`:
     questions, research, data lookups, config/docs/memory/rules edits, routine git/shell · it holds the build rules
     gathered from the retired `leancode` (plan and goal, proof per kind, build lean, verify, review on risk, audit,
-    land, report) · medium to large work → `dispatch` from the main session (4g), enforced by `implement`'s size gate before any edit · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
+    land, report) · in a project session the build goes to the advisor (4g), enforced by `implement`'s gate before any edit; the advisor's workers build through `implement` · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
     → "ทำของใหม่เลย แต่รวบรวมของเดิมมาใช้".
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot" = run the whole list to the end** — blocking order, no stop between
     items; a question mid-run → pick or park, log in `HANDOFF.md`, go on; questions and parked items reach the user
@@ -388,6 +398,9 @@ Every project, every session, every subagent. The why of each rule, with the use
     code and rules behind it first, then name it for what it does to the user's work (e.g. a profile that makes the flat
     price apply only to the chosen wheel counts is named for that, not a vague "แบบเหมาตามล้อ") · a rename sweeps every
     place the old name shows (The dev drift) · the user 2026-11-24: «ตอนตั้งชื่อให้สอดคล้องกับการทำงานและกฎ».
+12c. **Every wording change goes through skill `humanizer`** — UI copy, hints, toasts, error messages, labels, docs
+    text a user reads: write the new words, run them through `humanizer`, then put them in · applies to subagents and
+    worker briefs that change wording · the user 2026-12-14: «ทุกครั้งที่แก้คำต่างๆ ให้ใช้ humenizer».
 
 ## Code
 

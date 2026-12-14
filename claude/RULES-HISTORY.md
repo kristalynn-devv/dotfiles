@@ -160,12 +160,19 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
    hybrid ("ใช้แบบผสม แก้เลย"): dispatch moved back to the project's main session (skill `dispatch`) and the advisor
    keeps knowledge only, after the app refused the advisor's session starts (its turns begin with another session's
    message) so workers ran as invisible subagents, a 3-hour build ran full e2e in every builder, and two tlt-ops main
-   sessions dispatched on one branch in two patterns
-4h. **A session started from a brief runs on Opus, effort high** — 2026-11-28 workers were to pick "auto" ("ตอน
+   sessions dispatched on one branch in two patterns; 2026-12-14 the build moved back to the advisor ("session ที่คุย
+   คุยไปปกติ แต่เมื่อสรุปแล้ว ส่งให้ advisor ทุกอย่าง แล้วถึงตอน implement ให้ advisor แยกแต่ละงานเอง และเราสามารถตาม
+   งานจาก session ที่ส่ง หรือตามจาก advisor ได้" → "เอาแบบนี้ แก้เลย"): project sessions send every summary and all
+   build work there (`ask-advisor`), the advisor runs `dispatch` and reports each step back; the start refusal is
+   met by workers being subagents and Cursor, not sessions (the cost: not in the sidebar, followed through the
+   advisor's table and reports), and one advisor per project is the one dispatcher
+4h. **Who builds a slice, by size** (was: a session started from a brief runs on Opus, effort high) — 2026-11-28 workers were to pick "auto" ("ตอน
    implement ของ worker ให้เลือก อัตโนมัติ"; Claude sessions have no auto, so they inherited the parent's model);
    2026-12-04 easy work → Sonnet ("งานง่ายใช้ Sonnet"); 2026-12-08 replaced by Opus high for every briefed session,
    main sessions (4d continuation, the advisor) keeping the user's pick ("ตอนส่ง brief ไป session ใหม่ให้ใช้แค่ opus
-   high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้")
+   high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้"); 2026-12-14 the advisor's workers picked by size: small to medium →
+   Sonnet subagent, large → Cursor, high-risk → Opus subagent or Cursor, two failed Sonnet rounds → Opus ("งานใหญ่ส่ง
+   cursor งานเล็ก-กลางส่ง sonnet ดีไหม ลองพิจรณา" → "เอาแบบนี้ แก้เลย"); other briefed sessions stay on Opus high
 5. **Review only high-risk changes; the full test suite runs at "push"** — as `leancode` tunables:
    **`review.when: risky only`** and **`autopilot.review: by risk`** (leancode 5.12.0+) · a high-risk change (hard to
    undo, or touching security, money or user data) gets its review round before its commit — leancode's round plus the

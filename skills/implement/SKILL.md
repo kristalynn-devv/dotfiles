@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Sizes the work first: small is built here, medium to large is sliced and sent to worker sessions from this main session (skill dispatch). States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Gates the build first: a project session sends the work to the advisor (ask-advisor), which slices it and gives each slice to a worker by size; workers build through this walk. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -26,26 +26,22 @@ The build side of plan → build: the decisions are settled and the next move is
 
 **A build step with a skill of its own runs through that skill** — tests for new behavior, a bug that doesn't yield at first look, UI or visual work, a new boundary or module reshape, a review, a merge conflict, a prototype, docs research, a step only a person can take. **Read skill `build-steps` before such a step**: it maps each to its skill, says what proof is still owed, and holds the install commands and fallbacks. That skill supplies the how; this walk still decides what has to be proven (Kind, §3). Check each one this change needs is there before §1; missing → say so at once, do its step from this walk, and say so in §8.
 
-## Size gate — before the goal, before any edit
+## Gate — who builds, before any edit
 
-The user's split (`~/.claude/CLAUDE.md` › Working rules 4g, 10; the user 2026-11-24, 2026-11-28, and 2026-12-08 after
-sessions built medium work themselves: "ทำไมตอน implementation ไม่ใช้ที่เลือกไว้?" → "เพิ่มเลย"). Say the call in
-one line before anything else: "ขนาด: เล็ก → ทำที่นี่ (<why>)" or "ขนาด: กลาง/ใหญ่ → แตก worker (<why>)".
+The user's workflow (`~/.claude/CLAUDE.md` › Working rules 4g, 4h, 10; the user 2026-12-14: "ถึงตอน implement ให้
+advisor แยกแต่ละงานเอง" → "เอาแบบนี้ แก้เลย"; first set 2026-12-08 after sessions built work themselves: "ทำไมตอน
+implementation ไม่ใช้ที่เลือกไว้?"). Say the call in one line before anything else.
 
-- **Small → build here, through this walk**: every decision made, the files and exact change known (about 1–3 files
-  in one repo), no migration, no money / security / user-data logic, no new design or UX choice, no boundary or module
-  reshape.
-- **Medium to large, or unsure → don't edit here; dispatch it with skill `dispatch`** from this session (the main
-  session): several files or layers, a migration, money / security / user data, a design question, a cause not yet
-  found, tests to plan, or items that build on each other. This session settles the decisions, slices the work, starts
-  a worker session per slice, follows, checks and merges (the user 2026-12-10: "ใช้แบบผสม แก้เลย"). Past decisions
-  or research the repo doesn't settle → ask the advisor first (`ask-advisor`).
-- **Skip the gate** when this session is a worker (its brief came from a main session's `dispatch`, or it is a Cursor
-  slice), or when the user said in this conversation to build it here.
-- No worker can be started (the start is refused on this turn and the engineer is away) → dispatch §2 says what waits;
-  build here only on the engineer's word.
-- In a run-to-the-end list (§10), a medium-to-large item is dispatched to a worker and the run goes on with the next
-  item; it is listed in the end-of-run report.
+- **A project session (the one the engineer talks to) → don't edit; send the work to the advisor** with skill
+  `ask-advisor` (Ask: work, or summary when a discussion just closed), whatever its size. Line: "→ ส่ง advisor
+  (<n> งาน)". The advisor slices it, picks the worker by size, checks, merges and reports back here.
+- **A worker** (the brief came from the advisor's `dispatch`: a Sonnet or Opus subagent, or a Cursor slice) → build
+  here through this walk; the gate is passed. Line: "worker: <slice>".
+- **The engineer said in this conversation to build it here** → build here through this walk. Line: "ทำที่นี่ (สั่งเอง)".
+- **The advisor cannot be reached** (no session and the start is refused, or no reply when the work cannot wait) →
+  say so; build here only on the engineer's word.
+- In a run-to-the-end list (§10) in a project session, the whole list goes to the advisor as one work message, marked
+  run to the end.
 
 ## Goal and tier — before the first edit
 
