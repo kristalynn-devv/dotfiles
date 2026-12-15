@@ -12,7 +12,7 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
 code, `implement` takes it, whatever the size (Working rules 10). The project session sends the settled work to the
-project's advisor, which slices it and sends each slice to a worker by size (skill `dispatch`, Working rules 4g, 4h). `implement` gathers the rules of the retired `leancode` (2026-11-28).
+project's advisor, which slices it and sends each slice to Cursor (skill `dispatch`, Working rules 4g, 4h). `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -335,16 +335,16 @@ Every project, every session, every subagent. The why of each rule, with the use
    · it does not build code itself, unless the user says to build it here · **the advisor** → skill `advisor`, in its
    own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor
    session per project titled `advisor-<project>`, in the sidebar section `advisor` · it answers, researches and files
-   in the wiki, and runs the build through skill `dispatch`: slices, sends each slice to a worker by size (4h), checks,
+   in the wiki, and runs the build through skill `dispatch`: slices, sends each slice to Cursor (4h), checks,
    merges `--no-ff` into the base branch and reports back to the sending session at each step · the work is followed
    from either side: the advisor's table, or the reports in the sending session · one advisor per project = one
    dispatcher, so two sessions never send work on one branch · a batch of feedback → skill `feedback`.
-4h. **Who builds a slice, by size** (the user 2026-12-14: "งานใหญ่ส่ง cursor งานเล็ก-กลางส่ง sonnet" → "เอาแบบนี้")
-   · the advisor's workers are subagents and Cursor, because the app refuses a session start on a turn another
-   session's message began, and the advisor's turns begin that way · small to medium → a Sonnet subagent
-   (`model: "sonnet"`) in its own worktree · large → Cursor (`cursor-dispatch`, `--model auto`; this rule is the user's
-   standing ask) · high-risk (money, security, user data, migration, hard to undo), any size → an Opus subagent
-   (`model: "opus"`) or Cursor, never Sonnet · a Sonnet slice that fails its check twice → redone by an Opus subagent ·
+4h. **Every slice goes to Cursor** (the user 2026-12-15: "ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง"; replaces the
+   2026-12-14 split by size, Sonnet for small to medium) · the advisor sends each slice, any size, to Cursor
+   (`cursor-dispatch`, `--model auto`; this rule is the user's standing ask) in its own worktree · Cursor unavailable
+   (not logged in, unreachable, quota) or a slice that fails its check twice on Cursor → an Opus subagent
+   (`model: "opus"`), said in the report · workers are Cursor and subagents, not sessions, because the app refuses a
+   session start on a turn another session's message began, and the advisor's turns begin that way ·
    other sessions started from a brief (research, side work, a session the user asks for) pass
    `model: "claude-opus-5-5"`, `effort: "high"` (the user 2026-12-08) · **a main session keeps the user's pick**
    (`model` and `effort` unset): the 4d continuation, and an advisor session when `ask-advisor` starts it · the app caps

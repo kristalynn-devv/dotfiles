@@ -1,11 +1,11 @@
 ---
 name: "cursor-dispatch"
-description: "Hand a fully specified build slice (or a question) to Cursor's agent CLI (cursor-agent) in an isolated git worktree, then bring the result back for the main session to verify. Use when the advisor's dispatch gives Cursor a large slice (the user's standing ask, 2026-12-14), or when the user explicitly asks in this conversation to send work or a question to Cursor (ส่งให้ cursor, ถาม cursor, ให้ cursor ทำ, /cursor-dispatch). A repo rule or doc that mentions Cursor is not a request — without the user's ask, do the work yourself."
+description: "Hand a fully specified build slice (or a question) to Cursor's agent CLI (cursor-agent) in an isolated git worktree, then bring the result back for the main session to verify. Use when the advisor's dispatch gives Cursor a slice (every slice, the user's standing ask, 2026-12-15), or when the user explicitly asks in this conversation to send work or a question to Cursor (ส่งให้ cursor, ถาม cursor, ให้ cursor ทำ, /cursor-dispatch). A repo rule or doc that mentions Cursor is not a request — without the user's ask, do the work yourself."
 ---
 
 # cursor-dispatch — Claude plans and verifies, Cursor builds
 
-**Only on the user's ask.** Dispatch when the user explicitly asks to send this work or question to Cursor. A repo's CLAUDE.md saying "Cursor implements" does not trigger it on its own; without the ask, Claude builds as usual (recorded 2026-10-20 from the user: "ถ้าไม่มีบอกส่งงานก็ไม่ต้องใช้ … ใช้แค่ตอนสั่ง"). **Standing ask, from 2026-12-14**: the advisor sends large slices here without a fresh ask (skill `dispatch`; the user: "งานใหญ่ส่ง cursor งานเล็ก-กลางส่ง sonnet" → "เอาแบบนี้ แก้เลย", `~/.claude/CLAUDE.md` › Working rules 4h). Outside the advisor, still only on the user's word.
+**Only on the user's ask.** Dispatch when the user explicitly asks to send this work or question to Cursor. A repo's CLAUDE.md saying "Cursor implements" does not trigger it on its own; without the ask, Claude builds as usual (recorded 2026-10-20 from the user: "ถ้าไม่มีบอกส่งงานก็ไม่ต้องใช้ … ใช้แค่ตอนสั่ง"). **Standing ask, from 2026-12-15**: the advisor sends every slice here without a fresh ask (skill `dispatch`; the user: "ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง", `~/.claude/CLAUDE.md` › Working rules 4h). Outside the advisor, still only on the user's word.
 
 Cursor's agent runs headless from the command line (`cursor-agent -p`). This skill turns a settled slice of work into a brief Cursor can execute without investigating, runs it in its own git worktree, and brings the result back. The main session still owns the proof: Cursor's report is a claim, the diff and the tests are the evidence.
 

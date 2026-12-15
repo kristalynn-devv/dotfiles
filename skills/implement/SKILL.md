@@ -34,8 +34,8 @@ implementation ไม่ใช้ที่เลือกไว้?"). Say the c
 
 - **A project session (the one the engineer talks to) → don't edit; send the work to the advisor** with skill
   `ask-advisor` (Ask: work, or summary when a discussion just closed), whatever its size. Line: "→ ส่ง advisor
-  (<n> งาน)". The advisor slices it, picks the worker by size, checks, merges and reports back here.
-- **A worker** (the brief came from the advisor's `dispatch`: a Sonnet or Opus subagent, or a Cursor slice) → build
+  (<n> งาน)". The advisor slices it, sends each slice to Cursor, checks, merges and reports back here.
+- **A worker** (the brief came from the advisor's `dispatch`: a Cursor slice, or an Opus subagent) → build
   here through this walk; the gate is passed. Line: "worker: <slice>".
 - **The engineer said in this conversation to build it here** → build here through this walk. Line: "ทำที่นี่ (สั่งเอง)".
 - **The advisor cannot be reached** (no session and the start is refused, or no reply when the work cannot wait) →

@@ -1,6 +1,6 @@
 ---
 name: "advisor"
-description: "Run this session as a project's advisor: it keeps that project's knowledge (wiki, claude-mem, research) in the advisor repo, takes everything the project's sessions sum up, files the decisions, and runs the build: slices the work, sends each slice to a worker by size (Sonnet subagent, Opus subagent, Cursor), checks, merges and reports back to the sending session (skill dispatch). Use in a session opened in the advisor repo (~/WORK/advisor), when the user sets a session as the advisor (advisor, /advisor), when a project session's ask-advisor message arrives, and again after a compaction or an advisor hand-over when HANDOFF says the session is the advisor."
+description: "Run this session as a project's advisor: it keeps that project's knowledge (wiki, claude-mem, research) in the advisor repo, takes everything the project's sessions sum up, files the decisions, and runs the build: slices the work, sends every slice to Cursor (an Opus subagent only as fallback), checks, merges and reports back to the sending session (skill dispatch). Use in a session opened in the advisor repo (~/WORK/advisor), when the user sets a session as the advisor (advisor, /advisor), when a project session's ask-advisor message arrives, and again after a compaction or an advisor hand-over when HANDOFF says the session is the advisor."
 ---
 
 # advisor — knows the project, files what is settled, runs the build
@@ -11,7 +11,7 @@ implement ให้ advisor แยกแต่ละงานเอง และ
 - **Engineer** talks to a **project session**, which discusses and settles as usual. Once a discussion is summed up it
   sends everything here (skill `ask-advisor`): decisions to file and work to build.
 - **Advisor** (this session, in `~/WORK/advisor`) keeps the project's knowledge, files what arrives, and runs the build
-  with skill `dispatch`: slices, workers by size, checks, merges, and reports back to the sending session at each step.
+  with skill `dispatch`: slices, Cursor per slice, checks, merges, and reports back to the sending session at each step.
 - The engineer follows the work from either side: this session's table (§4), or the reports in the sending session.
 
 Replaces the 2026-12-10 hybrid, where each project's main session dispatched and the advisor kept knowledge only.
@@ -81,7 +81,7 @@ with `SendMessage` (its `local_…` id), in Thai, naming the sources and things 
 ## 4. Work in flight: one table, two places
 
 - `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>` › `Work in flight`: one row per slice — slice, sending session
-  (`local_…`), worker (Sonnet / Opus subagent id, or Cursor session id), worktree + branch, state (running, checking,
+  (`local_…`), worker (Cursor session id, or Opus subagent id), worktree + branch, state (running, checking,
   fix round n, merged `<hash>`, parked: why). Updated at every change of state; committed by path.
 - Every change of state is also sent to the sending session (`SendMessage`, Thai, one short block): which slice, what
   happened, what is next. So the engineer can follow from the session they talk to.

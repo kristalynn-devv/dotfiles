@@ -1,6 +1,6 @@
 ---
 name: "feedback"
-description: "Take a batch of feedback (a numbered list from a team, a weekly review, testers, screenshots) and run it to the end: the project session saves it verbatim, splits it into items and settles the questions; the advisor builds each work stream through its workers (Sonnet / Opus / Cursor by size), checks every result, and the report comes back item by item. Use when the user pastes or forwards feedback to implement (feedback, ข้อเสนอแนะ, แก้ตาม feedback, Week N feedback, ทีมบัญชีส่งมา, /feedback). Works in any repo."
+description: "Take a batch of feedback (a numbered list from a team, a weekly review, testers, screenshots) and run it to the end: the project session saves it verbatim, splits it into items and settles the questions; the advisor builds each work stream through Cursor, checks every result, and the report comes back item by item. Use when the user pastes or forwards feedback to implement (feedback, ข้อเสนอแนะ, แก้ตาม feedback, Week N feedback, ทีมบัญชีส่งมา, /feedback). Works in any repo."
 ---
 
 # feedback — one batch of feedback, run to the end
@@ -53,7 +53,7 @@ One table, in this session only (not yet in HANDOFF), one row per item number as
 ## 3. Build the streams (the advisor)
 
 - The project session's work message carries the table, the path to `feedback.md` and the engineer's answers.
-- One worker per stream by size (dispatch §1–2: Sonnet subagent, Opus subagent for high-risk, Cursor for large), each
+- One Cursor run per stream (dispatch §1–2; Opus subagent only as fallback), each
   in its own worktree, independent streams started together.
 - Every brief (dispatch template) and Cursor brief (cursor-dispatch §2) adds:
   - `Feedback verbatim: .scratch/<…>/feedback.md, ข้อ <n…>` (the worker reads the user's own words, not only the
