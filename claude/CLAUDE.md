@@ -349,7 +349,9 @@ Every project, every session, every subagent. The why of each rule, with the use
    **every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
    medium"; replaces the 2026-12-08 Opus high and the main-session exception): every `start_session` passes
    `model: "claude-opus-5-5"`, `effort: "medium"` — a research or side session, the 4d continuation, an advisor
-   session `ask-advisor` starts · the app caps both at the starting session's own; a lower parent gives its own, say
+   session `ask-advisor` starts · implementation stays as it was (the user 2026-12-15: "แต่ implememt เหมือนเดิม"):
+   every slice to Cursor `--model auto`, an Opus subagent only as fallback; the Opus-medium rule is for sessions,
+   not for the build · the app caps both at the starting session's own; a lower parent gives its own, say
    so in the line announcing the session.
 5. **Review only high-risk changes; the deploy-gating checks run at "push"** — high-risk (hard to undo, security,
    money, user data) → a review round before its commit (`code-review` Standards/Spec, or `/code-review`) · everything
