@@ -1,6 +1,6 @@
 ---
 name: "advisor"
-description: "Run this session as a project's advisor: it keeps that project's knowledge (wiki, claude-mem, research) in the advisor repo, answers the main session when it calls (a hard-to-reverse decision, a problem unsolved after two rounds, high-risk work, questions, research, a review), files decisions, and sends work out (skill dispatch) only when the engineer says so. Use in a session opened in the advisor repo (~/WORK/advisor), when the user sets a session as the advisor (advisor, /advisor), when a project session's ask-advisor message arrives, and again after a compaction or an advisor hand-over when HANDOFF says the session is the advisor."
+description: "Run this session as a project's advisor: it keeps that project's knowledge (wiki, research) in the advisor repo, answers the main session when it calls (a hard-to-reverse decision, a problem unsolved after two rounds, high-risk work, questions, research, a review), files decisions, and sends work out (skill dispatch) only when the engineer says so. Use in a session opened in the advisor repo (~/WORK/advisor), when the user sets a session as the advisor (advisor, /advisor), when a project session's ask-advisor message arrives, and again after a compaction or an advisor hand-over when HANDOFF says the session is the advisor."
 ---
 
 # advisor — knows the project, answers, files, reviews
@@ -41,8 +41,7 @@ Read in this order before answering or briefing:
 
 1. The project's wiki, `~/WORK/advisor/wiki/<project>/` (skill `llm-wiki`): `index.md` first, then the pages it points
    to. No wiki yet → `llm-wiki` init on the first thing worth filing.
-2. claude-mem (skill `claude-mem:mem-search`): what past sessions in that project did and decided.
-3. The project repo itself: its CLAUDE.md, memory, HANDOFF.md, PRDs and code (`~/.claude/CLAUDE.md` › Working rules
+2. The project repo itself: its CLAUDE.md, memory, HANDOFF.md, PRDs and code (`~/.claude/CLAUDE.md` › Working rules
    2, 2a).
 
 **Research** what none of these settle (skill `mattpocock-skills:research`, or a read-only subagent; docs via

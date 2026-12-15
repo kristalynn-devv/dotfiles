@@ -15,8 +15,8 @@ What is in use:
   `resume`, `db-access` (gitignored).
 - Skills outside this repo, in `~/.claude/skills`: `graphify`, `humanizer`, `impeccable`, `playwright-cli`,
   `security-audit`.
-- Plugins, user scope: `mattpocock-skills`, `context7`, `impeccable`, `daisyui`, `caveman`, `claude-mem` (16.1.6),
-  `task-observer` (3.12.2). claude.ai-synced: `design`.
+- Plugins, user scope: `mattpocock-skills`, `context7`, `impeccable`, `daisyui`, `caveman`,
+  `task-observer` (3.12.2). `claude-mem` (16.1.6) installed but disabled since 2026-12-15. claude.ai-synced: `design`.
 - Cursor: `cursor/rules/*.mdc`, `cursor/hooks.json` → `cursor/guard.sh`.
 - The advisor repo `~/WORK/advisor` (its own git, private GitLab remote since 2026-12-10) holds `projects.md`, its HANDOFF and every project's wiki.
 
@@ -31,7 +31,7 @@ What is in use:
   `git status`). `WAYFINDER-LEANCODE.md` became `~/.claude/CLAUDE.md` › Workflow; `session-commit-and-leancode.mdc` became
   `session-commit.mdc`.
 - **Advisor workflow** [user, 2026-11-28]: engineer in a project session → `ask-advisor` → the advisor session in
-  `~/WORK/advisor` (skill `advisor`, which replaced `hub-session`) answers from the wiki, claude-mem and the repo,
+  `~/WORK/advisor` (skill `advisor`, which replaced `hub-session`) answers from the wiki and the repo,
   researches, sends medium to large work to Cursor or worker sessions, checks and merges. Wikis are central
   (`llm-wiki`). One advisor session per project, `advisor-<project>`, knowledge still central [user, 2026-12-10: "แยก
   session ต่อโปรเจค"].
@@ -42,6 +42,10 @@ What is in use:
   project's main session (worker sessions, one sidebar section per stream, check, merge, whole check once); `advisor`
   answers, researches, files and reviews on request; Cursor only when the user says (the 2026-11-24 standing ask
   ended).
+- **claude-mem disabled** [user, 2026-12-15: "ปิดเลย แก้ skill ด้วย"]: `enabledPlugins` → false in
+  `~/.claude/settings.json`; data kept in `~/.claude-mem` (1.0G) for a later re-enable. Why: only `advisor` read it
+  (now wiki → repo), it spent the user's Claude quota and per-session context, and its `work_state_write` overlapped
+  `HANDOFF.md`. The setup note below is kept for a re-enable.
 - **claude-mem** [user, 2026-11-26]: provider `claude` (the user's own plan, no cmem.ai account), cloud sync off,
   telemetry off, native auto-memory kept. Its worker needs a `claude` CLI: `~/.local/bin/claude` is a wrapper that runs
   the newest binary bundled with the Claude desktop app; `~/.claude-mem/settings.json` `CLAUDE_CODE_PATH` points at it.
