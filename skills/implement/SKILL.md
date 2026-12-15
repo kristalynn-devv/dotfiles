@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Gates the build first: a project session sends the work to the advisor (ask-advisor), which slices it and gives each slice to a worker by size; workers build through this walk. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews only high-risk changes, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Builds in this session by default and calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -26,22 +26,18 @@ The build side of plan → build: the decisions are settled and the next move is
 
 **A build step with a skill of its own runs through that skill** — tests for new behavior, a bug that doesn't yield at first look, UI or visual work, a new boundary or module reshape, a review, a merge conflict, a prototype, docs research, a step only a person can take. **Read skill `build-steps` before such a step**: it maps each to its skill, says what proof is still owed, and holds the install commands and fallbacks. That skill supplies the how; this walk still decides what has to be proven (Kind, §3). Check each one this change needs is there before §1; missing → say so at once, do its step from this walk, and say so in §8.
 
-## Gate — who builds, before any edit
+## Gate — build here, call the advisor only when needed
 
-The user's workflow (`~/.claude/CLAUDE.md` › Working rules 4g, 4h, 10; the user 2026-12-14: "ถึงตอน implement ให้
-advisor แยกแต่ละงานเอง" → "เอาแบบนี้ แก้เลย"; first set 2026-12-08 after sessions built work themselves: "ทำไมตอน
-implementation ไม่ใช้ที่เลือกไว้?"). Say the call in one line before anything else.
+`~/.claude/CLAUDE.md` › Working rules 4g (the user 2026-12-15: "ตัวหลักทำเองเป็นค่าเริ่มต้น"). Build in this session
+through this walk. Before the first edit, and again when one of these comes up mid-walk, ask the advisor (skill
+`ask-advisor`) first:
 
-- **A project session (the one the engineer talks to) → don't edit; send the work to the advisor** with skill
-  `ask-advisor` (Ask: work, or summary when a discussion just closed), whatever its size. Line: "→ ส่ง advisor
-  (<n> งาน)". The advisor slices it, sends each slice to Cursor, checks, merges and reports back here.
-- **A worker** (the brief came from the advisor's `dispatch`: a Cursor slice, or an Opus subagent) → build
-  here through this walk; the gate is passed. Line: "worker: <slice>".
-- **The engineer said in this conversation to build it here** → build here through this walk. Line: "ทำที่นี่ (สั่งเอง)".
-- **The advisor cannot be reached** (no session and the start is refused, or no reply when the work cannot wait) →
-  say so; build here only on the engineer's word.
-- In a run-to-the-end list (§10) in a project session, the whole list goes to the advisor as one work message, marked
-  run to the end.
+- a decision that is hard to reverse: structure, schema, API;
+- the same problem not solved after 2 rounds: re-check the assumptions first; still unclear → the advisor or the user;
+- high-risk work: auth, money, migration, deleting data.
+
+Sending work to Cursor or worker sessions (skills `dispatch`, `cursor-dispatch`) only when the user says so. A pure
+question is answered, not walked.
 
 ## Goal and tier — before the first edit
 
@@ -61,7 +57,7 @@ implementation ไม่ใช้ที่เลือกไว้?"). Say the c
 | §1 Plan, Kind, Structure | before the task list and the first edit (above the typo tier) | `references/plan.md` |
 | Kind procedure | before the task list, your kind's section only (not needed for a plain feature or the typo tier) | `references/kinds.md` |
 | §2 Build lean (rest), §3 Verify | before the first edit and before the baseline run | `references/build.md` |
-| §4 Self-review, Optimize | before the review round on a high-risk change, and before Optimize | `references/review.md` |
+| §4 Self-review, Optimize | before the review round (Full tier: ordinary and high-risk work), and before Optimize | `references/review.md` |
 | §5 Split across agents | before the first spawn, and before any split beyond one read-only agent | `references/split.md` |
 | §6 `HANDOFF.md` | before creating, updating or resuming from it | `references/handoff.md` |
 | §7 Audit, Land, §8 Report, §9 Doc hygiene | before the audit, before any commit, merge or push, and before the report | `references/close.md` |
@@ -70,7 +66,7 @@ implementation ไม่ใช้ที่เลือกไว้?"). Say the c
 
 Can't read a gate's file → its step's rule here is the rule; a split or autopilot without its file doesn't happen (serialize, or walk the first task the ordinary way) and §8 says so.
 
-**Checks and review, as set for this user.** A commit inside the walk gets a light check only: it builds, lint and type-check of the touched code pass, the relevant tests are green, nothing errors. The project's whole check — the jobs its CI runs before deploy — runs once at "push" (`~/.claude/CLAUDE.md` › Git §What "push" runs first). The delegated review round runs only on a high-risk change (hard to undo, or touching security, money, or user data), before its commit; no round on other changes, at Land, at push, or at the end of an autopilot run, and §8 says those were not reviewed. A high-risk change also runs the whole check before its commit, except in a worker: a slice briefed by the main session (a worker session, a builder subagent, a Cursor slice) runs the light check only, high-risk included, and the main session runs the whole check once on the finished work (dispatch §4; the user 2026-12-10: "แก้เลย", after a 3-hour build where every builder ran the full toll e2e).
+**Checks and review, as set for this user** (`~/.claude/CLAUDE.md` › Working rules 5, 6). While working: only the tests for what changed. When the work ends: the full set once (the jobs the repo's CI runs before deploy), then the review by size — small: read the diff yourself; ordinary: one separate reviewer (`references/review.md`); high-risk: a separate reviewer, then the user looks. Small pieces asked for during a conversation: spot-check each, no reviewer per piece; the full set and the review run once before commit / push / PR or when the user says it is done; high-risk is reviewed at once. §8 says what was tested and what was not.
 
 ## §2 Safety rules while building
 

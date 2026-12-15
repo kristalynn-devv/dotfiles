@@ -11,8 +11,8 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
-code, `implement` takes it, whatever the size (Working rules 10). The project session sends the settled work to the
-project's advisor, which slices it and sends each slice to Cursor (skill `dispatch`, Working rules 4g, 4h). `implement` gathers the rules of the retired `leancode` (2026-11-28).
+code, `implement` takes it, whatever the size (Working rules 10). The session the engineer talks to builds it itself by default; the
+advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -32,8 +32,7 @@ Before starting anything that isn't a quick question, check in this order:
    → Plan first, don't write code yet (`mattpocock-skills:wayfinder` in Chart mode, or another planner that fits
    better).
 3. **The way is clear — you know what to change and where**
-   → Build through `implement`: the project session sends it to the advisor (`ask-advisor`, Ask: work), which runs
-   `dispatch`.
+   → Build through `implement`, in this session (Working rules 4g, 10).
 
 Not sure whether it's 2 or 3 → plan first, then ask the user one question.
 
@@ -166,10 +165,13 @@ From 2026-10-31 the dev asked: "ต่อไปนี้อยากให้เ
 
 - **Signals to learn from**: a correction ("ไม่ใช่", "หมายถึง…", "ทำไมไม่…"), the same instruction given a second time,
   a reply that overrides what I proposed, a "จดไว้ / ต่อไปนี้ / ทุกครั้ง".
-- **When one appears**: fix the work first; then record the habit in the same turn, with the dev's words and the date —
-  how the dev works → The dev (this section); a working rule → Working rules (or the topic section or file such as
-  Git, `DB-ACCESS.md`); a project fact → that project's memory. Say in one line what was recorded and where.
-- **Second time the same instruction is given** → propose making it a default, with the exact wording to add.
+- **When one appears** — the user corrects the same thing again, or a slip came from not knowing a project rule (the
+  user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น"): fix the work first, then **propose one line**, written as what
+  to do and when it applies, and say where it would go: how the dev works → The dev; a working rule → Working rules
+  (or Git, `DB-ACCESS.md`); a project fact → that project's memory; the project's shared CLAUDE.md / AGENTS.md only
+  when the user names that file. **Record it only after the user confirms**, with the user's words and date.
+- A proposed line that repeats or contradicts an existing one → change the existing line instead, and remove what it
+  makes stale.
 - **Don't record one-offs, guesses or anything sensitive**; update or remove a line that turns out wrong instead of
   adding a contradicting one.
 - **Subagents** don't write here; they report what they noticed and the main session records it.
@@ -196,24 +198,25 @@ No per-project setup needed.
 
 ## What "push" runs first
 
-Push runs **the checks that gate deploy** (Working rules items 5–6): read the repo's CI config (e.g.
+Push runs **the checks that gate deploy** (Working rules items 5–6), unless that full set already passed on the same
+code when the work ended (item 6) — then it is not run again: read the repo's CI config (e.g.
 `.gitlab-ci.yml`) for the jobs that run on the target branch before its package/deploy stage, and run those same checks
 locally on everything being pushed, so the pipeline does not stop the deploy. Not the rest of the repo's suite (e2e,
-script tests, `make check`) unless CI runs them before deploy. No CI config → the light check (item 6). No review round
-at push — a high-risk change already had its round before its commit (item 5). A failure → stop, fix it (Working rules
-10), re-run, then push. Commits along the way only had the light check. The user 2026-11-17, after a full
+script tests, `make check`) unless CI runs them before deploy. No CI config → build, type-check and the tests for what changed. No review round
+at push — the review ran once when the work ended (item 5). A failure → stop, fix it (Working rules
+10), re-run, then push. Commits along the way only had the narrow tests. The user 2026-11-17, after a full
 `make check` (e2e included) ran at push: "ใครสั่งรัน full test suite" · "แก้เป็นรันให้ไม่ติด deploy".
 
 ## Commit and push on judgment
 
 The user, 2026-10-31: "เรื่อง commit กับ push เอาตามสมควร". No need to wait for the word:
 
-- **Commit** when a coherent piece of work is done and has passed the light check (Working rules item 6) —
+- **Commit** when a coherent piece of work is done and has passed its checks (Working rules items 5–6) —
   this session's own changes only, one commit per piece.
 - **Push** when a set of work is finished and the push checks pass (§What "push" runs first) — to the dev branch, by
   the rules above.
 - **Work done in a worktree → merge it into the local dev branch right away, don't push** — `git merge --no-ff
-  <branch>` into the local dev branch as soon as the work is done and light-checked, so the user can test it locally
+  <branch>` into the local dev branch as soon as the work is done and checked, so the user can test it locally
   first · push waits for the word "push" (this overrides push on judgment for worktree work) · then remove the
   worktree and branch as the repo's memory says · the user (2026-11-06): "เมื่อทำใน worktree เสร็จแล้ว merge เข้า dev
   ไปก่อน เพื่อจะเทส local ก่อนยังไม่ต้องpush"
@@ -327,41 +330,34 @@ Every project, every session, every subagent. The why of each rule, with the use
    (e) check the context size at the start of every user turn; past ~500k, 4d first · a request building on nothing
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
-4g. **Talk in the project session, build through the advisor** (the user 2026-12-14: "session ที่คุย คุยไปปกติ แต่เมื่อ
-   สรุปแล้ว ส่งให้ advisor ทุกอย่าง แล้วถึงตอน implement ให้ advisor แยกแต่ละงานเอง และเราสามารถตามงานจาก session ที่ส่ง
-   หรือตามจาก advisor ได้" → "เอาแบบนี้ แก้เลย"; replaces the 2026-12-10 hybrid, where the main session dispatched) ·
-   **the project session** (the one the engineer talks to) discusses and settles as usual; once a discussion is summed
-   up it sends everything to the advisor through skill `ask-advisor`, unasked: decisions to file, and the work to build
-   · it does not build code itself, unless the user says to build it here · **the advisor** → skill `advisor`, in its
-   own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor
-   session per project titled `advisor-<project>`, in the sidebar section `advisor` · it answers, researches and files
-   in the wiki, and runs the build through skill `dispatch`: slices, sends each slice to Cursor (4h), checks,
-   merges `--no-ff` into the base branch and reports back to the sending session only when the work is done or blocked on the engineer (each message
-   wakes that session and re-reads its whole context; the user 2026-12-15 "แก้เลย") · the work is followed from either
-   side: the advisor's table, or a status ask from the sending session · one advisor per project = one
-   dispatcher, so two sessions never send work on one branch · a batch of feedback → skill `feedback`.
-4h. **Every slice goes to Cursor** (the user 2026-12-15: "ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง"; replaces the
-   2026-12-14 split by size, Sonnet for small to medium) · the advisor sends each slice, any size, to Cursor
-   (`cursor-dispatch`, `--model auto`; this rule is the user's standing ask) in its own worktree · Cursor unavailable
-   (not logged in, unreachable, quota) or a slice that fails its check twice on Cursor → an Opus subagent
-   (`model: "opus"`), said in the report · workers are Cursor and subagents, not sessions, because the app refuses a
-   session start on a turn another session's message began, and the advisor's turns begin that way ·
-   **every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
-   medium"; replaces the 2026-12-08 Opus high and the main-session exception): every `start_session` passes
-   `model: "claude-opus-5-5"`, `effort: "medium"` — a research or side session, the 4d continuation, an advisor
-   session `ask-advisor` starts · implementation stays as it was (the user 2026-12-15: "แต่ implememt เหมือนเดิม"):
-   every slice to Cursor `--model auto`, an Opus subagent only as fallback; the Opus-medium rule is for sessions,
-   not for the build · the app caps both at the starting session's own; a lower parent gives its own, say
-   so in the line announcing the session.
-5. **Review only high-risk changes; the deploy-gating checks run at "push"** — high-risk (hard to undo, security,
-   money, user data) → a review round before its commit (`code-review` Standards/Spec, or `/code-review`) · everything
-   else: no review round, not per ticket, not at the end of a run-to-the-end list, not at push · at "push", once, on everything going up: the checks the repo's CI runs before
-   deploy, nothing more (Git §What "push" runs first).
-6. **A commit gets a light check only** — it builds, lint/type-check of the touched code passes, the relevant tests
-   are green, nothing errors · for a worker's commit, run by the advisor that checks it (dispatch §4) · the full suite
-   waits for "push" (item 5).
-6a. **Work left uncommitted or unpushed → ask once, saying what each would do** — "commit → light check + commit
-   <files> on <branch>" · "push → deploy-gating checks + merge `--no-ff` to <dev> + `git push origin <dev>`, plus other
+4g. **The main session builds; the advisor is called only when needed** (the user 2026-12-15, brief "ปรับ workflow ให้
+   เร็วขึ้น": "ตัวหลักทำเองเป็นค่าเริ่มต้น"; replaces the 2026-12-14 "send everything to the advisor") · the session
+   the engineer talks to builds the work itself through `implement` · it calls the advisor (skill `ask-advisor`) only
+   for: (a) a decision that is hard to reverse (structure, schema, API); (b) a problem not solved after 2 rounds:
+   re-check the assumptions first, then ask the advisor or the user; (c) high-risk work (auth, money, migration,
+   deleting data) · **the advisor** → skill `advisor`, in its own repo `~/WORK/advisor` (every project's wiki under
+   `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor session per project titled `advisor-<project>`, in the
+   sidebar section `advisor`: it answers from the wiki and research, files decisions, and reviews · sending work out
+   (skill `dispatch`, Cursor via `cursor-dispatch`) only when the user says so · a batch of feedback → skill
+   `feedback`.
+4h. **Every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
+   medium"; replaces the 2026-12-08 Opus high and the main-session exception) · every `start_session` passes
+   `model: "claude-opus-5-5"`, `effort: "medium"`: a research or side session, the 4d continuation, an advisor session
+   `ask-advisor` starts · a subagent the user asks for, or a reviewer, runs without a model override · Cursor keeps
+   `--model auto` · the app caps both at the starting session's own; a lower parent gives its own, say so in the line
+   announcing the session.
+5. **Review by size, once, at the end** (the user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น") · small: read the
+   diff yourself · ordinary: one separate reviewer, once, when the work ends · high-risk (hard to undo, auth/security,
+   money, user data, migration, deleting data): a separate reviewer, then the user looks too · the reviewer gets only
+   the requirement and the diff, and reports only bugs, security and gaps against the requirement · after fixes,
+   check only the fixed spots; a second review only when a fix touches structure or other parts.
+6. **Tests: narrow while working, full once at the end** · while working: only the tests for what changed · when the
+   work ends: the full set once — the jobs the repo's CI runs before deploy (Git §What "push" runs first), not
+   extras CI does not run · **small pieces asked for during a conversation**: build and spot-check each, no reviewer
+   per piece; the full set and the review (item 5) run once before commit / push / PR, or when the user says it is
+   done; high-risk → review at once · a pure question: answer it, no workflow.
+6a. **Work left uncommitted or unpushed → ask once, saying what each would do** — "commit → full set + review
+   once (items 5–6) + commit <files> on <branch>" · "push → deploy-gating checks + merge `--no-ff` to <dev> + `git push origin <dev>`, plus other
    sessions' commits going up" · only in the cases Git §Commit and push on judgment says to ask.
 7. **Every progress update carries a table of all summoned agents** — what each does, repo/worktree, status
    (running / done / parked), including agents a builder spawned · `ListAgents` before writing · mention other
@@ -381,7 +377,7 @@ Every project, every session, every subagent. The why of each rule, with the use
     refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming from HANDOFF) · not `implement`:
     questions, research, data lookups, config/docs/memory/rules edits, routine git/shell · it holds the build rules
     gathered from the retired `leancode` (plan and goal, proof per kind, build lean, verify, review on risk, audit,
-    land, report) · in a project session the build goes to the advisor (4g), enforced by `implement`'s gate before any edit; the advisor's workers build through `implement` · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
+    land, report) · built in this session by default; the advisor only for 4g's cases · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
     → "ทำของใหม่เลย แต่รวบรวมของเดิมมาใช้".
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot" = run the whole list to the end** — blocking order, no stop between
     items; a question mid-run → pick or park, log in `HANDOFF.md`, go on; questions and parked items reach the user

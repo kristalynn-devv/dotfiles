@@ -13,14 +13,14 @@ description: Which dedicated skill runs each build step (tdd, diagnosing-bugs, i
 | A bug that doesn't yield at first look | `diagnosing-bugs` | the root cause in one sentence, with its evidence, before the fix; the search for siblings |
 | UI or visual work, before the first edit | `impeccable:impeccable` — `shape` to plan the structure of something new, `audit` or `critique` to check what is already there | the real app looked at, at every width and state the change can reach |
 | A new boundary, or reshaping a module (Structure) | `codebase-design` | the case named before the edit; no new pattern on a refactor |
-| Review | `code-review` — Standards and Spec reviewers, only on a high-risk change (hard to undo, or touching security, money, or user data); any other change gets no round | every finding is checked against the code before it is fixed |
+| Review | one separate reviewer given only the requirement and the diff (implement `references/review.md`), once when the work ends: small work none, ordinary one round, high-risk a round plus the user's look; `code-review` Spec when a spec file exists | every finding is checked against the code before it is fixed |
 | A merge or rebase conflict | `resolving-merge-conflicts` | intents that can't coexist go back to the caller; the merged tree's full check before it is pushed |
 | A prototype or spike | `prototype` | it reaches production only by being rebuilt properly, with its proof |
 | Facts from docs or other primary sources | `research` | each claim keeps its source; no recommendations |
 | A step only a person can take | `wizard` | the evidence that has to come back |
 
-- Review runs only on a high-risk change, before its commit (`~/.claude/CLAUDE.md` › Working rules items 5–6a); every other change gets no round, and "push" runs the full test suite without one.
-- `code-review` takes two inputs up front: the fixed point — the commit this change started from (the commit before the high-risk change) — and the spec: the ticket or spec file, or the goal sentence when there is none.
+- Review by size, once when the work ends (`~/.claude/CLAUDE.md` › Working rules 5); it reports only bugs, security and gaps against the requirement.
+- `code-review` takes two inputs up front: the fixed point — the commit this change started from (the commit before this work) — and the spec: the ticket or spec file, or the goal sentence when there is none.
 - When one of these skills says to ask the user, or to commit: interactive → ask, as it says. A run-to-the-end list → pick or park (`~/.claude/CLAUDE.md` › Working rules 11) and log it. Commits and pushes follow `~/.claude/CLAUDE.md` › Git, never the skill.
 - **daisyUI** (`daisyui:daisyui`) is optional on an existing project: use it where the project already uses daisyUI, or when the user asks. A new project uses it from the start — that choice is already made, so it is not a question to return. The skill's own description says to load it for any HTML or JSX; this rule is the one that holds.
 - A typo fix has none of these steps, and loads none of these skills.
@@ -41,4 +41,4 @@ Recorded 2026-10-24 from the user: the `playwright` plugin uninstalled to save t
 
 Recorded 2026-10-29 from the user: `microsoft/playwright-cli` installed (CLI global, skill in `~/.claude/skills`) and made the way to look at the real app ("ทำไว้เลย"); the hand-written script stays as the fallback.
 
-Recorded 2026-10-15 from the user: the extra Standards and Spec reviewers run only on high-risk changes ("2 ok"). Since leancode was retired (2026-11-28), low-risk work gets no review round.
+Recorded 2026-10-15 from the user: the extra Standards and Spec reviewers run only on high-risk changes ("2 ok"). Since leancode was retired (2026-11-28), low-risk work gets no review round. Replaced 2026-12-15 (brief "ปรับ workflow ให้เร็วขึ้น"): review by size, one separate reviewer for ordinary work, bugs / security / requirement gaps only; Standards (style) is no longer run.

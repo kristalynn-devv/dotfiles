@@ -1,21 +1,22 @@
 # Review and Optimize: §4, Optimize
-Read before the §4 round on a high-risk change, and before Optimize on any change above the typo tier.
+Read before the §4 round (Full tier: ordinary and high-risk work), and before Optimize on any change above the typo tier.
 
-## 4. Self-review — delegated, once, on high-risk changes only
+## 4. Review — delegated, once, when the work ends
 
 Review deliberately, not repeatedly. One pass by a reader that didn't write the code beats several re-reads by the model that just wrote it — that model is the worst reviewer of its own work.
 
-- **When it runs — high-risk changes only.** A change that is hard to undo, or touches security, money, or user data, gets its round here, before its commit, and §8 says it was flagged; the round is this file's reviewer plus the `code-review` Standards and Spec reviewers (skill `build-steps`). Every other change ends at §3's checks for what it touched, Structure and Optimize, and its commit — no round here, at Land, at push, or at the end of an autopilot run; §8 says the change was not reviewed, so nobody takes it as reviewed.
+- **When it runs** (`~/.claude/CLAUDE.md` › Working rules 5; the user 2026-12-15). Small (Typo and Small tiers): no reviewer; read the diff yourself. Ordinary (Full tier): one separate reviewer, once, when the work ends, before its commit. High-risk (hard to undo, auth/security, money, user data, migration, deleting data): a separate reviewer, then the user looks at it too; small pieces of high-risk work are reviewed at once, not saved for the end. Pieces asked for during a conversation are not reviewed one by one: one round covers them before commit / push / PR or when the user says it is done. §8 says what was and was not reviewed.
 
 - **Delegate it** — §5 owns the mechanics of spawning, briefing, and the spawning-forbidden fallback, and its standing authorization covers this round. A missing "use a subagent" in the current message is not a ban. Spawn a general-purpose agent (the `Agent` tool with `subagent_type: "general-purpose"`). It runs in the background, so draft the §8 report and walk §7's lines up to §3 while the round runs — neither edits the diff, and the rest of §7 waits for what comes after. Optimize and any fix wait for the findings. **The reviewer reads and reports; it never edits.** Fixing is the main session's job — a reviewer that patches its own findings puts changes into the diff that nobody reviewed, and collides with §5.
-- **Brief it properly.** The reviewer doesn't share this session's context: give it the one-sentence goal from §1, the full diff (`git diff`, plus `--staged` if anything is staged), and the surrounding files it should read. Ask for concrete findings — file, line, what breaks — not a grade.
-- **Every pass covers all three dimensions:**
-  - *Correctness* — edge cases, empty/null inputs, error paths, off-by-one, async ordering, resource cleanup, security (auth checks, input trust), performance (extra queries/renders, unbounded work the change introduced).
-  - *Fit* — dead code, leftover debug output, naming, broken callers, structure and file placement matching project convention, anything the change silently regressed.
-  - *Cross-stack contract* (skip if the change touches only one side) — do the request/response shape, field name, type, and error format actually match on both ends? A frontend type and a backend response can each look correct in isolation while drifting apart; diff the real payload/type against what the other side sends or expects, don't just re-read each side separately.
+- **Brief it with the requirement and the diff only** — the requirement (the user's words, or the story / ticket text) and the full diff (`git diff`, plus `--staged`). No session history, no list of files to read: it may open files the diff touches to check a finding. Ask for concrete findings — file, line, what breaks — not a grade.
+- **It reports only three kinds of finding:**
+  - *Bugs* — wrong behaviour, edge cases, empty/null inputs, error paths, async ordering, a request/response shape that does not match across the stack.
+  - *Security* — auth checks, input trust, data exposure.
+  - *Gaps against the requirement* — what was asked and is missing or different.
+  No style, naming or tidy-up findings; Optimize covers those, in this session.
 - **Ask what should be there and isn't.** A diff can only show what was written; these get missed precisely because nobody typed them — rate limiting or lockout on anything guessable, an authorization check on a path that just became reachable, an upper bound on payload size and page size, a timeout and a retry cap on every outbound call. A new surface usually needs a control no one wrote.
 - **Findings are evidence, not verdicts.** The reviewer lacks this session's context and will sometimes be wrong. Check each finding against the code before acting on it, and name the ones you rejected and why. "Fixing" a finding you don't believe makes the code worse and buries the findings that were real.
-- Fix what it finds and re-run §3. Send it back for a second round only if the fixes amount to a new change of their own — otherwise one round is the whole loop. A correction the Structure check makes is not that new change.
+- Fix what it finds, then check only the fixed spots (their narrow tests). A second round only when a fix touches structure or other parts of the code; otherwise one round is the whole loop.
 - **Two rounds is a hard ceiling, not a budget to spend.** Hitting it is a signal, not a step: stop delegating, say plainly that the change has outgrown one review cycle, and hand the caller (§0) the findings that are still open plus what you'd do next. Re-reviewing past the ceiling hides a scope problem instead of surfacing it.
 - A clean pass means the process is clean, not that the goal is met. Before moving on, confirm the one-sentence goal from §1 is actually satisfied, not just that no more issues turned up. Then run the Structure check on the diff, then Optimize — a correct diff the caller still has to clean is not done.
 

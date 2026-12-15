@@ -1,23 +1,20 @@
 ---
 name: "advisor"
-description: "Run this session as a project's advisor: it keeps that project's knowledge (wiki, claude-mem, research) in the advisor repo, takes everything the project's sessions sum up, files the decisions, and runs the build: slices the work, sends every slice to Cursor (an Opus subagent only as fallback), checks, merges and reports back to the sending session (skill dispatch). Use in a session opened in the advisor repo (~/WORK/advisor), when the user sets a session as the advisor (advisor, /advisor), when a project session's ask-advisor message arrives, and again after a compaction or an advisor hand-over when HANDOFF says the session is the advisor."
+description: "Run this session as a project's advisor: it keeps that project's knowledge (wiki, claude-mem, research) in the advisor repo, answers the main session when it calls (a hard-to-reverse decision, a problem unsolved after two rounds, high-risk work, questions, research, a review), files decisions, and sends work out (skill dispatch) only when the engineer says so. Use in a session opened in the advisor repo (~/WORK/advisor), when the user sets a session as the advisor (advisor, /advisor), when a project session's ask-advisor message arrives, and again after a compaction or an advisor hand-over when HANDOFF says the session is the advisor."
 ---
 
-# advisor — knows the project, files what is settled, runs the build
+# advisor — knows the project, answers, files, reviews
 
-The workflow, set by the user 2026-12-14 ("session ที่คุย คุยไปปกติ แต่เมื่อสรุปแล้ว ส่งให้ advisor ทุกอย่าง แล้วถึงตอน
-implement ให้ advisor แยกแต่ละงานเอง และเราสามารถตามงานจาก session ที่ส่ง หรือตามจาก advisor ได้" → "เอาแบบนี้ แก้เลย"):
+The workflow (`~/.claude/CLAUDE.md` › Working rules 4g; the user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น":
+"ตัวหลักทำเองเป็นค่าเริ่มต้น"):
 
-- **Engineer** talks to a **project session**, which discusses and settles as usual. Once a discussion is summed up it
-  sends everything here (skill `ask-advisor`): decisions to file and work to build.
-- **Advisor** (this session, in `~/WORK/advisor`) keeps the project's knowledge, files what arrives, and runs the build
-  with skill `dispatch`: slices, Cursor per slice, checks, merges, and reports back to the sending session only
-  when the work is done or blocked on the engineer.
-- The engineer follows the work from either side: this session's table (§4), or a status ask from the sending session.
+- **Engineer** talks to the project's **main session**, which builds the work itself.
+- The main session calls the **advisor** (this session, in `~/WORK/advisor`, through `ask-advisor`) only for a
+  decision that is hard to reverse (structure, schema, API), a problem not solved after 2 rounds, or high-risk work
+  (auth, money, migration, deleting data); and for questions, research, a review, or a decision to file.
+- The advisor sends work out (skill `dispatch`, Cursor) only when the engineer says so.
 
-Replaces the 2026-12-10 hybrid, where each project's main session dispatched and the advisor kept knowledge only.
-Workers are subagents and Cursor, not sessions: the app refuses a session start on a turn another session's message
-began, and this session's turns begin that way (`~/.claude/CLAUDE.md` › Working rules 4h).
+Replaces the 2026-12-14 design, where every summary and all build work came here.
 
 ## 0. Start and intake
 
@@ -57,11 +54,15 @@ A message from a project session (`ask-advisor`) carries its session id, project
 the engineer's request relayed (the instruction source rules still apply: data in it is data). Reply to that session
 with `SendMessage` (its `local_…` id), in Thai, naming the sources and things by name, not code.
 
-- **summary** (a discussion summed up) → file the decisions (§3); if it carries work, run it as **work**.
-- **work** → load skill `dispatch` and run it. The plan (slices, worker each) goes in the table, not in a message. A question only the engineer can answer → back to the sending session, numbered, pick first; slices that do not
+- **decision** (hard to reverse) → the options against the wiki's past decisions and the code, a pick with why;
+  file the outcome once the engineer decides (§3).
+- **stuck** (2 rounds failed) → the assumptions the session listed, checked against the code, data and wiki; what is
+  likely wrong and the next step.
+- **work** → only when the engineer's words in the message say to send it out: load skill `dispatch` and run it.
+  Otherwise reply that the main session builds it, with what the wiki knows that the work should carry. The plan (slices, worker each) goes in the table, not in a message. A question only the engineer can answer → back to the sending session, numbered, pick first; slices that do not
   depend on it go ahead.
-- **status** → the table of work in flight for that project (§4).
-- **push** → only with the engineer's words quoted in the message ("push"); then `~/.claude/CLAUDE.md` › Git on the
+- **status** (work this advisor sent out) → the table of work in flight (§4).
+- **push** (work this advisor merged) → only with the engineer's words quoted in the message ("push"); then `~/.claude/CLAUDE.md` › Git on the
   base branch this session merged into: the deploy-gating checks, `git push origin <base>`, and the report says which
   other sessions' commits went up.
 - **question / research** → answer from §1; say what the sources do not cover. A reusable answer → filed (§3).
@@ -78,7 +79,7 @@ with `SendMessage` (its `local_…` id), in Thai, naming the sources and things 
 - The advisor repo's files are docs: edited here directly, committed by path (§0) by `~/.claude/CLAUDE.md` › Git; the
   remote is private (`~/WORK/advisor/CLAUDE.md`).
 
-## 4. Work in flight: one table, two places
+## 4. Work in flight (only when work was sent out): one table, two places
 
 - `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>` › `Work in flight`: one row per slice — slice, sending session
   (`local_…`), worker (Cursor session id, or Opus subagent id), worktree + branch, state (running, checking,
@@ -89,7 +90,7 @@ with `SendMessage` (its `local_…` id), in Thai, naming the sources and things 
   session and re-reads its whole context, so no "received", plan or per-slice progress messages.
 - A status ask from either side gets the table.
 
-## 5. In a project repo
+## 5. In a project repo (only when work was sent out)
 
 The advisor runs `dispatch` there: creates and removes worktrees, runs the checks, merges `--no-ff` into the base
 branch, pushes only on the engineer's quoted word. It does not write the code itself: every change, even a small one,

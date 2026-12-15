@@ -1,18 +1,18 @@
 ---
 name: "dispatch"
-description: "The advisor's build loop: take settled work from a project session, slice it, send every slice to Cursor (an Opus subagent only when Cursor cannot run or a slice fails twice), each in its own worktree in the project repo, follow them, check each result, merge it into the base branch, and report every step back to the sending session. Use in the advisor session when an ask-advisor message carries work or a summary with work, when a batch of feedback arrives from a project session (skill feedback), and when the engineer tells the advisor to build (ส่งงาน, แบ่งงาน, แยกงาน, /dispatch). Not run in a project session: there, send the work to the advisor (ask-advisor)."
+description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to Cursor (an Opus subagent when Cursor cannot run), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session builds work itself (~/.claude/CLAUDE.md › Working rules 4g)."
 ---
 
-# dispatch — the advisor slices, sends, checks, merges, reports
+# dispatch — send work out, only on the engineer's word
 
-Set by the user 2026-12-14 ("ถึงตอน implement ให้ advisor แยกแต่ละงานเอง และเราสามารถตามงานจาก session ที่ส่ง หรือตาม
-จาก advisor ได้" · "เอาแบบนี้ แก้เลย"; every slice to Cursor from 2026-12-15: "ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง"). Runs in the project's advisor
-session (skill `advisor`). Replaces the 2026-12-10 design, where each project's main session dispatched worker
-sessions: two main sessions on one branch ran two patterns at once, and one advisor per project is one dispatcher.
+Not the default: the main session builds work itself (`~/.claude/CLAUDE.md` › Working rules 4g; the user 2026-12-15,
+brief "ปรับ workflow ให้เร็วขึ้น": "ตัวหลักทำเองเป็นค่าเริ่มต้น"; replaces the 2026-12-14/15 "advisor sends every
+slice to Cursor"). This skill runs when the engineer says to send work out, in the session where they said it, or in
+the advisor when the work was sent there with the engineer's words quoted.
 
-Workers are **subagents and Cursor, not sessions**: the app refuses `start_session` on a turn another session's
-message began, and the advisor's turns begin that way. The cost: workers do not show in the sidebar, so the advisor's
-table (advisor §4), a status ask, and the final report are how the engineer follows them.
+Workers are **Cursor** (`cursor-dispatch`, `--model auto`) and, when Cursor cannot run, an **Opus subagent**. In the
+advisor they cannot be sessions: the app refuses `start_session` on a turn another session's message began. Where
+the work is followed: the table (advisor §4, or this session's HANDOFF), and one report when done or blocked.
 
 ## 1. Before sending
 

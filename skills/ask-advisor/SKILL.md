@@ -1,29 +1,26 @@
 ---
 name: "ask-advisor"
-description: "From a project session, send to the project's advisor session (~/WORK/advisor) everything a discussion sums up: decisions to file and work to build (the advisor slices it, sends it to workers, checks, merges and reports back here when done or blocked). Also questions, research, reviews, a status check and the engineer's push. Use, unasked, whenever a discussion in a project session is summed up or the next step is building code; and when the engineer says to ask / send to / check with the advisor (ถาม advisor, ส่ง advisor, ส่งงาน, งานถึงไหน, /ask-advisor)."
+description: "From the project's main session, call the project's advisor session (~/WORK/advisor) only when needed: a decision that is hard to reverse (structure, schema, API), a problem not solved after two rounds, high-risk work (auth, money, migration, deleting data), a question the repo cannot answer, research, a review, or a decision to file in the wiki; and work the engineer says to send out. Use in those cases and when the engineer says to ask the advisor (ถาม advisor, ปรึกษา advisor, /ask-advisor). Not for ordinary build work: the main session builds it."
 ---
 
 # ask-advisor — the project session's line to the advisor
 
-Set by the user 2026-12-14 ("session ที่คุย คุยไปปกติ แต่เมื่อสรุปแล้ว ส่งให้ advisor ทุกอย่าง แล้วถึงตอน implement ให้
-advisor แยกแต่ละงานเอง และเราสามารถตามงานจาก session ที่ส่ง หรือตามจาก advisor ได้" → "เอาแบบนี้ แก้เลย"). The engineer
-talks here as usual; the advisor (its own repo, `~/WORK/advisor`, skill `advisor`) keeps the wiki and runs the build
-(skill `dispatch`).
+Set by the user 2026-12-15 (brief "ปรับ workflow ให้เร็วขึ้น", `~/.claude/CLAUDE.md` › Working rules 4g): this session
+builds the work itself; the advisor (its own repo, `~/WORK/advisor`, skill `advisor`) keeps the wiki and is called
+only when needed.
 
 ## When to send
 
-- **A discussion is summed up** → send the summary, unasked (Ask: summary): every decision with the engineer's words
-  and date, and the work if there is any. Say in one line that it was sent.
-- **The next step is editing code** → don't build here; send it (Ask: work). Exception: the engineer said in this
-  conversation to build it here (`~/.claude/CLAUDE.md` › Working rules 10, implement's gate).
-- **The engineer asks where the work is** → answer from the advisor's reports already in this conversation; for a
-  fresh table, Ask: status.
-- **The engineer says "push"** → Ask: push, quoting the engineer's words; the advisor owns the merges.
-- **Question, research, review, file** → as before: what this repo cannot answer, a high-risk diff against past
-  decisions, a decision worth keeping.
+- **A decision that is hard to reverse** — structure, schema, API (Ask: decision).
+- **A problem not solved after 2 rounds** — re-check the assumptions here first; still unclear → the advisor (Ask:
+  stuck, with the assumptions and what was tried) or the user.
+- **High-risk work** — auth, money, migration, deleting data (Ask: review, or decision before starting).
+- **A question this repo cannot answer**, research, or a decision worth keeping in the wiki (Ask: question, research,
+  file).
+- **The engineer says to send work out** (Ask: work, quoting the engineer's words).
+- Not for ordinary build work, and not for every summary.
 - Before sending, search here first (`~/.claude/CLAUDE.md` › Working rules 2a) and put what was found in the message,
-  so the advisor does not redo it. Settle here what only the engineer can decide: the brief carries decisions, not
-  questions.
+  so the advisor does not redo it.
 
 ## Sending
 
@@ -43,8 +40,8 @@ talks here as usual; the advisor (its own repo, `~/WORK/advisor`, skill `advisor
 ```
 From: <project> session <this session's local_… id>
 Repo: <absolute repo path> · base branch <coding base branch> · current branch <branch>
-Ask: summary | work | status | push | question | research | review | file
-What: <the summary, the work, or the ask; the engineer's words where possible, with the date they said it>
+Ask: decision | stuck | review | question | research | file | work
+What: <the decision and its options, what was tried, the diff to review, or the question; the engineer's words where possible, with the date they said it>
 Work (if any): <goal; files + lines found; the exact change; UI copy; what done looks like; prototype or screenshot paths>
 Found here already: <files:lines, HANDOFF headings, what was ruled out>
 Decisions made: <each with the engineer's words and date>; open: <questions still open, numbered, pick first>
@@ -57,8 +54,8 @@ Reply to: this session, in Thai; for work, report here only when done or blocked
 
 - Do not poll. The advisor's answers and its done / blocked reports arrive as messages; relay each to the engineer in Thai, short,
   with what is left.
-- A report is the advisor's word, not proof: before telling the engineer something is done, check the merge is there
-  (`git log <base> --oneline -5`).
-- A follow-up on the same work (a correction, an answer to its question) goes to the same advisor, quoting the
+- An answer or review finding is the advisor's word, not proof: check it against the code or data before acting.
+  For work sent out, check the merge is there (`git log <base> --oneline -5`) before calling it done.
+- A follow-up on the same ask (a correction, an answer to its question) goes to the same advisor, quoting the
   engineer's words.
-- Carry on with the engineer meanwhile: discussion, the next decisions.
+- Carry on meanwhile with what does not depend on the answer.
