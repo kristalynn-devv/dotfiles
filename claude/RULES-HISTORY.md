@@ -165,7 +165,7 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
    งานจาก session ที่ส่ง หรือตามจาก advisor ได้" → "เอาแบบนี้ แก้เลย"): project sessions send every summary and all
    build work there (`ask-advisor`), the advisor runs `dispatch` and reports each step back; the start refusal is
    met by workers being subagents and Cursor, not sessions (the cost: not in the sidebar, followed through the
-   advisor's table and reports), and one advisor per project is the one dispatcher
+   advisor's table and reports), and one advisor per project is the one dispatcher; 2026-12-15 the advisor messages the sending session only when the work is done or blocked, since each message wakes it and re-reads its whole context ("การส่งไปส่งมาเปลือง token ไหม" → "แก้เลย")
 4h. **Every slice goes to Cursor** (was: by size; before that, a session started from a brief runs on Opus high) — 2026-11-28 workers were to pick "auto" ("ตอน
    implement ของ worker ให้เลือก อัตโนมัติ"; Claude sessions have no auto, so they inherited the parent's model);
    2026-12-04 easy work → Sonnet ("งานง่ายใช้ Sonnet"); 2026-12-08 replaced by Opus high for every briefed session,

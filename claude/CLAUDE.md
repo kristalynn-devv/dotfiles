@@ -336,8 +336,9 @@ Every project, every session, every subagent. The why of each rule, with the use
    own repo `~/WORK/advisor` (every project's wiki under `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor
    session per project titled `advisor-<project>`, in the sidebar section `advisor` · it answers, researches and files
    in the wiki, and runs the build through skill `dispatch`: slices, sends each slice to Cursor (4h), checks,
-   merges `--no-ff` into the base branch and reports back to the sending session at each step · the work is followed
-   from either side: the advisor's table, or the reports in the sending session · one advisor per project = one
+   merges `--no-ff` into the base branch and reports back to the sending session only when the work is done or blocked on the engineer (each message
+   wakes that session and re-reads its whole context; the user 2026-12-15 "แก้เลย") · the work is followed from either
+   side: the advisor's table, or a status ask from the sending session · one advisor per project = one
    dispatcher, so two sessions never send work on one branch · a batch of feedback → skill `feedback`.
 4h. **Every slice goes to Cursor** (the user 2026-12-15: "ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง"; replaces the
    2026-12-14 split by size, Sonnet for small to medium) · the advisor sends each slice, any size, to Cursor

@@ -1,6 +1,6 @@
 ---
 name: "ask-advisor"
-description: "From a project session, send to the project's advisor session (~/WORK/advisor) everything a discussion sums up: decisions to file and work to build (the advisor slices it, sends it to workers, checks, merges and reports back here). Also questions, research, reviews, a status check and the engineer's push. Use, unasked, whenever a discussion in a project session is summed up or the next step is building code; and when the engineer says to ask / send to / check with the advisor (ถาม advisor, ส่ง advisor, ส่งงาน, งานถึงไหน, /ask-advisor)."
+description: "From a project session, send to the project's advisor session (~/WORK/advisor) everything a discussion sums up: decisions to file and work to build (the advisor slices it, sends it to workers, checks, merges and reports back here when done or blocked). Also questions, research, reviews, a status check and the engineer's push. Use, unasked, whenever a discussion in a project session is summed up or the next step is building code; and when the engineer says to ask / send to / check with the advisor (ถาม advisor, ส่ง advisor, ส่งงาน, งานถึงไหน, /ask-advisor)."
 ---
 
 # ask-advisor — the project session's line to the advisor
@@ -48,14 +48,14 @@ What: <the summary, the work, or the ask; the engineer's words where possible, w
 Work (if any): <goal; files + lines found; the exact change; UI copy; what done looks like; prototype or screenshot paths>
 Found here already: <files:lines, HANDOFF headings, what was ruled out>
 Decisions made: <each with the engineer's words and date>; open: <questions still open, numbered, pick first>
-Reply to: this session, in Thai; report each step of the work here
+Reply to: this session, in Thai; for work, report here only when done or blocked on the engineer
 ```
 
 4. Tell the engineer in one line what was sent, linked as [advisor-<project>](#local_<id>).
 
 ## After sending
 
-- Do not poll. The advisor's replies and step reports arrive as messages; relay each to the engineer in Thai, short,
+- Do not poll. The advisor's answers and its done / blocked reports arrive as messages; relay each to the engineer in Thai, short,
   with what is left.
 - A report is the advisor's word, not proof: before telling the engineer something is done, check the merge is there
   (`git log <base> --oneline -5`).

@@ -11,7 +11,7 @@ one worker per work stream, each checked and merged into the local base branch.
 
 Who does what (the user 2026-12-14, `~/.claude/CLAUDE.md` › Working rules 4g): **the project session** does §1–2
 (save, read, size, questions) and sends the settled streams to the advisor (`ask-advisor`, Ask: work); **the advisor**
-does §3–4 with skill `dispatch` (workers, brief template, checking and merging) and reports each step back; the
+does §3–4 with skill `dispatch` (workers, brief template, checking and merging) and reports back once when the batch is done or blocked; the
 project session relays the §5 report to the engineer. A batch the engineer pastes straight into the advisor → the
 advisor does it all.
 

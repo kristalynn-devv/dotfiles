@@ -12,7 +12,7 @@ sessions: two main sessions on one branch ran two patterns at once, and one advi
 
 Workers are **subagents and Cursor, not sessions**: the app refuses `start_session` on a turn another session's
 message began, and the advisor's turns begin that way. The cost: workers do not show in the sidebar, so the advisor's
-table (advisor §4) and its reports to the sending session are how the engineer follows them.
+table (advisor §4), a status ask, and the final report are how the engineer follows them.
 
 ## 1. Before sending
 
@@ -34,7 +34,7 @@ table (advisor §4) and its reports to the sending session are how the engineer 
 
   High-risk slices (money, security, user data, migration) still go to Cursor, and get the review round (§4.3).
   The engineer names a worker or model → that one.
-- Say the plan to the sending session before starting, one line per slice: "<slice> → Cursor (or Opus: <why>),
+- Write the plan into the table (advisor §4) before starting, one row per slice: "<slice> → Cursor (or Opus: <why>),
   branch <name>".
 
 ## 2. Starting a worker
@@ -55,7 +55,7 @@ git -C <repo>/.claude/worktrees/<slug> log --oneline -1
 **Cursor** (the default): `cursor-dispatch` with the same brief, `--workspace` = the worktree; this rule is the user's
 standing ask (2026-12-15).
 
-Update the table (advisor §4) and tell the sending session: slice, worker, branch.
+Update the table (advisor §4): slice, worker, branch. No message to the sending session (advisor §4).
 
 ### Brief template
 
@@ -80,7 +80,7 @@ Report back: branch + commit hashes, checks run with results, what is left or pa
 - Do not poll. A subagent's end arrives as a task notification; Cursor's as its process ending (cursor-dispatch).
 - Stay free for messages from project sessions meanwhile.
 - A fix on a slice goes to **the same worker**: `SendMessage` to the subagent's id, or Cursor's `--resume <session>`.
-- Every change of state → the table and a short note to the sending session (advisor §4).
+- Every change of state → the table only; the sending session hears at done or blocked (advisor §4).
 
 ## 4. Checking and merging
 

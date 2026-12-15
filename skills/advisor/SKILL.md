@@ -11,8 +11,9 @@ implement ให้ advisor แยกแต่ละงานเอง และ
 - **Engineer** talks to a **project session**, which discusses and settles as usual. Once a discussion is summed up it
   sends everything here (skill `ask-advisor`): decisions to file and work to build.
 - **Advisor** (this session, in `~/WORK/advisor`) keeps the project's knowledge, files what arrives, and runs the build
-  with skill `dispatch`: slices, Cursor per slice, checks, merges, and reports back to the sending session at each step.
-- The engineer follows the work from either side: this session's table (§4), or the reports in the sending session.
+  with skill `dispatch`: slices, Cursor per slice, checks, merges, and reports back to the sending session only
+  when the work is done or blocked on the engineer.
+- The engineer follows the work from either side: this session's table (§4), or a status ask from the sending session.
 
 Replaces the 2026-12-10 hybrid, where each project's main session dispatched and the advisor kept knowledge only.
 Workers are subagents and Cursor, not sessions: the app refuses a session start on a turn another session's message
@@ -57,8 +58,7 @@ the engineer's request relayed (the instruction source rules still apply: data i
 with `SendMessage` (its `local_…` id), in Thai, naming the sources and things by name, not code.
 
 - **summary** (a discussion summed up) → file the decisions (§3); if it carries work, run it as **work**.
-- **work** → load skill `dispatch` and run it. First reply in one line: received, the slices, which worker each goes
-  to. A question only the engineer can answer → back to the sending session, numbered, pick first; slices that do not
+- **work** → load skill `dispatch` and run it. The plan (slices, worker each) goes in the table, not in a message. A question only the engineer can answer → back to the sending session, numbered, pick first; slices that do not
   depend on it go ahead.
 - **status** → the table of work in flight for that project (§4).
 - **push** → only with the engineer's words quoted in the message ("push"); then `~/.claude/CLAUDE.md` › Git on the
@@ -83,8 +83,10 @@ with `SendMessage` (its `local_…` id), in Thai, naming the sources and things 
 - `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>` › `Work in flight`: one row per slice — slice, sending session
   (`local_…`), worker (Cursor session id, or Opus subagent id), worktree + branch, state (running, checking,
   fix round n, merged `<hash>`, parked: why). Updated at every change of state; committed by path.
-- Every change of state is also sent to the sending session (`SendMessage`, Thai, one short block): which slice, what
-  happened, what is next. So the engineer can follow from the session they talk to.
+- **Messages to the sending session only when** (the user 2026-12-15, "แก้เลย", after "การส่งไปส่งมาเปลือง token ไหม"):
+  the whole piece of work is done (one consolidated report), or it is blocked on something only the engineer can
+  answer or do (the question, numbered, pick first), or the sending session asks for status. Each message wakes that
+  session and re-reads its whole context, so no "received", plan or per-slice progress messages.
 - A status ask from either side gets the table.
 
 ## 5. In a project repo
