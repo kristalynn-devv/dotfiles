@@ -172,7 +172,7 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
    main sessions (4d continuation, the advisor) keeping the user's pick ("ตอนส่ง brief ไป session ใหม่ให้ใช้แค่ opus
    high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้"); 2026-12-14 the advisor's workers picked by size: small to medium →
    Sonnet subagent, large → Cursor, high-risk → Opus subagent or Cursor, two failed Sonnet rounds → Opus ("งานใหญ่ส่ง
-   cursor งานเล็ก-กลางส่ง sonnet ดีไหม ลองพิจรณา" → "เอาแบบนี้ แก้เลย"); other briefed sessions stay on Opus high; 2026-12-15 every slice to Cursor, Opus subagent only as fallback ("ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง")
+   cursor งานเล็ก-กลางส่ง sonnet ดีไหม ลองพิจรณา" → "เอาแบบนี้ แก้เลย"); other briefed sessions stay on Opus high; 2026-12-15 every slice to Cursor, Opus subagent only as fallback ("ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง"); 2026-12-15 every session Claude starts runs on Opus, effort medium, main-session continuations and advisors included ("แก้ ทุก session ใช้ opus medium")
 5. **Review only high-risk changes; the full test suite runs at "push"** — as `leancode` tunables:
    **`review.when: risky only`** and **`autopilot.review: by risk`** (leancode 5.12.0+) · a high-risk change (hard to
    undo, or touching security, money or user data) gets its review round before its commit — leancode's round plus the

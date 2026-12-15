@@ -307,8 +307,8 @@ Every project, every session, every subagent. The why of each rule, with the use
    hands back; no review round or push checks of its own.
 4d. **Context at ~500k tokens → move to a nested session** — bring the step to a safe stop, write where it stands to
    `HANDOFF.md` (`pause`), start a **fresh** nested session myself (`start_session` with `context: "fresh"`: a brief
-   naming the HANDOFF heading, files, decisions and what done looks like; `model` and `effort` unset, so it keeps the
-   main session's pick, 4h), and start no new work here · **never a fork
+   naming the HANDOFF heading, files, decisions and what done looks like; `model: "claude-opus-5-5"`,
+   `effort: "medium"`, 4h), and start no new work here · **never a fork
    or `hand_off_to_session`** — both copy the whole conversation, so the new session starts at the same 500k+ (the
    user 2026-11-18 "ทำไม fork ออกไปแล้วใช้ context เดิม?", measured 560k) · plain CLI → ask the user to `/clear` then
    `/resume` from HANDOFF (`/branch` and `/fork` copy the context too) · in a run-to-the-end list, finish the item in hand first
@@ -346,10 +346,11 @@ Every project, every session, every subagent. The why of each rule, with the use
    (not logged in, unreachable, quota) or a slice that fails its check twice on Cursor → an Opus subagent
    (`model: "opus"`), said in the report · workers are Cursor and subagents, not sessions, because the app refuses a
    session start on a turn another session's message began, and the advisor's turns begin that way ·
-   other sessions started from a brief (research, side work, a session the user asks for) pass
-   `model: "claude-opus-5-5"`, `effort: "high"` (the user 2026-12-08) · **a main session keeps the user's pick**
-   (`model` and `effort` unset): the 4d continuation, and an advisor session when `ask-advisor` starts it · the app caps
-   both at the starting session's own; say so in the line announcing the session.
+   **every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
+   medium"; replaces the 2026-12-08 Opus high and the main-session exception): every `start_session` passes
+   `model: "claude-opus-5-5"`, `effort: "medium"` — a research or side session, the 4d continuation, an advisor
+   session `ask-advisor` starts · the app caps both at the starting session's own; a lower parent gives its own, say
+   so in the line announcing the session.
 5. **Review only high-risk changes; the deploy-gating checks run at "push"** — high-risk (hard to undo, security,
    money, user data) → a review round before its commit (`code-review` Standards/Spec, or `/code-review`) · everything
    else: no review round, not per ticket, not at the end of a run-to-the-end list, not at push · at "push", once, on everything going up: the checks the repo's CI runs before

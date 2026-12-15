@@ -34,8 +34,8 @@ talks here as usual; the advisor (its own repo, `~/WORK/advisor`, skill `advisor
    session titled only `advisor` is not this project's advisor.
 2. None → start it: `start_session` with `initiation: "user_asked"` (the engineer's word, or this skill's standing
    rule, sent it there), `context: "fresh"`, `cwd: "~/WORK/advisor"` (absolute path), `use_worktree: false`,
-   `title: "advisor-<project>"`, `model` and `effort` unset (the advisor is a main session and keeps the user's pick,
-   `~/.claude/CLAUDE.md` › Working rules 4h), the message below as its brief, prefixed with "Load skill advisor first;
+   `title: "advisor-<project>"`, `model: "claude-opus-5-5"`, `effort: "medium"` (`~/.claude/CLAUDE.md` › Working rules
+   4h), the message below as its brief, prefixed with "Load skill advisor first;
    you are the advisor for <project>." Before the call: a bold title line and one sentence. Refused (this turn began
    with another session's message) → `initiation: "own_initiative"` with the same brief, and tell the engineer.
 3. The message, in this shape:
