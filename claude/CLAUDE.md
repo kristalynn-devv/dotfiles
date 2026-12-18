@@ -149,6 +149,12 @@ again and again, with how to meet it.
   "มาจากไหน?"). Its example is a hypothesis until a query shows it can happen; a finding the data rules out is dropped,
   not offered as a pick.
 
+- **Asked whether things duplicate, the same value shown in two places counts as a duplicate** (2026-12-17, after I
+  called the toll settings menus "not duplicated" because the service-price columns on สินค้าและบริการ were read-only
+  and the docs said so by design: "แต่ราคา กับบริการยังมีอยู่ ในราคาใช่ไหม? แสดงว่ามันก็ซ้ำซ้อนไง" · "ทำไมต้องคอยให้เช็ค?").
+  A read-only copy, or a doc saying it was meant, does not clear it: name it as a duplicate in the first answer and
+  propose removing it there.
+
 - **A choice offered to the dev stays open until the dev picks** (2026-11-02, after I built on direction ก and removed
   ข and ค because I had recommended it, when the dev had only said "ทำทั้ง 3 กลุ่ม": "ทำไมกลับมาแบบนี้ยังไม่ได้เลือกเลย").
   An instruction about something else does not answer a pending pick. Do the work with the options still in place, and
@@ -198,12 +204,12 @@ No per-project setup needed.
 
 ## What "push" runs first
 
-Push runs **the checks that gate deploy** (Working rules items 5–6), unless that full set already passed on the same
-code when the work ended (item 6) — then it is not run again: read the repo's CI config (e.g.
+Push runs **the checks that gate deploy** (Working rules items 5–6), once — the only place the full set runs; not again
+on a tree it already passed: read the repo's CI config (e.g.
 `.gitlab-ci.yml`) for the jobs that run on the target branch before its package/deploy stage, and run those same checks
 locally on everything being pushed, so the pipeline does not stop the deploy. Not the rest of the repo's suite (e2e,
 script tests, `make check`) unless CI runs them before deploy. No CI config → build, type-check and the tests for what changed. No review round
-at push — the review ran once when the work ended (item 5). A failure → stop, fix it (Working rules
+at push beyond item 5's one round. A failure → stop, fix it (Working rules
 10), re-run, then push. Commits along the way only had the narrow tests. The user 2026-11-17, after a full
 `make check` (e2e included) ran at push: "ใครสั่งรัน full test suite" · "แก้เป็นรันให้ไม่ติด deploy".
 
@@ -351,13 +357,15 @@ Every project, every session, every subagent. The why of each rule, with the use
    money, user data, migration, deleting data): a separate reviewer, then the user looks too · the reviewer gets only
    the requirement and the diff, and reports only bugs, security and gaps against the requirement · after fixes,
    check only the fixed spots; a second review only when a fix touches structure or other parts.
-6. **Tests: narrow while working, full once at the end** · while working: only the tests for what changed · when the
-   work ends: the full set once — the jobs the repo's CI runs before deploy (Git §What "push" runs first), not
-   extras CI does not run · **small pieces asked for during a conversation**: build and spot-check each, no reviewer
-   per piece; the full set and the review (item 5) run once before commit / push / PR, or when the user says it is
-   done; high-risk → review at once · a pure question: answer it, no workflow.
-6a. **Work left uncommitted or unpushed → ask once, saying what each would do** — "commit → full set + review
-   once (items 5–6) + commit <files> on <branch>" · "push → deploy-gating checks + merge `--no-ff` to <dev> + `git push origin <dev>`, plus other
+6. **Tests: narrow for every commit, the full set only at push** (the user 2026-12-18: "ทำไม full test ตลอดอีกแล้ว?",
+   after the 2026-12-15 wording "full set when the work ends / before commit" made every commit run it) · while
+   working and for each commit: build, type-check and only the tests for what changed · **the full set** (the jobs
+   the repo's CI runs before deploy, Git §What "push" runs first) runs **once, at "push"** or before a PR, never per
+   commit or per piece, never again on the same tree · small pieces asked for during a conversation: spot-check each,
+   no reviewer per piece; the review (item 5) runs once before push / PR, or when the user says it is done;
+   high-risk → review at once · a pure question: answer it, no workflow.
+6a. **Work left uncommitted or unpushed → ask once, saying what each would do** — "commit → narrow tests + commit
+   <files> on <branch>" · "push → deploy-gating checks + merge `--no-ff` to <dev> + `git push origin <dev>`, plus other
    sessions' commits going up" · only in the cases Git §Commit and push on judgment says to ask.
 7. **Every progress update carries a table of all summoned agents** — what each does, repo/worktree, status
    (running / done / parked), including agents a builder spawned · `ListAgents` before writing · mention other
@@ -401,6 +409,11 @@ Every project, every session, every subagent. The why of each rule, with the use
 12c. **Every wording change goes through skill `humanizer`** — UI copy, hints, toasts, error messages, labels, docs
     text a user reads: write the new words, run them through `humanizer`, then put them in · applies to subagents and
     worker briefs that change wording · the user 2026-12-14: «ทุกครั้งที่แก้คำต่างๆ ให้ใช้ humenizer».
+12d. **A template or input with a format that is easy to get wrong carries an example** — import templates, upload
+    sheets, form fields, and the error that refuses a bad value: dates (say the calendar, e.g. `17/12/2569` วัน/เดือน/ปี
+    พ.ศ.), codes, numbers with a set shape (stall, quotation, round) get a sample beside the field and in the refusal ·
+    a sample row in a template sits where the import does not read it · the user 2026-12-17: «ข้อมูลละเอียดอ่อนเช่น
+    รูปแบบวันที่หรือรหัสต่างๆ ให้ใส่ตัวอย่างไปด้วย» → «จดกฎตัวอย่างในแม่แบบไว้».
 
 ## Code
 

@@ -88,9 +88,7 @@ A worker's report is not proof. Before telling anyone a slice is done:
 
 1. Read the diff on its branch (`git -C <repo> log`, `git diff <base>..<branch>`) against the brief.
 2. Re-run the light check (`~/.claude/CLAUDE.md` › Working rules 6) on what changed: build, typecheck, the relevant
-   tests. **The whole check (the CI jobs before deploy, e2e included) runs once per piece of work, here**: for
-   high-risk work on the base branch after the last slice is merged, before reporting done; otherwise at "push".
-   Workers never run it (the user 2026-12-10). A test that fails, then passes on a rerun with nothing changed, is
+   tests. **The whole check (the CI jobs before deploy) runs once, at "push"** (`~/.claude/CLAUDE.md` › Working rules 6), not per slice or per piece. Workers never run it (the user 2026-12-10). A test that fails, then passes on a rerun with nothing changed, is
    flaky: record it in the repo's HANDOFF, don't loop. Money work → item 14's round walk and every place a figure shows.
 3. High-risk work → the review round (`~/.claude/CLAUDE.md` › Working rules 5) before merging: a reviewer subagent
    (Opus), against the brief and the wiki's past decisions.
