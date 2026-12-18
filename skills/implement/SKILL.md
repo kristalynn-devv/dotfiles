@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). Builds in this session by default and calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). This session plans and checks; a Sonnet subagent writes every code edit. Calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -26,17 +26,22 @@ The build side of plan → build: the decisions are settled and the next move is
 
 **A build step with a skill of its own runs through that skill** — tests for new behavior, a bug that doesn't yield at first look, UI or visual work, a new boundary or module reshape, a review, a merge conflict, a prototype, docs research, a step only a person can take. **Read skill `build-steps` before such a step**: it maps each to its skill, says what proof is still owed, and holds the install commands and fallbacks. That skill supplies the how; this walk still decides what has to be proven (Kind, §3). Check each one this change needs is there before §1; missing → say so at once, do its step from this walk, and say so in §8.
 
-## Gate — build here, call the advisor only when needed
+## Gate — a Sonnet subagent writes the code, call the advisor only when needed
 
-`~/.claude/CLAUDE.md` › Working rules 4g (the user 2026-12-15: "ตัวหลักทำเองเป็นค่าเริ่มต้น"). Build in this session
-through this walk. Before the first edit, and again when one of these comes up mid-walk, ask the advisor (skill
+`~/.claude/CLAUDE.md` › Working rules 4g (the user 2026-12-18: "ไปใช้ sonnet ให้ implement ทุกกรณี"). This session
+runs the walk: goal, kind, plan, proof. Every code edit, a one-line fix too, is written by a Sonnet subagent: `Agent`
+with `subagent_type: "general-purpose"`, `model: "sonnet"`, a brief that says what to execute (Working rules 4a:
+exact files and lines, the change, decisions made, the narrow tests to run, what done looks like). It edits and runs
+those tests and hands back; it does not commit, review or push. This session reads the diff, runs the checks,
+reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A Sonnet result that
+fails its check twice: re-check the brief's assumptions, then the gate's case (b). Before the first edit, and again when one of these comes up mid-walk, ask the advisor (skill
 `ask-advisor`) first:
 
 - a decision that is hard to reverse: structure, schema, API;
 - the same problem not solved after 2 rounds: re-check the assumptions first; still unclear → the advisor or the user;
 - high-risk work: auth, money, migration, deleting data.
 
-Sending work to Cursor or worker sessions (skills `dispatch`, `cursor-dispatch`) only when the user says so. A pure
+Sending work out (skill `dispatch`) only when the user says so; Cursor (`cursor-dispatch`) only when the user names it. A pure
 question is answered, not walked.
 
 ## Goal and tier — before the first edit

@@ -1,6 +1,6 @@
 ---
 name: "dispatch"
-description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to Cursor (an Opus subagent when Cursor cannot run), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session builds work itself (~/.claude/CLAUDE.md › Working rules 4g)."
+description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to a Sonnet subagent (Cursor only when the engineer names it), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session runs the build itself, one Sonnet subagent at a time (~/.claude/CLAUDE.md › Working rules 4g)."
 ---
 
 # dispatch — send work out, only on the engineer's word
@@ -10,7 +10,8 @@ brief "ปรับ workflow ให้เร็วขึ้น": "ตัวห�
 slice to Cursor"). This skill runs when the engineer says to send work out, in the session where they said it, or in
 the advisor when the work was sent there with the engineer's words quoted.
 
-Workers are **Cursor** (`cursor-dispatch`, `--model auto`) and, when Cursor cannot run, an **Opus subagent**. In the
+Workers are **Sonnet subagents** (the user 2026-12-18: "ไปใช้ sonnet ให้ implement ทุกกรณี"); **Cursor**
+(`cursor-dispatch`, `--model auto`) only when the engineer names Cursor. In the
 advisor they cannot be sessions: the app refuses `start_session` on a turn another session's message began. Where
 the work is followed: the table (advisor §4, or this session's HANDOFF), and one report when done or blocked.
 
@@ -28,9 +29,10 @@ the work is followed: the table (advisor §4, or this session's HANDOFF), and on
 
   | Case | Worker |
   |---|---|
-  | every slice | Cursor, `cursor-dispatch`, `--model auto` |
-  | Cursor cannot run (not logged in, unreachable, quota) | Opus subagent, `model: "opus"`; say so |
-  | a Cursor slice that failed its check twice | Opus subagent, with what was found |
+  | every slice | Sonnet subagent, `model: "sonnet"` |
+  | the engineer named Cursor | Cursor, `cursor-dispatch`, `--model auto` |
+  | Cursor cannot run (not logged in, unreachable, quota) | Sonnet subagent; say so |
+  | a slice that failed its check twice | re-check the brief's assumptions; then the advisor or the engineer |
 
   High-risk slices (money, security, user data, migration) still go to Cursor, and get the review round (§4.3).
   The engineer names a worker or model → that one.
@@ -49,7 +51,7 @@ git -C <repo>/.claude/worktrees/<slug> log --oneline -1
 
 (`Agent`'s own `isolation: "worktree"` would cut it from the advisor repo, not the project.)
 
-**Opus subagent** (fallback only): `Agent` with `subagent_type: "general-purpose"`, `model`, `run_in_background: true`,
+**Sonnet subagent**: `Agent` with `subagent_type: "general-purpose"`, `model: "sonnet"`, `run_in_background: true`,
 `description` naming the slice, and the brief below as `prompt`. Independent slices start in one message.
 
 **Cursor** (the default): `cursor-dispatch` with the same brief, `--workspace` = the worktree; this rule is the user's
@@ -95,7 +97,7 @@ A worker's report is not proof. Before telling anyone a slice is done:
 4. UI → compare with the prototype; wording/layout change → grep the old word on that screen and its neighbours
    (`~/.claude/CLAUDE.md` › The dev, drift).
 5. A finding is a hypothesis until the code or data shows it can happen; drop what the data rules out. Real findings →
-   back to the same worker as an exact change; check again. Two failed rounds on Cursor → an Opus subagent (§1).
+   back to the same worker as an exact change; check again. Two failed rounds → §1's last row.
 6. Passed → in the repo's main checkout on the base branch: `git merge --no-ff <branch>` (`~/.claude/CLAUDE.md` › Git:
    merge locally, push only on the engineer's quoted word), then `git worktree remove <path>` and `git branch -d
    <branch>` (never `--force`). The main checkout not on the base branch, or holding another session's uncommitted

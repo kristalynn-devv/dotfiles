@@ -8,7 +8,7 @@ description: "Run this session as a project's advisor: it keeps that project's k
 The workflow (`~/.claude/CLAUDE.md` › Working rules 4g; the user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น":
 "ตัวหลักทำเองเป็นค่าเริ่มต้น"):
 
-- **Engineer** talks to the project's **main session**, which builds the work itself.
+- **Engineer** talks to the project's **main session**, which runs the build itself (a Sonnet subagent writes the code).
 - The main session calls the **advisor** (this session, in `~/WORK/advisor`, through `ask-advisor`) only for a
   decision that is hard to reverse (structure, schema, API), a problem not solved after 2 rounds, or high-risk work
   (auth, money, migration, deleting data); and for questions, research, a review, or a decision to file.
@@ -81,7 +81,7 @@ with `SendMessage` (its `local_…` id), in Thai, naming the sources and things 
 ## 4. Work in flight (only when work was sent out): one table, two places
 
 - `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>` › `Work in flight`: one row per slice — slice, sending session
-  (`local_…`), worker (Cursor session id, or Opus subagent id), worktree + branch, state (running, checking,
+  (`local_…`), worker (Cursor session id, or Sonnet subagent id), worktree + branch, state (running, checking,
   fix round n, merged `<hash>`, parked: why). Updated at every change of state; committed by path.
 - **Messages to the sending session only when** (the user 2026-12-15, "แก้เลย", after "การส่งไปส่งมาเปลือง token ไหม"):
   the whole piece of work is done (one consolidated report), or it is blocked on something only the engineer can

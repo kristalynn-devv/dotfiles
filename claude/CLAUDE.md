@@ -11,8 +11,8 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
-code, `implement` takes it, whatever the size (Working rules 10). The session the engineer talks to builds it itself by default; the
-advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
+code, `implement` takes it, whatever the size (Working rules 10). The code is written by a Sonnet subagent the session
+the engineer talks to briefs and checks; the advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -336,20 +336,24 @@ Every project, every session, every subagent. The why of each rule, with the use
    (e) check the context size at the start of every user turn; past ~500k, 4d first · a request building on nothing
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
-4g. **The main session builds; the advisor is called only when needed** (the user 2026-12-15, brief "ปรับ workflow ให้
-   เร็วขึ้น": "ตัวหลักทำเองเป็นค่าเริ่มต้น"; replaces the 2026-12-14 "send everything to the advisor") · the session
-   the engineer talks to builds the work itself through `implement` · it calls the advisor (skill `ask-advisor`) only
+4g. **The main session runs the build, a Sonnet subagent writes the code; the advisor is called only when needed** (the
+   user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น", replacing the 2026-12-14 "send everything to the advisor";
+   2026-12-18: "ไปใช้ sonnet ให้ implement ทุกกรณี") · the session the engineer talks to plans through `implement`,
+   briefs the code change to a Sonnet subagent (`Agent`, `model: "sonnet"`, brief per 4a), then verifies, reviews and
+   commits it (4b) · every size, a one-line fix too · it calls the advisor (skill `ask-advisor`) only
    for: (a) a decision that is hard to reverse (structure, schema, API); (b) a problem not solved after 2 rounds:
    re-check the assumptions first, then ask the advisor or the user; (c) high-risk work (auth, money, migration,
    deleting data) · **the advisor** → skill `advisor`, in its own repo `~/WORK/advisor` (every project's wiki under
    `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor session per project titled `advisor-<project>`, in the
    sidebar section `advisor`: it answers from the wiki and research, files decisions, and reviews · sending work out
-   (skill `dispatch`, Cursor via `cursor-dispatch`) only when the user says so · a batch of feedback → skill
+   (skill `dispatch`, Sonnet workers; Cursor via `cursor-dispatch` only when the user names Cursor) only when the user
+   says so · a batch of feedback → skill
    `feedback`.
 4h. **Every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
    medium"; replaces the 2026-12-08 Opus high and the main-session exception) · every `start_session` passes
    `model: "claude-opus-5-5"`, `effort: "medium"`: a research or side session, the 4d continuation, an advisor session
-   `ask-advisor` starts · a subagent the user asks for, or a reviewer, runs without a model override · Cursor keeps
+   `ask-advisor` starts · a builder subagent (4g, `dispatch`) passes `model: "sonnet"` · a subagent the user asks for,
+   or a reviewer, runs without a model override · Cursor keeps
    `--model auto` · the app caps both at the starting session's own; a lower parent gives its own, say so in the line
    announcing the session.
 5. **Review by size, once, at the end** (the user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น") · small: read the
@@ -385,7 +389,7 @@ Every project, every session, every subagent. The why of each rule, with the use
     refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming from HANDOFF) · not `implement`:
     questions, research, data lookups, config/docs/memory/rules edits, routine git/shell · it holds the build rules
     gathered from the retired `leancode` (plan and goal, proof per kind, build lean, verify, review on risk, audit,
-    land, report) · built in this session by default; the advisor only for 4g's cases · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
+    land, report) · the code written by a Sonnet subagent, checked here (4g); the advisor only for 4g's cases · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
     → "ทำของใหม่เลย แต่รวบรวมของเดิมมาใช้".
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot" = run the whole list to the end** — blocking order, no stop between
     items; a question mid-run → pick or park, log in `HANDOFF.md`, go on; questions and parked items reach the user
