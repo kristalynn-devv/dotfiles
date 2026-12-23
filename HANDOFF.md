@@ -11,7 +11,7 @@ What is in use:
 - Rules: `claude/CLAUDE.md` (sections Workflow, The dev, Git, Cross-repo docs, Working rules) imports
   `DB-ACCESS.md` (gitignored) — two files loaded per session, about 11k tokens. Merged from six files 2026-11-28 [user:
   "memory files 7ไฟล์ ให้เหลือไฟล์เดียวได้ไหม" → "1 เหลือ 2 ไฟล์"]. `RULES-HISTORY.md` is not imported.
-- Skills in `skills/`: `implement`, `dispatch`, `advisor`, `ask-advisor`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `pause`,
+- Skills in `skills/`: `implement`, `dispatch`, `advisor`, `ask-advisor`, `tester`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `pause`,
   `resume`, `db-access` (gitignored).
 - Skills outside this repo, in `~/.claude/skills`: `graphify`, `humanizer`, `impeccable`, `playwright-cli`,
   `security-audit`.

@@ -26,6 +26,7 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `advisor/` — a session in `~/WORK/advisor` per project (`advisor-<project>`): the project's wiki and memory,
     answers, research, filing, review on request; sends no work
   - `ask-advisor/` — from a project session: bring a question, research, a review or a decision to file to the advisor
+  - `tester/` — one tester session per project: uses the running app and reports UX/UI and money faults before the user looks
   - `llm-wiki/` — Karpathy's LLM Wiki pattern; each project's wiki lives in `~/WORK/advisor/wiki/<project>/`
   - `feedback/` — run a batch of feedback to the end from the main session
   - `db-access/` — gitignored (internal hosts): the full DB rules and the DB map; copy it to a new machine by hand
@@ -91,7 +92,7 @@ is optional: a missing one is named with the command to install it, and the step
 
 | What | From | Install |
 |---|---|---|
-| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch` | `skills/` in this repo | `sync.sh` |
+| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `tester`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch` | `skills/` in this repo | `sync.sh` |
 | `mattpocock-skills` (wayfinder, tdd, diagnosing-bugs, code-review, research, …) | plugin | `claude plugin marketplace add anthropics/claude-plugins-official` (a fresh machine may not have it yet), then `claude plugin install mattpocock-skills@claude-plugins-official` |
 | `context7` (library docs) | plugin | `claude plugin install context7@claude-plugins-official` |
 | `impeccable` (UI structure and checks) | plugin | `claude plugin marketplace add pbakaus/impeccable && claude plugin install impeccable@impeccable` |
