@@ -21,7 +21,8 @@ message says how to start it.
 2. None → `start_session`: `initiation: "user_asked"` (this skill's standing rule), `context: "fresh"`, `cwd` = the
    project's main checkout, `use_worktree: false`, `title: "tester-<project>"`, model and effort per Working rules 4h,
    the message below as its brief, prefixed with "Load skill tester first; you are the tester for <project>." Then
-   file it in the section `tester` (`mcp__ccd_sidebar__move_sessions`).
+   detach it (`mcp__ccd_session_mgmt__detach_session`, so archiving the sender does not take it along) and file it in the
+   section `tester` (`mcp__ccd_sidebar__move_sessions`; a nested session cannot be moved).
    Refused, because another session's message began this turn → test through a subagent this once, with the same message
    and §Testing as its brief.
 3. The message:
