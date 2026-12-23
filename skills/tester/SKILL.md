@@ -53,6 +53,10 @@ Test data it may change: <local docker database, or a private one>
   - Every state: empty, loading, error, long text, many rows, disabled. At phone, tablet and desktop width.
   - Buttons the same size, on one row, evenly divided (12e). Picking from a list is an autocomplete (12f). No "—" (12).
   - The same word for the same thing on the changed screen, its sister screens and its print-outs.
+  - The words on the changed screens (labels, hints, toasts, errors, empty states, print-outs): load skill `humanizer` and
+    check them against it (12c; the user 2026-12-23: «เอา humanizer ไปให้ tester ด้วย»). A line that reads like AI, is stiff
+    or is hard to follow is a fault: report the words now and the words to use instead. Keep the project's own terms,
+    and wording the user chose stays.
   - The main task from start to end: how many steps, whether each action says what happened, whether an error says how to
     fix it, whether going back keeps what was typed, touch and keyboard.
   - Side by side with the prototype, when there is one.
