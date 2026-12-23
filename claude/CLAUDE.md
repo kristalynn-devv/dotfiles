@@ -316,8 +316,8 @@ Every project, every session, every subagent. The why of each rule, with the use
    hands back; no review round or push checks of its own.
 4d. **Context at ~500k tokens → move to a nested session** — bring the step to a safe stop, write where it stands to
    `HANDOFF.md` (`pause`), start a **fresh** nested session myself (`start_session` with `context: "fresh"`: a brief
-   naming the HANDOFF heading, files, decisions and what done looks like; `model: "claude-opus-5-5"`,
-   `effort: "medium"`, 4h), and start no new work here · **never a fork
+   naming the HANDOFF heading, files, decisions and what done looks like; the model and
+   effort of 4h), and start no new work here · **never a fork
    or `hand_off_to_session`** — both copy the whole conversation, so the new session starts at the same 500k+ (the
    user 2026-11-18 "ทำไม fork ออกไปแล้วใช้ context เดิม?", measured 560k) · plain CLI → ask the user to `/clear` then
    `/resume` from HANDOFF (`/branch` and `/fork` copy the context too) · in a run-to-the-end list, finish the item in hand first
@@ -351,7 +351,8 @@ Every project, every session, every subagent. The why of each rule, with the use
    `feedback`.
 4h. **Every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
    medium"; replaces the 2026-12-08 Opus high and the main-session exception) · every `start_session` passes
-   `model: "claude-opus-5-5"`, `effort: "medium"`: a research or side session, the 4d continuation, an advisor session
+   `effort: "medium"` and, as `model`, this session's own exact model ID when it is an Opus, else the newest Opus ID its
+   environment notes list; never a version written in a rule or skill, it goes stale (2026-12-23) · covers a research or side session, the 4d continuation, an advisor session
    `ask-advisor` starts · a builder subagent (4g, `dispatch`) passes `model: "sonnet"` · a subagent the user asks for,
    or a reviewer, runs without a model override · Cursor keeps
    `--model auto` · the app caps both at the starting session's own; a lower parent gives its own, say so in the line

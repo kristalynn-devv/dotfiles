@@ -101,7 +101,7 @@ goes to a worker (dispatch §2). Rules or memory the engineer gives here → rec
 At ~500k (`~/.claude/CLAUDE.md` › Working rules 4d/4e): finish or stop each worker at a safe point, write the state to
 `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>` (work in flight, sessions waiting on an answer, open research),
 then start a fresh advisor session in `~/WORK/advisor` titled `advisor-<project>` (retitle this one
-`advisor-<project> (old)`), `model: "claude-opus-5-5"`, `effort: "medium"` (Working rules 4h), whose brief says "load skill advisor for <project>, continue
+`advisor-<project> (old)`), model and effort per Working rules 4h, whose brief says "load skill advisor for <project>, continue
 from HANDOFF › Advisor · <project>", and tell each sending session the new advisor's id. Never fork. The start is refused on a turn another session's
 message began → `start_session` with `initiation: "own_initiative"` and the same brief, so it waits as a card, and
 tell the engineer in one line. A subagent still
