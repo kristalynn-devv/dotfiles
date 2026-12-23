@@ -22,27 +22,9 @@ Review deliberately, not repeatedly. One pass by a reader that didn't write the 
 
 ## Tester — UX/UI and money work
 
-`~/.claude/CLAUDE.md` › Working rules 5a. The reviewer reads the diff; the tester uses the app. Run it once, after the
-review's fixes and Optimize, before the user is asked to look. One text or colour fix in one spot gets no tester: look
-at it yourself.
-
-- **Spawn** one `Agent`, `subagent_type: "general-purpose"`, no model override, never the builder. Several testers only
-  for parts that share no data or screen.
-- **Brief**: the requirement in the user's words, how to open the app (URL, start command, where the project's seed keeps
-  the test login), the screens touched and their sister screens, the prototype if there is one. Leave out how it was
-  built and what you think is right.
-- **Limits**: local app and local docker data only; it may create test data there. It edits no code, commits nothing,
-  runs no test suite. Screenshots go to the scratchpad; it returns only the paths that show a fault.
-- **UX/UI, it checks**: every state (empty, loading, error, long text, many rows, disabled) at phone, tablet and desktop
-  width; buttons the same size and on one row (12e); the same word for the same thing on every screen; the main task from
-  start to end: number of steps, whether each action says what happened, whether an error says how to fix it, going back
-  without losing input, touch and keyboard; the prototype, side by side.
-- **Money, it checks**: item 14's rounds (below, exact, above, the rest, cancel, carry over) and that every place showing
-  the figure agrees.
-- **It reports** per fault: screen, steps to repeat, expected and seen, screenshot path; then what it checked and what it
-  could not. A matter of taste is marked as one.
-- **Then**: repeat each fault yourself before acting on it and drop what does not happen. Fixes go to the builder, and
-  only the fixed spots are checked again. §8 names what the tester covered, or says it could not run and why.
+`~/.claude/CLAUDE.md` › Working rules 5a. After the review's fixes and Optimize, before the user is asked to look, send
+the work to `tester-<project>` through skill `tester`. One text or colour fix in one spot gets no tester: look at it
+yourself. §8 names what the tester covered, or says it could not run and why.
 
 ## Optimize — one pass, then stop
 

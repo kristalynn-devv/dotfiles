@@ -362,13 +362,12 @@ Every project, every session, every subagent. The why of each rule, with the use
    money, user data, migration, deleting data): a separate reviewer, then the user looks too · the reviewer gets only
    the requirement and the diff, and reports only bugs, security and gaps against the requirement · after fixes,
    check only the fixed spots; a second review only when a fix touches structure or other parts.
-5a. **UX/UI and money work also goes to a separate tester, once, before the user is asked to look** — a subagent that did
-   not build it, given only the requirement and how to open the app; it uses the running app and reports what is wrong
-   with screenshots, and never edits code or runs the full set · **UX/UI**: any change to a screen people use, checked
-   for layout in every state and width (12e), the same words across screens (The dev, drift), and whether the task is
-   easy to do: steps, feedback, errors, empty and loading states, touch and keyboard · **money**: the rounds and places
-   of item 14 · one text or colour fix in one spot: look at it yourself · after fixes, only the fixed spots · how:
-   `implement` `references/review.md` › Tester · the user 2026-12-23: «เพิ่มเลย แล้วก็ ux//ui ด้วยควรเพิ่ม».
+5a. **UX/UI and money work also goes to the project's tester, once, before the user is asked to look** — skill `tester`:
+   one session per project titled `tester-<project>`, in the sidebar section `tester`; it did not build the work, uses the
+   running app and reports faults with screenshots, and never edits code or runs the full set · **UX/UI**: any change to a
+   screen people use · **money**: the rounds and places of item 14 · one text or colour fix in one spot: look at it
+   yourself · repeat each fault here before fixing it; after fixes, only the fixed spots · the user 2026-12-23: «เพิ่มเลย
+   แล้วก็ ux//ui ด้วยควรเพิ่ม», «มี section ไว้ให้แล้ว เอาไปแยกของแต่ละโปรเจคเลย».
 6. **Tests: narrow for every commit, the full set only at push** (the user 2026-12-18: "ทำไม full test ตลอดอีกแล้ว?",
    after the 2026-12-15 wording "full set when the work ends / before commit" made every commit run it) · while
    working and for each commit: build, type-check and only the tests for what changed · **the full set** (the jobs
