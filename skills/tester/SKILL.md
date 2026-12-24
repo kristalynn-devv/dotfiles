@@ -1,6 +1,6 @@
 ---
 name: "tester"
-description: "A separate tester session per project that uses the running app like a real person and reports what is wrong with UX/UI and money work before the user looks. Two uses: (1) from the session that built the work, send it to tester-<project> once the build is reviewed; (2) in a session titled tester-<project>, run the test and report back. Use before asking the user to look at a screen change or money work, when the engineer says to test it (ส่ง tester, ให้ tester ตรวจ, เทสหน้าจอ, ตรวจ ux/ui, /tester), and when a tester request message arrives. Not for unit tests, the full test set, or a one-spot text or colour fix."
+description: "A separate tester session per project that uses the running app like a real person and reports what is wrong with UX/UI and money work before the user looks. Two uses: (1) from the session that built the work, send it to tester-<project> once the build is reviewed; (2) in a session titled tester-<project>, run the test and report back. Use before asking the user to look at a screen change or money work, when the engineer says to test it (ส่ง tester, ให้ tester ตรวจ, เทสหน้าจอ, ตรวจ ux/ui, /tester), and when a tester request message arrives. Not for unit tests, the full test set, or small work (at most 2 files, not high-risk) unless it touches money or the engineer asks."
 ---
 
 # tester: one tester session per project
@@ -11,6 +11,10 @@ not defend it. One session per project, titled `tester-<project>`, in the sideba
 project's own folder.
 
 ## Sending (the session that built the work)
+
+**What to send**: a screen change larger than small work, any change to how money is charged, received, cancelled or
+refunded, or whatever the user says to test. Small work (Working rules 4g: at most 2 files, not high-risk) is not sent:
+open the changed screen and look at it here.
 
 Once per piece of work, after the review's fixes and before the user is asked to look. The app must be running, or the
 message says how to start it.
