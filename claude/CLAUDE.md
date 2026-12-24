@@ -11,8 +11,8 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
-code, `implement` takes it, whatever the size (Working rules 10). The code is written by a Sonnet subagent the session
-the engineer talks to briefs and checks; the advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
+code, `implement` takes it, whatever the size (Working rules 10). Small work is written by the session
+the engineer talks to; larger work by Sonnet subagents it briefs and checks; the advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -304,14 +304,18 @@ Every project, every session, every subagent. The why of each rule, with the use
 
 ## Agents
 
-3. **No cap on parallel agents** — the split rules stay: a slice needing another's output waits · one owner per
+3. **At most 3 builders at once; read-only agents have no cap** (the user 2026-12-24: "ปรับทั้ง 3 ข้อ"; more builders
+   running tests and Playwright together overload this machine) · the split rules stay: a slice needing another's output waits · one owner per
    repo/worktree · never two agents on one branch/tree · each builder its own worktree.
 3a. **An agent with a large slice may spawn workers one layer down** — only for independent parts; workers execute
    (4a) and spawn nothing; the main session still verifies (4b).
 4. **New, non-continuous work → a fresh agent**, never a resumed one (resume only to finish or extend) · same for the
    main session: only the user can `/clear`, so say when it is a good moment.
 4a. **Brief a subagent to execute, not to investigate** — exact files + lines, the exact change, decisions made,
-   commands, what done looks like · settle unknowns first (or a separate read-only research agent).
+   commands, what done looks like · settle unknowns first (or a separate read-only research agent) · **a slice expected
+   to take over 30 minutes is cut first** into slices that share no file (e.g. backend and web), run in parallel within
+   item 3's cap; cannot be cut that way → smaller slices one after another (2026-12-24: 20 builders over 30 minutes
+   took 23 of 43 builder hours).
 4b. **Builders build, the main session verifies** — a builder writes the change and its tests, commits on its branch,
    hands back; no review round or push checks of its own.
 4d. **Context at ~500k tokens → move to a nested session** — bring the step to a safe stop, write where it stands to
@@ -336,11 +340,12 @@ Every project, every session, every subagent. The why of each rule, with the use
    (e) check the context size at the start of every user turn; past ~500k, 4d first · a request building on nothing
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
-4g. **The main session runs the build, a Sonnet subagent writes the code; the advisor is called only when needed** (the
+4g. **The main session writes small changes itself, Sonnet subagents write the rest; the advisor is called only when needed** (the
    user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น", replacing the 2026-12-14 "send everything to the advisor";
-   2026-12-18: "ไปใช้ sonnet ให้ implement ทุกกรณี") · the session the engineer talks to plans through `implement`,
-   briefs the code change to a Sonnet subagent (`Agent`, `model: "sonnet"`, brief per 4a), then verifies, reviews and
-   commits it (4b) · every size, a one-line fix too · it calls the advisor (skill `ask-advisor`) only
+   2026-12-24: "ปรับทั้ง 3 ข้อ", replacing the 2026-12-18 "ไปใช้ sonnet ให้ implement ทุกกรณี") · the session the
+   engineer talks to plans through `implement` · **small = at most 2 files (their tests not counted) and not
+   high-risk → it edits the code itself** · anything larger or high-risk → a Sonnet subagent (`Agent`,
+   `model: "sonnet"`, brief per 4a), then it verifies, reviews and commits (4b) · it calls the advisor (skill `ask-advisor`) only
    for: (a) a decision that is hard to reverse (structure, schema, API); (b) a problem not solved after 2 rounds:
    re-check the assumptions first, then ask the advisor or the user; (c) high-risk work (auth, money, migration,
    deleting data) · **the advisor** → skill `advisor`, in its own repo `~/WORK/advisor` (every project's wiki under
@@ -370,7 +375,10 @@ Every project, every session, every subagent. The why of each rule, with the use
    แล้วก็ ux//ui ด้วยควรเพิ่ม», «มี section ไว้ให้แล้ว เอาไปแยกของแต่ละโปรเจคเลย».
 6. **Tests: narrow for every commit, the full set only at push** (the user 2026-12-18: "ทำไม full test ตลอดอีกแล้ว?",
    after the 2026-12-15 wording "full set when the work ends / before commit" made every commit run it) · while
-   working and for each commit: build, type-check and only the tests for what changed · **the full set** (the jobs
+   working and for each commit: build, type-check and only the tests for what changed · **no check runs twice on the
+   same code** (2026-12-24): a builder runs type-check and the unit tests of the files it changed, no e2e, and reports
+   the commands and results; the main session reads those instead of running them again, then runs e2e once, when the
+   work is put together, only for the screens changed · **the full set** (the jobs
    the repo's CI runs before deploy, Git §What "push" runs first) runs **once, at "push"** or before a PR, never per
    commit or per piece, never again on the same tree · small pieces asked for during a conversation: spot-check each,
    no reviewer per piece; the review (item 5) runs once before push / PR, or when the user says it is done;
@@ -396,7 +404,7 @@ Every project, every session, every subagent. The why of each rule, with the use
     refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming from HANDOFF) · not `implement`:
     questions, research, data lookups, config/docs/memory/rules edits, routine git/shell · it holds the build rules
     gathered from the retired `leancode` (plan and goal, proof per kind, build lean, verify, review on risk, audit,
-    land, report) · the code written by a Sonnet subagent, checked here (4g); the advisor only for 4g's cases · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
+    land, report) · who writes the code: by size (4g); the advisor only for 4g's cases · the user 2026-11-28: "แต่กฏตอน implement ยังใช้เหมือนเดิม"
     → "ทำของใหม่เลย แต่รวบรวมของเดิมมาใช้".
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot" = run the whole list to the end** — blocking order, no stop between
     items; a question mid-run → pick or park, log in `HANDOFF.md`, go on; questions and parked items reach the user

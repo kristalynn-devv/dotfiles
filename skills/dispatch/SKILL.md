@@ -1,6 +1,6 @@
 ---
 name: "dispatch"
-description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to a Sonnet subagent (Cursor only when the engineer names it), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session runs the build itself, one Sonnet subagent at a time (~/.claude/CLAUDE.md › Working rules 4g)."
+description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to a Sonnet subagent (Cursor only when the engineer names it), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session runs the build itself, small changes itself and larger ones through Sonnet subagents (~/.claude/CLAUDE.md › Working rules 4g)."
 ---
 
 # dispatch — send work out, only on the engineer's word
@@ -23,9 +23,10 @@ the work is followed: the table (advisor §4, or this session's HANDOFF), and on
   what to find out. A cause not yet found is found first, read-only (here or a read-only subagent). A question only
   the engineer can answer → to the sending session, numbered, pick first; slices that do not depend on it go ahead.
 - **Slice**: each slice is something a worker can build without investigating, with the files it owns, files + lines
-  and the exact change. Slices that build on each other run in order; slices on separate files may run at once
+  and the exact change. A slice expected to take over 30 minutes is cut again.
+  Slices that build on each other run in order; slices on separate files may run at once, at most 3 workers
   (implement `references/split.md`, the risk pass). Two workers never own the same file at once.
-- **Every slice goes to Cursor** (`~/.claude/CLAUDE.md` › Working rules 4h), any size or risk:
+- **Every slice sent out goes to a Sonnet subagent** (`~/.claude/CLAUDE.md` › Working rules 4g), any size or risk:
 
   | Case | Worker |
   |---|---|
@@ -34,9 +35,9 @@ the work is followed: the table (advisor §4, or this session's HANDOFF), and on
   | Cursor cannot run (not logged in, unreachable, quota) | Sonnet subagent; say so |
   | a slice that failed its check twice | re-check the brief's assumptions; then the advisor or the engineer |
 
-  High-risk slices (money, security, user data, migration) still go to Cursor, and get the review round (§4.3).
+  High-risk slices (money, security, user data, migration) go to the same worker, and get the review round (§4.3).
   The engineer names a worker or model → that one.
-- Write the plan into the table (advisor §4) before starting, one row per slice: "<slice> → Cursor (or Opus: <why>),
+- Write the plan into the table (advisor §4) before starting, one row per slice: "<slice> → Sonnet (or Cursor: named by the engineer),
   branch <name>".
 
 ## 2. Starting a worker
@@ -54,8 +55,7 @@ git -C <repo>/.claude/worktrees/<slug> log --oneline -1
 **Sonnet subagent**: `Agent` with `subagent_type: "general-purpose"`, `model: "sonnet"`, `run_in_background: true`,
 `description` naming the slice, and the brief below as `prompt`. Independent slices start in one message.
 
-**Cursor** (the default): `cursor-dispatch` with the same brief, `--workspace` = the worktree; this rule is the user's
-standing ask (2026-12-15).
+**Cursor** (only when the engineer names it): `cursor-dispatch` with the same brief, `--workspace` = the worktree.
 
 Update the table (advisor §4): slice, worker, branch. No message to the sending session (advisor §4).
 
@@ -68,8 +68,8 @@ Files + change: <files + lines, the exact behaviour, UI copy, data rules>
 Decisions already made: <each with the user's words and date>
 Not yours: <slices other workers own, files to leave alone>
 Done when: <the narrow tests for the touched paths, screens to match, data to hold>
-Checks: light check only: build, lint/type-check of the touched code, the tests for the touched paths. Do not run the
-whole suite or the full e2e; the advisor runs it once on the finished work.
+Checks: light check only: build, lint/type-check of the touched code, the unit tests of the files you changed. No e2e and
+no whole suite: the sender runs the changed screens' e2e once on the finished work. Report each command and its result.
 Rules: build through skill implement (`~/.claude/CLAUDE.md` › Working rules 10); you are a worker, skip its gate.
 Wording a user reads → skill humanizer first (Working rules 12c). antd → tokens only (12a). No hardcoded values (13).
 Commit on your branch, one commit per piece, no AI trailer; do not merge or push.

@@ -8,7 +8,7 @@ description: "Run this session as a project's advisor: it keeps that project's k
 The workflow (`~/.claude/CLAUDE.md` › Working rules 4g; the user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น":
 "ตัวหลักทำเองเป็นค่าเริ่มต้น"):
 
-- **Engineer** talks to the project's **main session**, which runs the build itself (a Sonnet subagent writes the code).
+- **Engineer** talks to the project's **main session**, which runs the build itself (small changes itself, larger ones through Sonnet subagents).
 - The main session calls the **advisor** (this session, in `~/WORK/advisor`, through `ask-advisor`) only for a
   decision that is hard to reverse (structure, schema, API), a problem not solved after 2 rounds, or high-risk work
   (auth, money, migration, deleting data); and for questions, research, a review, or a decision to file.

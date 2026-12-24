@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). This session plans and checks; a Sonnet subagent writes every code edit. Calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). This session plans, checks and writes small changes (at most 2 files, not high-risk); Sonnet subagents write the rest. Calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -26,14 +26,20 @@ The build side of plan → build: the decisions are settled and the next move is
 
 **A build step with a skill of its own runs through that skill** — tests for new behavior, a bug that doesn't yield at first look, UI or visual work, a new boundary or module reshape, a review, a merge conflict, a prototype, docs research, a step only a person can take. **Read skill `build-steps` before such a step**: it maps each to its skill, says what proof is still owed, and holds the install commands and fallbacks. That skill supplies the how; this walk still decides what has to be proven (Kind, §3). Check each one this change needs is there before §1; missing → say so at once, do its step from this walk, and say so in §8.
 
-## Gate — a Sonnet subagent writes the code, call the advisor only when needed
+## Gate — who writes the code, and when to call the advisor
 
-`~/.claude/CLAUDE.md` › Working rules 4g (the user 2026-12-18: "ไปใช้ sonnet ให้ implement ทุกกรณี"). This session
-runs the walk: goal, kind, plan, proof. Every code edit, a one-line fix too, is written by a Sonnet subagent: `Agent`
-with `subagent_type: "general-purpose"`, `model: "sonnet"`, a brief that says what to execute (Working rules 4a:
-exact files and lines, the change, decisions made, the narrow tests to run, what done looks like). It edits and runs
-those tests and hands back; it does not commit, review or push. This session reads the diff, runs the checks,
-reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A Sonnet result that
+`~/.claude/CLAUDE.md` › Working rules 4g (the user 2026-12-24: "ปรับทั้ง 3 ข้อ"). This session runs the walk: goal,
+kind, plan, proof.
+
+- **Small: at most 2 files (their tests not counted) and not high-risk → edit it here**, no subagent.
+- **Anything larger, or high-risk → a Sonnet subagent.** Expected to take over 30 minutes → cut it first into slices
+  that share no file (e.g. backend and web), at most 3 builders at once (`references/split.md`).
+
+A builder is `Agent` with `subagent_type: "general-purpose"`, `model: "sonnet"`, a brief that says what to execute (Working rules 4a:
+exact files and lines, the change, decisions made, the narrow tests to run, what done looks like). It edits, runs
+type-check and the unit tests of the files it changed (no e2e), and hands back the commands and their results; it does
+not commit, review or push. This session reads the diff and those results without running the same checks again, runs
+e2e once for the changed screens when the work is put together, reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A Sonnet result that
 fails its check twice: re-check the brief's assumptions, then the gate's case (b). Before the first edit, and again when one of these comes up mid-walk, ask the advisor (skill
 `ask-advisor`) first:
 
@@ -71,7 +77,7 @@ question is answered, not walked.
 
 Can't read a gate's file → its step's rule here is the rule; a split or autopilot without its file doesn't happen (serialize, or walk the first task the ordinary way) and §8 says so.
 
-**Checks and review, as set for this user** (`~/.claude/CLAUDE.md` › Working rules 5, 6). While working and for each commit: only the tests for what changed. The full set (the jobs the repo's CI runs before deploy) runs once, at "push" or before a PR, never per commit. When the work ends: the review by size — small: read the diff yourself; ordinary: one separate reviewer (`references/review.md`); high-risk: a separate reviewer, then the user looks. UX/UI and money work also goes to the project's tester session (skill `tester`), once, before the user is asked to look (Working rules 5a, `references/review.md` › Tester). Small pieces asked for during a conversation: spot-check each, no reviewer per piece; the review runs once before push / PR or when the user says it is done; high-risk is reviewed at once. §8 says what was tested and what was not.
+**Checks and review, as set for this user** (`~/.claude/CLAUDE.md` › Working rules 5, 6). While working and for each commit: only the tests for what changed, and never the same check twice on the same code (Gate). The full set (the jobs the repo's CI runs before deploy) runs once, at "push" or before a PR, never per commit. When the work ends: the review by size — small: read the diff yourself; ordinary: one separate reviewer (`references/review.md`); high-risk: a separate reviewer, then the user looks. UX/UI and money work also goes to the project's tester session (skill `tester`), once, before the user is asked to look (Working rules 5a, `references/review.md` › Tester). Small pieces asked for during a conversation: spot-check each, no reviewer per piece; the review runs once before push / PR or when the user says it is done; high-risk is reviewed at once. §8 says what was tested and what was not.
 
 ## §2 Safety rules while building
 

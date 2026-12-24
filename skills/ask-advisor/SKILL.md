@@ -6,7 +6,7 @@ description: "From the project's main session, call the project's advisor sessio
 # ask-advisor — the project session's line to the advisor
 
 Set by the user 2026-12-15 (brief "ปรับ workflow ให้เร็วขึ้น", `~/.claude/CLAUDE.md` › Working rules 4g): this session
-runs the build itself (a Sonnet subagent writes the code, Working rules 4g); the advisor (its own repo, `~/WORK/advisor`, skill `advisor`) keeps the wiki and is called
+runs the build itself (small changes itself, larger ones through Sonnet subagents, Working rules 4g); the advisor (its own repo, `~/WORK/advisor`, skill `advisor`) keeps the wiki and is called
 only when needed.
 
 ## When to send

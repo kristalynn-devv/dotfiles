@@ -17,7 +17,7 @@ A second agent still costs a cold start: it shares none of this session's contex
 
 **A subagent that hits an open decision returns it — it does not decide.** §0 applies inside the fan-out exactly as it applies at the top: the sub-agent hands the question back to you, you either answer it from context you hold or return it further to your own caller. An agent that guesses past a decision produces a diff nobody agreed to, and you find out at integration.
 
-**You own the merge, and nothing an agent reports is evidence until you've seen it here.** Per-slice green proves the slices, not the change. After the last one lands: read the combined diff yourself, re-run §3 against the integrated tree, and run §4 on the whole diff — not once per slice. Integration is where disjoint-looking slices turn out to share a type, a route, or a config key.
+**You own the merge, and nothing an agent reports is evidence until you've seen it here.** Per-slice green proves the slices, not the change. After the last one lands: read the combined diff yourself, run type-check and the changed screens' e2e once on the integrated tree (a single builder's unit tests are not run again; slices that share a type, route or config get their tests re-run together), and run §4 on the whole diff — not once per slice. Integration is where disjoint-looking slices turn out to share a type, a route, or a config key.
 
 **An unconditional ban still outranks this file.** "Unless the user asked" does not — this section is that ask, so spawn and name the shape in §8. A ban with no such exception collapses every shape to sequential in-session work: do it, say so in §8, and offer the delegated round rather than claiming it ran.
 
@@ -34,9 +34,9 @@ Any question you can't answer concretely is a **no**: serialize, and say why in 
 
 **Three shapes, in order of how safe they are:**
 
-- **Read fan-out — always available.** Independent read-only work: searching several areas, comparing approaches, auditing multiple files, reading another repo. Run as many at once as the work needs — there is no cap (`~/.claude/CLAUDE.md` › Working rules item 3). This also preserves the main session's context on long tasks, which is half the reason to reach for it.
+- **Read fan-out — always available.** Independent read-only work: searching several areas, comparing approaches, auditing multiple files, reading another repo. Run as many at once as the work needs — read-only agents have no cap (`~/.claude/CLAUDE.md` › Working rules item 3). This also preserves the main session's context on long tasks, which is half the reason to reach for it.
 - **Review fan-out — §4's round.** Same mechanics as here; §4 owns the rules for it. More than one reviewer only when the dimensions are genuinely separate (correctness vs. cross-stack contract, say), never the same brief twice for a second opinion.
-- **Build fan-out — the narrow one.** Two agents editing at once is allowed only when every condition below holds. Any one missing → serialize, and say in §8 that you did.
+- **Build fan-out — the narrow one.** At most 3 builders at once (Working rules 3). A slice expected to take over 30 minutes is cut before it is sent (Working rules 4a). Two agents editing at once is allowed only when every condition below holds. Any one missing → serialize, and say in §8 that you did.
   - **Disjoint file sets, decided up front.** Each slice names the files it owns; one file has exactly one owner. Overlap isn't negotiated mid-flight — it's a sign the split is wrong.
   - **Each slice is at least about one sitting's worth of work.** Below that, briefing costs more than doing it.
   - **No slice depends on another's output.** A slice that needs the shape of what another agent is still writing is a sequence, not a fan-out.
