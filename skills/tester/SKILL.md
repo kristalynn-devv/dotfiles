@@ -31,8 +31,9 @@ message says how to start it.
 From: <this session's local_… id> · Repo: <path> · branch or worktree the running app is built from: <path, branch>
 Requirement: <the user's words, or the story text>
 Open it: <URL, start command, which file holds the test login>
-Screens: <the screens changed, their sister screens, the prototype>
-Kind: ux/ui | money | both
+Screens changed: <to test in full>
+Sister screens: <to open and look at the same spot only>; prototype: <path, if any>
+Kind: ux/ui | money (only when how money is charged, received, cancelled or refunded changed) | both
 Test data it may change: <local docker database, or a private one>
 ```
 
@@ -47,10 +48,18 @@ Test data it may change: <local docker database, or a private one>
   (`DB-ACCESS.md`), and confirm the page runs the branch named in the message before judging it: several sessions may
   share this folder. Never switch its branch or stop an app you did not start. Test logins come from the project's seed
   or example-config files.
+- **Scope: only what this work changed** (the user 2026-12-24, after a wording change got full payment, cancel, refund and
+  unloading walks: «ทำไม tester test งานอื่นด้วย» → «แก้เลย»).
+  - A changed screen gets the checks below, for the states and widths the change can affect.
+  - A sister screen is opened once to look at the same spot; its task is not walked.
+  - Money rounds run only when how money is charged, received, cancelled or refunded changed, whatever `Kind` says. A
+    display change on a money screen: check that the figures are the same as before, and stop there.
+  - A fault outside the scope: one line under "นอกขอบเขต" in the report, not followed up.
+  - The request lists more than this → test the scope and say in the report what was left out.
 - **One request at a time**, in the order they came. A subagent may take a second request only when it shares no screen
   or data with the first.
-- **UX/UI**
-  - Every state: empty, loading, error, long text, many rows, disabled. At phone, tablet and desktop width.
+- **UX/UI**, on the changed screens
+  - The states the change can affect: empty, loading, error, long text, many rows, disabled. At phone, tablet and desktop width.
   - Buttons the same size, on one row, evenly divided (12e). Picking from a list is an autocomplete (12f). No "—" (12).
   - The same word for the same thing on the changed screen, its sister screens and its print-outs.
   - The words on the changed screens (labels, hints, toasts, errors, empty states, print-outs): load skill `humanizer` and
@@ -60,7 +69,7 @@ Test data it may change: <local docker database, or a private one>
   - The main task from start to end: how many steps, whether each action says what happened, whether an error says how to
     fix it, whether going back keeps what was typed, touch and keyboard.
   - Side by side with the prototype, when there is one.
-- **Money** (item 14): pay below what is due, exactly, above, the rest later, cancel, carry over. After each round, read
+- **Money** (item 14), when the scope above calls for it: pay below what is due, exactly, above, the rest later, cancel, carry over. After each round, read
   the figure in every place that shows it and compare.
 - **Report** to the `From` session with `SendMessage`, in Thai, faults only, worst first:
 
@@ -69,6 +78,7 @@ Test data it may change: <local docker database, or a private one>
 1. <หน้าจอ>: <ขั้นตอนทำซ้ำ> · ควรเป็น <…> · เห็นจริง <…> · ภาพ <path> · (ความเห็น) เมื่อเป็นเรื่องรสนิยม
 ตรวจแล้ว: <สถานะ ขนาดจอ รอบเงิน ที่ตรวจ>
 ตรวจไม่ได้: <อะไร เพราะอะไร>
+นอกขอบเขต: <สิ่งที่เห็นระหว่างทาง บรรทัดเดียวต่อเรื่อง>
 ```
 
   Screenshots go to the scratchpad at `scale: 0.5`; name only the ones that show a fault.

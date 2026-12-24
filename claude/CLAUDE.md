@@ -370,7 +370,8 @@ Every project, every session, every subagent. The why of each rule, with the use
 5a. **UX/UI and money work also goes to the project's tester, once, before the user is asked to look** — skill `tester`:
    one session per project titled `tester-<project>`, in the sidebar section `tester`; it did not build the work, uses the
    running app and reports faults with screenshots, and never edits code or runs the full set · **UX/UI**: any change to a
-   screen people use · **money**: the rounds and places of item 14 · one text or colour fix in one spot: look at it
+   screen people use · **money**: a change to how money is charged, received, cancelled or refunded, with the rounds and places of item 14 · it
+   tests only what the work changed; sister screens get one look at the same spot (2026-12-24) · one text or colour fix in one spot: look at it
    yourself · repeat each fault here before fixing it; after fixes, only the fixed spots · the user 2026-12-23: «เพิ่มเลย
    แล้วก็ ux//ui ด้วยควรเพิ่ม», «มี section ไว้ให้แล้ว เอาไปแยกของแต่ละโปรเจคเลย».
 6. **Tests: narrow for every commit, the full set only at push** (the user 2026-12-18: "ทำไม full test ตลอดอีกแล้ว?",
