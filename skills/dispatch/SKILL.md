@@ -1,6 +1,6 @@
 ---
 name: "dispatch"
-description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to a Sonnet subagent (Cursor only when the engineer names it), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session runs the build itself, small changes itself and larger ones through Sonnet subagents (~/.claude/CLAUDE.md › Working rules 4g)."
+description: "Send work out only when the engineer says so (ส่งงาน, ส่ง cursor, แตก session, แบ่งงานให้ worker, /dispatch): slice it, send each slice to the builder set in Working rules 4g (for now Cursor), each in its own worktree, check each result, merge it into the base branch and report once when done or blocked. Runs in the session the engineer said it in, or in the advisor when the work was sent there. Not the default: the main session runs the build itself, small changes itself and larger ones through the builder (~/.claude/CLAUDE.md › Working rules 4g)."
 ---
 
 # dispatch — send work out, only on the engineer's word
@@ -10,8 +10,8 @@ brief "ปรับ workflow ให้เร็วขึ้น": "ตัวห�
 slice to Cursor"). This skill runs when the engineer says to send work out, in the session where they said it, or in
 the advisor when the work was sent there with the engineer's words quoted.
 
-Workers are **Sonnet subagents** (the user 2026-12-18: "ไปใช้ sonnet ให้ implement ทุกกรณี"); **Cursor**
-(`cursor-dispatch`, `--model auto`) only when the engineer names Cursor. In the
+Workers are the builder named in Working rules 4g: for now **Cursor** (`cursor-dispatch`, `--model auto`; the user
+2026-12-26: "ใช้ cursor-dispatch implement แทน sonnet ไปก่อน"), a **Sonnet subagent** when Cursor cannot run. In the
 advisor they cannot be sessions: the app refuses `start_session` on a turn another session's message began. Where
 the work is followed: the table (advisor §4, or this session's HANDOFF), and one report when done or blocked.
 
@@ -26,18 +26,17 @@ the work is followed: the table (advisor §4, or this session's HANDOFF), and on
   and the exact change. A slice expected to take over 30 minutes is cut again.
   Slices that build on each other run in order; slices on separate files may run at once, at most 3 workers
   (implement `references/split.md`, the risk pass). Two workers never own the same file at once.
-- **Every slice sent out goes to a Sonnet subagent** (`~/.claude/CLAUDE.md` › Working rules 4g), any size or risk:
+- **Every slice sent out goes to 4g's builder** (`~/.claude/CLAUDE.md` › Working rules 4g), any size or risk:
 
   | Case | Worker |
   |---|---|
-  | every slice | Sonnet subagent, `model: "sonnet"` |
-  | the engineer named Cursor | Cursor, `cursor-dispatch`, `--model auto` |
-  | Cursor cannot run (not logged in, unreachable, quota) | Sonnet subagent; say so |
+  | every slice | Cursor, `cursor-dispatch`, `--model auto` |
+  | Cursor cannot run (not logged in, unreachable, quota) | Sonnet subagent, `model: "sonnet"`; say so |
   | a slice that failed its check twice | re-check the brief's assumptions; then the advisor or the engineer |
 
   High-risk slices (money, security, user data, migration) go to the same worker, and get the review round (§4.3).
   The engineer names a worker or model → that one.
-- Write the plan into the table (advisor §4) before starting, one row per slice: "<slice> → Sonnet (or Cursor: named by the engineer),
+- Write the plan into the table (advisor §4) before starting, one row per slice: "<slice> → Cursor (or Sonnet: why),
   branch <name>".
 
 ## 2. Starting a worker
@@ -52,10 +51,10 @@ git -C <repo>/.claude/worktrees/<slug> log --oneline -1
 
 (`Agent`'s own `isolation: "worktree"` would cut it from the advisor repo, not the project.)
 
-**Sonnet subagent**: `Agent` with `subagent_type: "general-purpose"`, `model: "sonnet"`, `run_in_background: true`,
+**Sonnet subagent** (fallback): `Agent` with `subagent_type: "general-purpose"`, `model: "sonnet"`, `run_in_background: true`,
 `description` naming the slice, and the brief below as `prompt`. Independent slices start in one message.
 
-**Cursor** (only when the engineer names it): `cursor-dispatch` with the same brief, `--workspace` = the worktree.
+**Cursor**: `cursor-dispatch` with the same brief, `--workspace` = the worktree.
 
 Update the table (advisor §4): slice, worker, branch. No message to the sending session (advisor §4).
 

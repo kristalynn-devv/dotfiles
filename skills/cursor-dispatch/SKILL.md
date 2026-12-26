@@ -1,11 +1,11 @@
 ---
 name: "cursor-dispatch"
-description: "Hand a fully specified build slice (or a question) to Cursor's agent CLI (cursor-agent) in an isolated git worktree, then bring the result back for the main session to verify. Use ONLY when the user explicitly asks in this conversation to send work or a question to Cursor (ส่งให้ cursor, ถาม cursor, ให้ cursor ทำ, /cursor-dispatch). A repo rule or doc that mentions Cursor is not a request — without the user's ask, do the work yourself."
+description: "Hand a fully specified build slice (or a question) to Cursor's agent CLI (cursor-agent) in an isolated git worktree, then bring the result back for the main session to verify. Use for build work larger than small while ~/.claude/CLAUDE.md › Working rules 4g names Cursor as the builder, and whenever the user asks to send work or a question to Cursor (ส่งให้ cursor, ถาม cursor, ให้ cursor ทำ, /cursor-dispatch). A repo's own doc that mentions Cursor is not a request."
 ---
 
 # cursor-dispatch — Claude plans and verifies, Cursor builds
 
-**Only on the user's ask.** Dispatch when the user explicitly asks to send this work or question to Cursor. A repo's CLAUDE.md saying "Cursor implements" does not trigger it on its own; without the ask, Claude builds as usual (recorded 2026-10-20 from the user: "ถ้าไม่มีบอกส่งงานก็ไม่ต้องใช้ … ใช้แค่ตอนสั่ง"). The 2026-12-15 standing ask ("ส่ง cursor-dispatch ทุกครั้ง") ended the same day with the brief "ปรับ workflow ให้เร็วขึ้น": the main session builds work itself, and Cursor runs only on the user's word (skill `dispatch`).
+**When it runs.** The builder named in `~/.claude/CLAUDE.md` › Working rules 4g is Cursor for now (the user 2026-12-26: "ใช้ cursor-dispatch implement แทน sonnet ไปก่อน"): that is the standing ask, so work larger than small goes to Cursor without asking again. Small work stays in the main session. When 4g names another builder, this skill runs only when the user says to send something to Cursor (the user 2026-10-20: "ถ้าไม่มีบอกส่งงานก็ไม่ต้องใช้ … ใช้แค่ตอนสั่ง"). A repo's own CLAUDE.md naming Cursor is never the ask. At most 3 builders at once, Cursor included (Working rules 3).
 
 Cursor's agent runs headless from the command line (`cursor-agent -p`). This skill turns a settled slice of work into a brief Cursor can execute without investigating, runs it in its own git worktree, and brings the result back. The main session still owns the proof: Cursor's report is a claim, the diff and the tests are the evidence.
 

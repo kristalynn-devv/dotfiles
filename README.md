@@ -30,7 +30,7 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `llm-wiki/` — Karpathy's LLM Wiki pattern; each project's wiki lives in `~/WORK/advisor/wiki/<project>/`
   - `feedback/` — run a batch of feedback to the end from the main session
   - `db-access/` — gitignored (internal hosts): the full DB rules and the DB map; copy it to a new machine by hand
-  - `cursor-dispatch/` — only when the user asks: hand a settled build slice to Cursor's agent CLI (`cursor-agent -p`)
+  - `cursor-dispatch/` — the builder for larger work while Working rules 4g says so, or on request: hand a settled build slice to Cursor's agent CLI (`cursor-agent -p`)
     in its own git worktree, then verify the result in Claude · needs `cursor-agent` (`curl https://cursor.com/install -fsS | bash`)
     and `cursor-agent login` once
 - `cursor/` — Cursor's side, linked only when `~/.cursor` exists · Cursor reads the skills from `~/.claude/skills`

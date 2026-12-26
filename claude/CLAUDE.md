@@ -12,7 +12,7 @@ their own gitignored file, imported at the end. Merged from five files on 2026-1
 Planning can come from any skill — `mattpocock-skills:wayfinder` fits best when a map already exists, but it is not the
 only way. The build side is always skill **`implement`**: once the decisions are complete and the next move is editing
 code, `implement` takes it, whatever the size (Working rules 10). Small work is written by the session
-the engineer talks to; larger work by Sonnet subagents it briefs and checks; the advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
+the engineer talks to; larger work by the builder of Working rules 4g, which it briefs and checks; the advisor is called only for the cases in Working rules 4g. `implement` gathers the rules of the retired `leancode` (2026-11-28).
 
 ## Choosing a path
 
@@ -340,25 +340,27 @@ Every project, every session, every subagent. The why of each rule, with the use
    (e) check the context size at the start of every user turn; past ~500k, 4d first · a request building on nothing
    here → say it is a good moment for `/clear` ·
    (f) the same long paste twice → suggest keeping it as a file and passing its path.
-4g. **The main session writes small changes itself, Sonnet subagents write the rest; the advisor is called only when needed** (the
+4g. **The main session writes small changes itself, a builder writes the rest; the advisor is called only when needed** (the
    user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น", replacing the 2026-12-14 "send everything to the advisor";
    2026-12-24: "ปรับทั้ง 3 ข้อ", replacing the 2026-12-18 "ไปใช้ sonnet ให้ implement ทุกกรณี") · the session the
    engineer talks to plans through `implement` · **small = at most 2 files (their tests not counted) and not
-   high-risk → it edits the code itself** · anything larger or high-risk → a Sonnet subagent (`Agent`,
-   `model: "sonnet"`, brief per 4a), then it verifies, reviews and commits (4b) · it calls the advisor (skill `ask-advisor`) only
+   high-risk → it edits the code itself** · anything larger or high-risk → **the builder: for now
+   Cursor** (skill `cursor-dispatch`, `--model auto`, brief per 4a; the user 2026-12-26: "ใช้ cursor-dispatch implement แทน sonnet ไปก่อน", so
+   this line is the standing ask that skill needs); Cursor cannot run → a Sonnet subagent (`Agent`, `model: "sonnet"`), and say so ·
+   switching back = this line only, every skill points here · then it verifies, reviews and commits (4b) · it calls the advisor (skill `ask-advisor`) only
    for: (a) a decision that is hard to reverse (structure, schema, API); (b) a problem not solved after 2 rounds:
    re-check the assumptions first, then ask the advisor or the user; (c) high-risk work (auth, money, migration,
    deleting data) · **the advisor** → skill `advisor`, in its own repo `~/WORK/advisor` (every project's wiki under
    `wiki/<project>/`, `projects.md`, its HANDOFF), one advisor session per project titled `advisor-<project>`, in the
    sidebar section `advisor`: it answers from the wiki and research, files decisions, and reviews · sending work out
-   (skill `dispatch`, Sonnet workers; Cursor via `cursor-dispatch` only when the user names Cursor) only when the user
+   (skill `dispatch`, same builder) only when the user
    says so · a batch of feedback → skill
    `feedback`.
 4h. **Every session Claude starts runs on Opus, effort medium** (the user 2026-12-15: "แก้ ทุก session ใช้ opus
    medium"; replaces the 2026-12-08 Opus high and the main-session exception) · every `start_session` passes
    `effort: "medium"` and, as `model`, this session's own exact model ID when it is an Opus, else the newest Opus ID its
    environment notes list; never a version written in a rule or skill, it goes stale (2026-12-23) · covers a research or side session, the 4d continuation, an advisor session
-   `ask-advisor` starts · a builder subagent (4g, `dispatch`) passes `model: "sonnet"` · a subagent the user asks for,
+   `ask-advisor` starts · a builder that is a subagent (4g's fallback) passes `model: "sonnet"` · a subagent the user asks for,
    or a reviewer, runs without a model override · Cursor keeps
    `--model auto` · the app caps both at the starting session's own; a lower parent gives its own, say so in the line
    announcing the session.

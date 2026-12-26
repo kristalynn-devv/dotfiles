@@ -10,8 +10,8 @@ model is how kt-labor ran its week 3 and 20 พ.ย. feedback (Dashboard, บั
 one worker per work stream, each checked and merged into the local base branch.
 
 Who does what (`~/.claude/CLAUDE.md` › Working rules 4g; the user 2026-12-15, brief "ปรับ workflow ให้เร็วขึ้น"): the
-main session runs the whole batch through `implement`, writing small items itself and sending larger streams to Sonnet subagents; the advisor only for 4g's cases
-(a hard-to-reverse decision, an item stuck after 2 rounds, high-risk items); Cursor or worker sessions (skill
+main session runs the whole batch through `implement`, writing small items itself and sending larger streams to the builder of Working rules 4g; the advisor only for 4g's cases
+(a hard-to-reverse decision, an item stuck after 2 rounds, high-risk items); worker sessions (skill
 `dispatch`) only when the engineer says so.
 
 ## 1. Save the batch verbatim

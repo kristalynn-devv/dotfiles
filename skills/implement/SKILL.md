@@ -1,6 +1,6 @@
 ---
 name: "implement"
-description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). This session plans, checks and writes small changes (at most 2 files, not high-risk); Sonnet subagents write the rest. Calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
+description: "Build rules for any change to code, whatever its size: features, bug fixes, refactors, one-spot edits, UI tweaks, tests, migrations, shipped scripts, resuming build work from HANDOFF.md, and run-to-the-end lists ('รันให้จบ', 'ทำให้หมด', 'autopilot'). This session plans, checks and writes small changes (at most 2 files, not high-risk); the builder set in Working rules 4g writes the rest. Calls the advisor only for hard-to-reverse decisions, a problem unsolved after two rounds, or high-risk work. States the goal and the kind of work before the first edit, proves the change with the evidence its kind asks for, reviews by size once at the end, audits its own walk and reports. Not for questions, research, data lookups, or config, docs, memory or rules edits."
 ---
 
 # Implement
@@ -32,14 +32,15 @@ The build side of plan → build: the decisions are settled and the next move is
 kind, plan, proof.
 
 - **Small: at most 2 files (their tests not counted) and not high-risk → edit it here**, no subagent.
-- **Anything larger, or high-risk → a Sonnet subagent.** Expected to take over 30 minutes → cut it first into slices
+- **Anything larger, or high-risk → the builder named in Working rules 4g** (for now Cursor; Sonnet when it cannot run). Expected to take over 30 minutes → cut it first into slices
   that share no file (e.g. backend and web), at most 3 builders at once (`references/split.md`).
 
-A builder is `Agent` with `subagent_type: "general-purpose"`, `model: "sonnet"`, a brief that says what to execute (Working rules 4a:
+Cursor runs through skill `cursor-dispatch`, in its own worktree, in the background. The Sonnet fallback is `Agent` with
+`subagent_type: "general-purpose"`, `model: "sonnet"`. Either gets a brief that says what to execute (Working rules 4a:
 exact files and lines, the change, decisions made, the narrow tests to run, what done looks like). It edits, runs
 type-check and the unit tests of the files it changed (no e2e), and hands back the commands and their results; it does
 not commit, review or push. This session reads the diff and those results without running the same checks again, runs
-e2e once for the changed screens when the work is put together, reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A Sonnet result that
+e2e once for the changed screens when the work is put together, reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A result that
 fails its check twice: re-check the brief's assumptions, then the gate's case (b). Before the first edit, and again when one of these comes up mid-walk, ask the advisor (skill
 `ask-advisor`) first:
 
@@ -47,7 +48,7 @@ fails its check twice: re-check the brief's assumptions, then the gate's case (b
 - the same problem not solved after 2 rounds: re-check the assumptions first; still unclear → the advisor or the user;
 - high-risk work: auth, money, migration, deleting data.
 
-Sending work out (skill `dispatch`) only when the user says so; Cursor (`cursor-dispatch`) only when the user names it. A pure
+Sending work out (skill `dispatch`) only when the user says so. A pure
 question is answered, not walked.
 
 ## Goal and tier — before the first edit
