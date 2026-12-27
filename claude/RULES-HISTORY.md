@@ -177,6 +177,11 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+12. **2026-12-27: the look at a changed screen is asked for by a hook** (the user: "แล้วการเรียนรู้ข้อที่ผิดพลาดข้อที่ต้องให้บอกบ่อยๆ จดไว้ที่ไหนหรือเรียกมาเชคบ้างไหม … เพราะตอนนี้ยังให้บอกอยู่ตลอด"
+→ "ทำเลย"). Sizes, alignment and fonts had been said since October and noted, but nothing made a session open the notes; the
+checklist existed for one project only. It is now in `ui-rules`, asked for by `ui-look-check.py`, and `rules-review` looks weekly
+for what is still repeated. Replayed on 20–27 Dec: 139 turns wrote screen files, 64 of them ended without a look after it.
+
 4d. **2026-12-27: 500k → 300k** (the user: "ที่ token กิเยอะเพราะ e2e บ่อยเกี่ยวไหม?" → "ลดเลย"). Price-weighted tokens of every
 session since 22 Dec: e2e about 2%; calls with a context over 200k about 75%, over 350k 32%, over 500k 16%.
 

@@ -41,6 +41,10 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `rules/session-commit.mdc` — code work proves itself; ask before commit; commits staged by path
   - `hooks.json` + `guard.sh` + `guard-patterns.txt` — `guard.sh cursor` on `beforeShellExecution`: blocks
     irreversible shell commands (moved out of leancode 2026-11-28)
+  - `rules-review/` — weekly: what the user had to say again, whether a rule covers it, and one proposed line each
+- `claude/hooks/` — called from `~/.claude/settings.json` (added by hand, `install.sh` prints the lines):
+  `context-check.sh` (UserPromptSubmit) says when the context passes 300k tokens; `ui-look-check.py` (Stop) asks once for
+  a look at changed screens before the turn ends
 - `sync.sh` — links every `claude/*.md` and every `skills/<name>/` into `~/.claude/`, and `cursor/` into `~/.cursor/`
 - `install.sh` — the whole setup in one command: `sync.sh`, then `node` (Homebrew), the plugins, `playwright-cli` and
   the `antd` MCP below installed or updated to their latest version, and `skillOverrides` merged into
@@ -94,7 +98,7 @@ is optional: a missing one is named with the command to install it, and the step
 
 | What | From | Install |
 |---|---|---|
-| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `tester`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `ui-rules` | `skills/` in this repo | `sync.sh` |
+| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `tester`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `ui-rules`, `rules-review` | `skills/` in this repo | `sync.sh` |
 | `mattpocock-skills` (wayfinder, tdd, diagnosing-bugs, code-review, research, …) | plugin | `claude plugin marketplace add anthropics/claude-plugins-official` (a fresh machine may not have it yet), then `claude plugin install mattpocock-skills@claude-plugins-official` |
 | `context7` (library docs) | plugin | `claude plugin install context7@claude-plugins-official` |
 | `impeccable` (UI structure and checks) | plugin | `claude plugin marketplace add pbakaus/impeccable && claude plugin install impeccable@impeccable` |

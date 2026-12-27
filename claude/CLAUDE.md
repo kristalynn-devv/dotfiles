@@ -83,7 +83,8 @@ No form of address, no greeting, no name in replies. Git author and trailers com
 The dev corrects the same thing again, overrides a proposal, says "จดไว้ / ต่อไปนี้ / ทุกครั้ง", or a slip came from not
 knowing a rule → fix the work first, then propose one line (what to do, when, where it goes); **record it only after the
 user confirms**, the rule here and the user's words and date in `RULES-HISTORY.md`. Change an existing line rather than add
-a repeating or contradicting one. No one-offs, guesses or sensitive facts. Subagents report; the main session records.
+a repeating or contradicting one. **Told twice = noting it is not enough**: also put it where it is checked (a skill's checklist, a
+test, a hook). Skill `rules-review` looks weekly for what the dev still had to repeat. No one-offs, guesses or sensitive facts. Subagents report; the main session records.
 
 # Git
 
@@ -227,7 +228,8 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
 ## UI
 
 12. **Any UI or wording change loads skill `ui-rules` first** (12a–12f). Always: no "—" for a missing value · every wording
-    change goes through skill `humanizer` (12c) · a layout fix covers every screen of the same kind.
+    change goes through skill `humanizer` (12c) · a layout fix covers every screen of the same kind · **before saying a screen is done, whoever built it: run "Look before
+    showing" in `ui-rules` on real screenshots** (a Stop hook, `claude/hooks/ui-look-check.py`, asks for it).
 
 ## Code
 

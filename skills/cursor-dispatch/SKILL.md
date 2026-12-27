@@ -50,7 +50,7 @@ bash ~/.claude/skills/cursor-dispatch/dispatch.sh --workspace <worktree> --brief
 
 ## 5. Verify what comes back
 
-Read the full diff yourself. Run the checks yourself: the light check per slice; the whole check once on the finished work (dispatch §4). Review it as the repo's workflow says (`~/.claude/CLAUDE.md` › Working rules 5: a review round only on high-risk work). Files outside the brief's list are a finding: revert them or send them back. A failure goes back to Cursor with `--resume` and the exact output, or gets fixed in the main session — say which.
+Read the full diff yourself. Read the commands and results Cursor reports instead of running the same checks again (Working rules 6); no results reported → run the light check. Screens changed → open them and run skill `ui-rules` › Look before showing: Cursor's word is not a look. Review it as the repo's workflow says (`~/.claude/CLAUDE.md` › Working rules 5: a review round only on high-risk work). Files outside the brief's list are a finding: revert them or send them back. A failure goes back to Cursor with `--resume` and the exact output, or gets fixed in the main session — say which.
 
 ## 6. Land and clean up
 

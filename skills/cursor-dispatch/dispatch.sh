@@ -30,8 +30,15 @@ if [ "$ask" = 1 ]; then args+=(--mode ask); else args+=(--force); fi
 [ -n "$model" ] && args+=(--model "$model")
 [ -n "$resume" ] && args+=(--resume "$resume")
 
+base=$(git -C "$workspace" rev-parse HEAD 2>/dev/null || true)
 echo "dispatch: workspace=$workspace base=$(git -C "$workspace" log --oneline -1) mode=$([ "$ask" = 1 ] && echo ask || echo build)" >&2
-"$AGENT" "${args[@]}" "$(cat "$brief")" > "$out"
-status=$?
+status=0
+"$AGENT" "${args[@]}" "$(cat "$brief")" > "$out" || status=$?
+# the files the build changed, for the Stop hook that asks for a look at changed screens (claude/hooks/ui-look-check.py)
+if [ "$ask" = 0 ] && [ -n "$base" ] && [ -n "${CLAUDE_CODE_SESSION_ID:-}" ]; then
+  mkdir -p "$HOME/.claude/state/ui-changed"
+  { git -C "$workspace" diff --name-only "$base"; git -C "$workspace" ls-files --others --exclude-standard; } \
+    >> "$HOME/.claude/state/ui-changed/$CLAUDE_CODE_SESSION_ID" 2>/dev/null || true
+fi
 echo "dispatch: exit=$status · result in $out" >&2
 exit $status

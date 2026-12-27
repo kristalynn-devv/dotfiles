@@ -1,6 +1,6 @@
 ---
 name: ui-rules
-description: The user's rules for any UI or wording change, every project - missing values, antd tokens, naming, humanizer, format examples, sister screens, autocomplete fields. Load before changing a screen, a component, a label or any text a user reads, and pass the matching lines to a builder that does.
+description: The user's rules for any UI or wording change, every project - missing values, antd tokens, naming, humanizer, format examples, sister screens, autocomplete fields - and the checklist to run on screenshots before saying a screen is done. Load before changing a screen, a component, a label or any text a user reads, and pass the matching lines to a builder that does.
 ---
 
 # UI rules
@@ -34,3 +34,30 @@ description: The user's rules for any UI or wording change, every project - miss
     name filters it, a tap or Enter picks. One shared component per project. It saves only a value from the list, unless
     the field also takes free text. Works by touch and keyboard. Not covered: a choice between two (toggle), a few options
     already shown as buttons, action menus. An existing dropdown changes when asked, or when its screen is worked on.
+
+# Look before showing
+
+Run this on screenshots of the real app before saying a screen is done, and again after every fix. In the order the user has
+had to repeat them. A script measures 1, 2 and 5; the rest are judged by opening each picture. Passing the measurements alone
+is not a pass: they have been green while the picture looked wrong.
+
+1. **Same size as its siblings, and not too big.** A button, field or card takes the height of the ones beside it and on
+   sister screens.
+2. **Lines up.** Text in one row sits on one centre line; stacked rows share their columns (name, tag, amount); a field is as
+   wide as the grid above and below it. Compare left edge, right edge and vertical centre.
+3. **Even gaps, nothing scattered.** The spacing of other panels. After removing a box or border, look at the gaps again.
+4. **One font size per kind** of text and number.
+5. **Nothing falls off or pushes the page down**: amounts of 10,000+, long names, alerts, tables inside a card. A name wraps,
+   it is never cut.
+6. **Width follows content**: no wide column for short data or the reverse, no big empty area on one side.
+7. **Quiet**: no extra frame, colour, glow or helper text, and no control that repeats what the screen already shows. "Too
+   prominent" means lighter border or smaller text, not a narrower field.
+8. **The whole family** (12e): the same block on other screens gets the same fix in the same round.
+9. **An icon keeps its meaning**: grep what it already means in the app before using it.
+10. **Order and numbering hold with mixed data**: several groups, items added alternately.
+11. **Every variant and condition of the screen**, listed before starting, each opened or named as not checked. The user should
+    not have to ask whether it is complete.
+
+**Test data**: two or more groups, long and short names, amounts of 10,000+, every text size and width the app supports. The
+project's own memory or docs add its screen sizes and components: read them first. The report says which screens and states were
+looked at. A builder's or subagent's word is not a look: open the pictures.

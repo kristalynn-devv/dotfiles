@@ -90,3 +90,14 @@ grep -q '"syncClaudeAiSkills"' "$SETTINGS" 2>/dev/null || cat <<'EOF'
 Optional, saves tokens in every session: add to ~/.claude/settings.json by hand
   "syncClaudeAiSkills": false
 EOF
+
+grep -q 'ui-look-check.py' "$SETTINGS" 2>/dev/null || cat <<'EOT'
+
+Optional, asks for a look at changed screens before a turn ends: add to "hooks" › "Stop" in ~/.claude/settings.json by hand
+  {"hooks": [{"type": "command", "command": "~/dotfiles/claude/hooks/ui-look-check.py", "timeout": 10}]}
+EOT
+grep -q 'context-check.sh' "$SETTINGS" 2>/dev/null || cat <<'EOT'
+
+Optional, says when the context passes 300k tokens: add to "hooks" › "UserPromptSubmit" in ~/.claude/settings.json by hand
+  {"hooks": [{"type": "command", "command": "~/dotfiles/claude/hooks/context-check.sh", "timeout": 10}]}
+EOT
