@@ -45,6 +45,7 @@ The single source of truth for the rule files and skills Claude Code reads.
 - `claude/hooks/` — called from `~/.claude/settings.json` (added by hand, `install.sh` prints the lines):
   `context-check.sh` (UserPromptSubmit) says when the context passes 300k tokens; `ui-look-check.py` (Stop) asks once for
   a look at changed screens before the turn ends
+- `ORDER-TEMPLATE.md` — for the user: a short form to copy when giving a new or large task (Thai); not loaded by Claude
 - `sync.sh` — links every `claude/*.md` and every `skills/<name>/` into `~/.claude/`, and `cursor/` into `~/.cursor/`
 - `install.sh` — the whole setup in one command: `sync.sh`, then `node` (Homebrew), the plugins, `playwright-cli` and
   the `antd` MCP below installed or updated to their latest version, and `skillOverrides` merged into
