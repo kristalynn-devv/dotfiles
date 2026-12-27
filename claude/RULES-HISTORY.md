@@ -177,6 +177,10 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+2b. **2026-12-27** (the user: "แล้วตอนทำงานว่าให้ research หรือตามมาตรฐานกไม่ต้องให้บอกบ่อยอันไหนเข้าเค้าที่จะต้องทำก็คิดเองได้เลย"). Said before on
+2026-11-01 ("ทำไมต้องบอกให้ research ตลอด"). The cases come from when they had to ask: UI layouts and options, fonts, text length,
+animation, file upload types; and "research มาจากไหน?" is why the source is named.
+
 12. **2026-12-27: the look at a changed screen is asked for by a hook** (the user: "แล้วการเรียนรู้ข้อที่ผิดพลาดข้อที่ต้องให้บอกบ่อยๆ จดไว้ที่ไหนหรือเรียกมาเชคบ้างไหม … เพราะตอนนี้ยังให้บอกอยู่ตลอด"
 → "ทำเลย"). Sizes, alignment and fonts had been said since October and noted, but nothing made a session open the notes; the
 checklist existed for one project only. It is now in `ui-rules`, asked for by `ui-look-check.py`, and `rules-review` looks weekly

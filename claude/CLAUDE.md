@@ -149,6 +149,13 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
 2a. **Search before asking**, subagents too: every source inside the task's scope first (`DB-ACCESS.md`, read-only unless
    asked, nothing the user ruled out), then per question: found or not, where, how it is done there, a short example · ask
    only what is still unclear, with options and a pick · a source outside is listed "not checked (outside scope)".
+2b. **Research and standards without being asked**: judge it yourself, then do it · **look it up first** when choosing or proposing
+   a layout, interaction, font, size or limit; auth, permissions, file upload, personal data, money or tax; a library or outside
+   system's behaviour; a second try at something the user sent back · **skip it** for a small or mechanical change, or where the
+   project already has a pattern or the user has decided: those win over any outside standard, and a conflict is said in one line
+   · the project's own docs and screens first, then official docs or a named standard (WCAG, OWASP, platform guidelines), two or
+   three sources, not a survey · do what the standard asks inside the task; a bigger change it suggests is proposed, not built ·
+   report in one line what was followed and the source; nothing found → say it is my own judgement.
 
 ## Agents
 

@@ -35,6 +35,11 @@ description: The user's rules for any UI or wording change, every project - miss
     the field also takes free text. Works by touch and keyboard. Not covered: a choice between two (toggle), a few options
     already shown as buttons, action menus. An existing dropdown changes when asked, or when its screen is worked on.
 
+# Before designing
+
+A new layout, control, animation, font or size, and any set of options to choose from: look at how the project already does it, then
+at an official guideline or how comparable products do it (Working rules 2b), before drawing. Name the source beside each option.
+
 # Look before showing
 
 Run this on screenshots of the real app before saying a screen is done, and again after every fix. In the order the user has
