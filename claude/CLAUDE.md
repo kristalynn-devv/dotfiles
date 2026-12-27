@@ -159,12 +159,12 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
    cut → smaller slices one after another.
 4b. **Builders build, the main session verifies**: the builder hands back the change and its tests on its branch, no review
    round or push checks of its own.
-4d. **Context at ~500k tokens → a fresh nested session**, if 4e says it is worth it: safe stop, state in `HANDOFF.md`
+4d. **Context at ~300k tokens → a fresh nested session**, if 4e says it is worth it: safe stop, state in `HANDOFF.md`
    (`pause`), `start_session` with `context: "fresh"` and a brief (HANDOFF heading, files, decisions, done), no new work
    here · never a fork or `hand_off_to_session`, they copy the context · plain CLI → ask the user to `/clear` then
    `/resume` · in a run-to-the-end list, finish the item in hand first.
 4e. **Worth moving only for long or parallel work** (a fresh session starts at ~80k tokens); a short finish stays, past
-   500k too. Say the call in one line.
+   300k too. Say the call in one line.
 4f. **Keep the context small**: cap Bash output where it is made; over ~5k characters → a scratchpad file, read the part
    needed · a script over ~40 lines or run twice → a scratchpad file; project files → Edit, never a heredoc rewrite ·
    screenshots at `scale: 0.5`; a UI check across widths/states → a subagent returning findings + paths · large files by

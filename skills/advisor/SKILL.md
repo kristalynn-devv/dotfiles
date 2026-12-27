@@ -98,7 +98,7 @@ goes to a worker (dispatch §2). Rules or memory the engineer gives here → rec
 
 ## 6. The advisor's own context
 
-At ~500k (`~/.claude/CLAUDE.md` › Working rules 4d/4e): finish or stop each worker at a safe point, write the state to
+At ~300k (`~/.claude/CLAUDE.md` › Working rules 4d/4e): finish or stop each worker at a safe point, write the state to
 `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>` (work in flight, sessions waiting on an answer, open research),
 then start a fresh advisor session in `~/WORK/advisor` titled `advisor-<project>` (retitle this one
 `advisor-<project> (old)`), model and effort per Working rules 4h, whose brief says "load skill advisor for <project>, continue

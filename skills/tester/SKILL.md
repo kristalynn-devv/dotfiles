@@ -89,5 +89,5 @@ Test data it may change: <local docker database, or a private one>
 - **Learn the project.** How to open the app, where the test login lives, which screens belong to one family and faults
   that came back go in this project's Claude memory (`tester-notes.md`), never in the repo and never the login itself.
   Read it before each request.
-- At ~500k tokens (4d): finish the request in hand, bring `tester-notes.md` up to date, and say in the report that the next
+- At ~300k tokens (4d): finish the request in hand, bring `tester-notes.md` up to date, and say in the report that the next
   request should start a fresh tester. The sender then retitles this one `tester-<project> (old)` and starts it.
