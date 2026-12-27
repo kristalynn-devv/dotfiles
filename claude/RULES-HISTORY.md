@@ -177,6 +177,10 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+10. **2026-12-27: the work card** (the user: "จะสั่งงานแต่ละทีให้เปิดตั๋วแล้วถามสิง่ที่ต้องการตาม template จะให้งานง่ายขึ้นไหม?" → "เพิ่มเลย"). Of about 1,200 messages
+since 13 Dec half were 26 characters or shorter and about 3% gave a reason, so goals came late and work was redone. Not for every
+message: most are questions, answers and go-aheads.
+
 2b. **2026-12-27** (the user: "แล้วตอนทำงานว่าให้ research หรือตามมาตรฐานกไม่ต้องให้บอกบ่อยอันไหนเข้าเค้าที่จะต้องทำก็คิดเองได้เลย"). Said before on
 2026-11-01 ("ทำไมต้องบอกให้ research ตลอด"). The cases come from when they had to ask: UI layouts and options, fonts, text length,
 animation, file upload types; and "research มาจากไหน?" is why the source is named.

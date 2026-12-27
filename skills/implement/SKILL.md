@@ -55,6 +55,18 @@ question is answered, not walked.
 
 - A discussion or a plan-only ask is not build work → answer or plan, then stop. A review of someone else's change and a question about what the code does still owe their proof (Kind rows), then stop.
 - **Restate the goal in one sentence and say it out loud, with the slice it covers and the kind of work it is (Kind), before the first edit.** Can't be said in one sentence → the scope is unclear; narrow it. A goal restated only to yourself is a misreading nobody gets the chance to catch.
+- **Work card: fill in the order for the user, don't make them fill it in** (the user 2026-12-27: "จะสั่งงานแต่ละทีให้เปิดตั๋วแล้วถามสิ่งที่ต้องการตาม template จะให้งานง่ายขึ้นไหม" → "เพิ่มเลย").
+  - *A question, a short go-ahead, or a small clear change* → no card; the goal sentence is enough.
+  - *New work above the small size of 4g, or an order that can be read two ways* → read the code, docs and earlier decisions first,
+    then show the card in Thai: **อยากได้ · เพราะ · ห้าม/ยึดตาม · เสร็จเมื่อ** (a screen: the page, what is wrong, what it should look like).
+    One line each. A line that is my guess is marked "(เดา)"; a line with nothing to say is left out.
+    Under it, only the questions the search could not answer: numbered, at most three, the pick first. No question → start at once,
+    without waiting for an OK. Questions → wait only if the answer changes what gets built; otherwise take the pick and say so.
+  - *High-risk (4g: auth, money, migration, deleting data) or anything touching production or real data* → the card also has
+    **ข้อมูลชุดไหน · จำนวนที่คาดไว้ · ห้ามแตะ**, and nothing is written until the user has confirmed it. A count that differs from the card when run → stop and ask.
+  - One card per task, once. Follow-ups change the line that changed, not the whole card. The card goes into the builder's brief,
+    and into `HANDOFF.md` when the work has one; the final report checks itself against "เสร็จเมื่อ".
+  - In a run-to-the-end list nobody is asked mid-run: the cards and their questions come together before it starts; one that turns up later is picked or parked.
 - **When the goal changes mid-flight, rewrite it before the next edit** — the sentence, the task list, and `HANDOFF.md`'s Goal and Decisions. What the rewrite adds owes its own proof.
 - **Scale the ceremony to the change, and say which tier you picked.**
   - *Typo* — one file, no behavior change (typo, copy, comment) → read the diff yourself; skip §4, Structure, Optimize, §6, §7, charting.

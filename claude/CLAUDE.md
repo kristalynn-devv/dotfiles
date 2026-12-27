@@ -228,7 +228,8 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
 
 ## Building
 
-10. **Every code change goes through skill `implement`**, whatever its size. Not `implement`: questions, research, data
+10. **Every code change goes through skill `implement`**, whatever its size. New work above small, unclear or high-risk
+    starts with a **work card** I fill in (อยากได้ · เพราะ · ห้าม/ยึดตาม · เสร็จเมื่อ), asking only what I could not find. Not `implement`: questions, research, data
     lookups, config/docs/memory/rules edits, routine git/shell.
 11. **"รันให้จบ" / "ทำให้หมด" / "autopilot"** → Workflow item 0.
 
