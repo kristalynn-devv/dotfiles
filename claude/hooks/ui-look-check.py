@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Stop hook: a turn that changed a screen does not end until the screen has been looked at.
+"""Stop hook with two checks: changed screens were looked at, and the work was finished before reporting (see `unfinished`).
+
+1. A turn that changed a screen does not end until the screen has been looked at.
 
 Counts as a change: Edit/Write on a UI file in this turn, a shell command that writes one, or UI files a Cursor build of this session brought back
 (cursor-dispatch/dispatch.sh leaves their list in ~/.claude/state/ui-changed/<session id>).
 Counts as a look: an image read, a browser or simulator screenshot, or a check handed to an agent or the tester.
+2. A turn that worked with tools does not end on "not checked / not tried / not fixed yet", or on asking whether to check or fix,
+when it gives no reason. Read from the wrap-up box, else from the last message.
 It stops the turn once at most, and any error lets the turn end.
 """
 import datetime, json, os, re, sys
@@ -19,6 +23,10 @@ IN_PLACE = re.compile(r"\b(?:sed\s+(?:-\w+\s+)*-i|perl\s+-\w*i|tee)\b[^\n;|&]*")
 REDIRECT = re.compile(r">\s*['\"]?(" + PATH + r")\b")
 QUOTED = re.compile(r"['\"](" + PATH + r")['\"]")
 SCRIPT = re.compile(r"write_text\(|\.write\(|writeFileSync")
+# "not checked/tried/fixed yet"; "nothing was changed" after a question is a plain fact and passes
+LEFT = re.compile(r"ยังไม่(?:ได้|เคย)*\s*(?:ตรวจ|ลอง|ทดสอบ|เช็ค|เช็ก|พิสูจน์|ยืนยัน|เปิดดู|ดูบนจอ|ดูจอ|วัด|ไล่ดู|แก้(?!อะไร|ไฟล์|กฎ|ไข))")
+OFFER = re.compile(r"^(?:จะ|ให้|อยาก|ต้องการ|เริ่ม|ผม|\s)*(?:แก้|ตรวจ|เช็ค|เช็ก|ลอง|ทดสอบ).*(?:ไหม|มั้ย|ก่อน|หรือไม่)")
+REASON = re.compile(r"เพราะ|เนื่องจาก|กำลัง|รอ(?![บงยก])|ต้องให้คุณ|ต้องใช้|ตามที่คุณ|ตามที่สั่ง|(?:เครื่อง|เงิน|งาน|จอ|บูธ|QR|บัตร|สแกน)[^ ]{0,20}\s?[^ ]{0,12}จริง|production|นอกขอบเขต")
 TAIL = 6_000_000  # bytes of transcript read, enough for a long turn
 
 
@@ -74,11 +82,38 @@ def turn(path):
     return out[::-1]
 
 
+def unfinished(calls, last):
+    """The phrases that report work left undone without saying why."""
+    boxes = [b.get("input") or {} for _, _, b in calls if b["name"].endswith("wrap_up")]
+    if not [b for _, _, b in calls if not b["name"].startswith("mcp__ccd_turn__")]: return []  # a conversation, no work done
+    recap, ask = (boxes[-1].get("recap", ""), boxes[-1].get("ask", "")) if boxes else (last, "")
+    found = []
+    for m in LEFT.finditer(recap):
+        if not REASON.search(recap[max(0, m.start() - 60):m.end() + 60]): found.append(recap[m.start():m.end() + 30].strip())
+    if ask and OFFER.search(ask) and not REASON.search(recap): found.append(ask)
+    return found[:3]
+
+
 def main():
     given = json.load(sys.stdin)
     if given.get("stop_hook_active"): return
+    calls = turn(given["transcript_path"])
+    reasons = [r for r in (screens(given, calls), finish(given, calls)) if r]
+    if reasons: print(json.dumps({"decision": "block", "reason": "\n\n".join(reasons)}, ensure_ascii=False))
+
+
+def finish(given, calls):
+    found = unfinished(calls, given.get("last_assistant_message") or "")
+    if found: return (
+        "The report leaves work undone: " + " | ".join(found) + ". The user's rule (CLAUDE.md, \"Finish, then report once\"): check what you can "
+        "check and fix what you found in the work they ordered, all of it, now; then report once, with every remaining decision in one "
+        "numbered list, pick first. End as it is only when it needs the user (money, production, deleting data, a real choice), they "
+        "asked only a question, or your role does not edit (tester, advisor, reviewer): then give the reason in one line.")
+
+
+def screens(given, calls):
     changed, looked = {}, ""
-    for when, cwd, b in turn(given["transcript_path"]):
+    for when, cwd, b in calls:
         given_to = b.get("input") or {}
         for path in written(b["name"], given_to):
             if b["name"] != "Bash" or really_written(path, given_to["command"], cwd, when): changed[path] = when
@@ -92,10 +127,10 @@ def main():
         os.remove(state)  # asked about once
     if not pending: return
     names = ", ".join(sorted({os.path.basename(p) for p in pending})[:6])
-    print(json.dumps({"decision": "block", "reason": (
+    return (
         f"Screen files changed and not looked at since: {names}. Before ending: load skill ui-rules if it is not loaded, open the "
         "changed screens in the real app, take screenshots, go through \"Look before showing\" in ui-rules, fix what fails, "
-        "then report. Nothing visible changed, or the app cannot be opened here: say so in one line and end.")}, ensure_ascii=False))
+        "then report. Nothing visible changed, or the app cannot be opened here: say so in one line and end.")
 
 
 try: main()

@@ -60,7 +60,8 @@ question is answered, not walked.
   - *New work above the small size of 4g, or an order that can be read two ways* → read the code, docs and earlier decisions first,
     then show the card in Thai: **อยากได้ · เพราะ · ห้าม/ยึดตาม · เสร็จเมื่อ** (a screen: the page, what is wrong, what it should look like).
     One line each. A line that is my guess is marked "(เดา)"; a line with nothing to say is left out.
-    Under it, only the questions the search could not answer: numbered, at most three, the pick first. No question → start at once,
+    Under it, only the questions the search could not answer and that are the user's (a business rule, money, hard to undo): numbered, at most
+    three, the pick first. A small one → take the pick, mark it "(เลือกให้)" on the card, no question. No question → start at once,
     without waiting for an OK. Questions → wait only if the answer changes what gets built; otherwise take the pick and say so.
   - *High-risk (4g: auth, money, migration, deleting data) or anything touching production or real data* → the card also has
     **ข้อมูลชุดไหน · จำนวนที่คาดไว้ · ห้ามแตะ**, and nothing is written until the user has confirmed it. A count that differs from the card when run → stop and ask.

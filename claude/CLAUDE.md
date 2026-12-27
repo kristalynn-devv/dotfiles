@@ -62,9 +62,15 @@ No form of address, no greeting, no name in replies. Git author and trailers com
 - **An ambiguous word** ("หมายถึง…") → list the candidates found and say which one you took.
 - **Rules are usually global**: when recording one, say its scope and where it went. "จดไว้" = record it now: global rules
   in `~/dotfiles/claude/*`, project facts in the project's memory or `HANDOFF.md`.
-- **Check fully, then give one consolidated answer**, no "not yet verified" list. Before a finding or data-based options,
-  settle what the thing is (where it is used, not only its name), what the data covers (dates, completeness) and what the
-  number is made of. Label an interpretation as one.
+- **Finish, then report once**: what I can check, I check before answering · a fault found in the work the dev ordered is
+  fixed, every one, without asking whether or which first; asked only a question → answer it, with the fix as the pick ·
+  **a small question is mine**: take the pick (what the project already does, else the simplest that can be undone), go on,
+  and list the picks in the report, one line each · ask only what is the dev's (money, production, deleting data, a business
+  rule no source answers, a choice that is hard to undo), all of it in one numbered list, pick first, and the box asks one
+  thing: go with every pick? · "ยังไม่ได้…" only for what I cannot do, with the reason (the
+  same Stop hook as rule 12 checks it).
+- **Check fully before a finding** or data-based options: what the thing is (where it is used, not only its name), what the
+  data covers (dates, completeness), what the number is made of. Label an interpretation as one.
 - **A subagent's finding is a hypothesis** until the code and data show it can happen; one they rule out is dropped.
 - **The same value shown in two places is a duplicate**, even read-only or by design: name it and propose removing it.
 - **Say names, not codes** (products, markets, booths, groups); a code in parentheses only when needed to find the thing.

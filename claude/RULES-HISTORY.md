@@ -177,6 +177,11 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+**Finish, then report once — 2026-12-27** (the user: "ยังไม่ได้ตรวจยังไม่ได้แก้ที่เจอทำไมต้องถามมาทีละนิดเพราะอะไร" → "ใส่เลย", and "ไม่อยากต้องมาคอยตอบคำถามเล็กๆน้อยที่เจอ"). "Check fully, then give one
+consolidated answer" was already a rule and did not hold: since 22 Dec, of about 1,390 wrap-ups some 370 said something was not checked
+and 250 not fixed or done, and 56% of the turns that asked were followed by another question. The app's box takes one question and asks for
+what is not done, so sessions reported leftovers instead of finishing. Told twice → checked by the Stop hook.
+
 4i. **2026-12-27: one question, one place** (the user: "suggession ตั้งให้สามารถไม่ต้องขึ้นซ้ำ session อื่นได้หรือไม่ เพราะบางทีมี session อื่นที่ถืออยู่ก็ตอบ
 session ที่นำไปทำงานก็ตอบ" → "เพิ่มเลย"). The app wakes the session that handed work out when the worker ends its turn, and no rule said
 which of the two asks. The app has no setting for this, only the whole box on or off.
