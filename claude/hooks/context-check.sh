@@ -1,7 +1,7 @@
 #!/bin/bash
 # UserPromptSubmit: WORKING-RULES 4d — remind to move to a nested session once context passes the limit.
 # Context size = the last assistant turn's input tokens (fresh + cache read + cache write) in the transcript.
-LIMIT="${CLAUDE_CONTEXT_FORK_LIMIT:-500000}"
+LIMIT="${CLAUDE_CONTEXT_FORK_LIMIT:-300000}"
 transcript=$(jq -r '.transcript_path // empty')
 [ -n "$transcript" ] && [ -f "$transcript" ] || exit 0
 used=$(tail -n 400 "$transcript" | jq -s -r '
