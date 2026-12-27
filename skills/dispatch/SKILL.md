@@ -72,7 +72,8 @@ no whole suite: the sender runs the changed screens' e2e once on the finished wo
 Rules: build through skill implement (`~/.claude/CLAUDE.md` › Working rules 10); you are a worker, skip its gate.
 Wording a user reads → skill humanizer first (Working rules 12c). antd → tokens only (12a). No hardcoded values (13).
 Commit on your branch, one commit per piece, no AI trailer; do not merge or push.
-A question you cannot answer from the brief → stop and put it in your report, with options and your pick.
+A question you cannot answer from the brief → stop and put it in your report, with options and your pick. Never ask the user
+yourself, by question, button or card: the sender asks (Working rules 4i).
 Report back: branch + commit hashes, checks run with results, what is left or parked and why.
 ```
 

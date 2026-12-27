@@ -177,6 +177,10 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+4i. **2026-12-27: one question, one place** (the user: "suggession ตั้งให้สามารถไม่ต้องขึ้นซ้ำ session อื่นได้หรือไม่ เพราะบางทีมี session อื่นที่ถืออยู่ก็ตอบ
+session ที่นำไปทำงานก็ตอบ" → "เพิ่มเลย"). The app wakes the session that handed work out when the worker ends its turn, and no rule said
+which of the two asks. The app has no setting for this, only the whole box on or off.
+
 10. **2026-12-27: the work card** (the user: "จะสั่งงานแต่ละทีให้เปิดตั๋วแล้วถามสิง่ที่ต้องการตาม template จะให้งานง่ายขึ้นไหม?" → "เพิ่มเลย"). Of about 1,200 messages
 since 13 Dec half were 26 characters or shorter and about 3% gave a reason, so goals came late and work was redone. Not for every
 message: most are questions, answers and go-aheads.

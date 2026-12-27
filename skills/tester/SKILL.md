@@ -48,6 +48,8 @@ Test data it may change: <local docker database, or a private one>
 
 ## Testing (the tester session)
 
+- **Report to the sender only.** End the turn with a recap and no question, button or card: the sender asks the user
+  (`~/.claude/CLAUDE.md` › Working rules 4i). The user asking here directly is answered here.
 - **Limits.** Edit no code, commit nothing, run no test suite. Use the local app and local docker data only
   (`DB-ACCESS.md`), and confirm the page runs the branch named in the message before judging it: several sessions may
   share this folder. Never switch its branch or stop an app you did not start. Test logins come from the project's seed

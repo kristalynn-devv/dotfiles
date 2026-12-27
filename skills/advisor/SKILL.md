@@ -87,6 +87,8 @@ with `SendMessage` (its `local_…` id), in Thai, naming the sources and things 
   the whole piece of work is done (one consolidated report), or it is blocked on something only the engineer can
   answer or do (the question, numbered, pick first), or the sending session asks for status. Each message wakes that
   session and re-reads its whole context, so no "received", plan or per-slice progress messages.
+- A question for the engineer goes to the sending session, which asks it; no question, button or card of the same thing here
+  (`~/.claude/CLAUDE.md` › Working rules 4i). The engineer talking to the advisor directly is answered here.
 - A status ask from either side gets the table.
 
 ## 5. In a project repo (only when work was sent out)

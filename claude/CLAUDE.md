@@ -191,6 +191,13 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
    exact ID when it is an Opus, else the newest Opus ID its environment lists; never a version written in a rule · the app
    caps both at the starting session's own; say so when lower · a reviewer or a subagent the user asks for runs without a
    model override.
+4i. **One question, one place: the session doing the work asks the user**, with its question, buttons (`wrap_up`) and
+   follow-up cards · the session that handed the work out, woken by its report, writes one linked line ("<งาน> เสร็จแล้ว
+   รอคุณตอบที่ …"): no question, button, card or repeated summary of the same thing; nothing waits on the user → the line
+   says done · advisor, tester and workers sent out by `dispatch` never ask the user: they report to the session that asked,
+   and it asks · the main session asks instead, once and together, in a run-to-the-end list, for work split over several
+   sessions, or when the question spans them (merging branches) and the briefs say so · already answered in one session →
+   the other takes that answer, never asks again.
 
 ## Review and tests
 
