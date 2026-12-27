@@ -40,7 +40,7 @@ Cursor runs through skill `cursor-dispatch`, in its own worktree, in the backgro
 exact files and lines, the change, decisions made, the narrow tests to run, what done looks like). It edits, runs
 type-check and the unit tests of the files it changed (no e2e), and hands back the commands and their results; it does
 not commit, review or push. This session reads the diff and those results without running the same checks again, runs
-e2e once for the changed screens when the work is put together, reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A result that
+e2e once for the changed screens when the work is put together (a failure: rerun only that test, and after two failures find the cause before running again, Working rules 6), reviews by size and commits. Parallel builders each get their own worktree (Working rules 3). A result that
 fails its check twice: re-check the brief's assumptions, then the gate's case (b). Before the first edit, and again when one of these comes up mid-walk, ask the advisor (skill
 `ask-advisor`) first:
 

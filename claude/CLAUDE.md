@@ -381,7 +381,11 @@ Every project, every session, every subagent. The why of each rule, with the use
    working and for each commit: build, type-check and only the tests for what changed · **no check runs twice on the
    same code** (2026-12-24): a builder runs type-check and the unit tests of the files it changed, no e2e, and reports
    the commands and results; the main session reads those instead of running them again, then runs e2e once, when the
-   work is put together, only for the screens changed · **the full set** (the jobs
+   work is put together, only for the screens changed · **an e2e that fails** (2026-12-27: "เพิ่มเลย", after about half
+   of 135 runs in 5 days repeated the same files): rerun only the failed test; one that passed runs again only when
+   the fix touches what it covers · the same test fails twice → stop running it, find the cause from the screenshot,
+   trace and log first · looking at a screen or taking its picture → the browser (`playwright-cli`), never a throwaway
+   e2e spec · **the full set** (the jobs
    the repo's CI runs before deploy, Git §What "push" runs first) runs **once, at "push"** or before a PR, never per
    commit or per piece, never again on the same tree · small pieces asked for during a conversation: spot-check each,
    no reviewer per piece; the review (item 5) runs once before push / PR, or when the user says it is done;
