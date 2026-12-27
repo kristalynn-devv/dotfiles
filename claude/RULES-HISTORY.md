@@ -173,6 +173,10 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
    high ยกเว้น session ใหญ่หลักเป็นที่เลือกไว้"); 2026-12-14 the advisor's workers picked by size: small to medium →
    Sonnet subagent, large → Cursor, high-risk → Opus subagent or Cursor, two failed Sonnet rounds → Opus ("งานใหญ่ส่ง
    cursor งานเล็ก-กลางส่ง sonnet ดีไหม ลองพิจรณา" → "เอาแบบนี้ แก้เลย"); other briefed sessions stay on Opus high; 2026-12-15 every slice to Cursor, Opus subagent only as fallback ("ตอนนี้ตั้งส่ง cursor-dispatch ทุกครั้ง"); 2026-12-15 every session Claude starts runs on Opus, effort medium, main-session continuations and advisors included ("แก้ ทุก session ใช้ opus medium"); the same day the brief "ปรับ workflow ให้เร็วขึ้น" dropped "every slice to Cursor": 4h keeps only the session model
+1. **2026-12-27: HANDOFF.md is trimmed at 300 KB** (the user: "แนะนำแบบไหนทำเลยแต่ไไม่กระทบในโปรเจค" → "เพิ่มเลย"). tlt-ops's had
+reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
+done and open could not be told apart from the text.
+
 4d. **2026-12-27: 500k → 300k** (the user: "ที่ token กิเยอะเพราะ e2e บ่อยเกี่ยวไหม?" → "ลดเลย"). Price-weighted tokens of every
 session since 22 Dec: e2e about 2%; calls with a context over 200k about 75%, over 350k 32%, over 500k 16%.
 

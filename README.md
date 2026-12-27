@@ -17,7 +17,8 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `implement/` — the build rules for any code change (gathered from the retired leancode, 2026-11-28): plan and
     goal, proof per kind, build lean, verify, review on risk, audit, land, report; a small core with `references/` read
     at each step
-  - `pause/` — `/pause`: save the context, where work stopped and any open decision to `HANDOFF.md`; also checkpoints
+  - `pause/` — `/pause`: save the context, where work stopped and any open decision to `HANDOFF.md`; also checkpoints;
+    `trim_handoff.py` moves old sections of a note over 300 KB to `HANDOFF-archive.md`
   - `resume/` — `/resume`: find the note, check it against reality, settle the open decision, continue
   - `build-steps/` — which skill runs each build step and the proof it still owes, the plugin check and the fallbacks
     (loads only when a build step needs it)

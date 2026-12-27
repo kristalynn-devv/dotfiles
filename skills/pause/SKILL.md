@@ -125,6 +125,12 @@ If a note already exists, read it first and update it in place: keep the build s
 
 If the chat holds several separate workstreams, write one note per workstream. When two share a location, the implement one keeps HANDOFF.md and the other becomes HANDOFF-<slug>.md.
 
+**Trim a large note.** After writing HANDOFF.md, on a pause or a checkpoint, run
+`python3 ~/.claude/skills/pause/trim_handoff.py <path to HANDOFF.md>`. Over 300 KB it moves the sections with no date in the last
+7 days to `HANDOFF-archive.md` beside it, with an index; under that it does nothing. It moves by age, not by whether the work is
+done, so archived sections marked ⚠ may still be open. Never delete a section to save space. Where HANDOFF.md is in git, the
+archive is committed with it. Say in one line what moved.
+
 ## 5. Check for secrets
 
 Never write keys, tokens, passwords, or card or account numbers into the note; write where they live instead (e.g. "in .env, not committed"). Before saving or sending anything, scan the note and any patch, and for a bundle the commits it holds (`git log -p <BASE>..HEAD`):

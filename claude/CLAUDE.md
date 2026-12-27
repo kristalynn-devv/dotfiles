@@ -136,7 +136,8 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
 
 1. **`HANDOFF.md` is in git in every repo**, committed with the work it describes; `.scratch/` and `.wayfinder/` stay as
    each repo has them · **except tlt-ops**: HANDOFF stays gitignored, written under a heading naming the module, never
-   staged, its ignore rule untouched.
+   staged, its ignore rule untouched · **over 300 KB → at `/pause`, sections with nothing newer than 7 days move to
+   `HANDOFF-archive.md` beside it** (script in skill `pause`); nothing is deleted.
 1a. **Anything found goes into that repo's `HANDOFF.md` right away** (gap, residual, parked question, stale doc): file:line,
    what breaks, options + pick · a repo this session can't commit to → the nearest repo's HANDOFF, "to send to <repo>".
 

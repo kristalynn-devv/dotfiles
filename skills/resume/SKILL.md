@@ -17,7 +17,7 @@ If a tool named here isn't available in this session, skip that step and say wha
 
 Look in this order and stop at the first hit:
 1. A HANDOFF*.md attached to this message or earlier in this chat, or still in this chat's workspace.
-2. The roots of connected folders on the user's computer and of repos in this session: HANDOFF.md or HANDOFF-*.md.
+2. The roots of connected folders on the user's computer and of repos in this session: HANDOFF.md or HANDOFF-*.md. `HANDOFF-archive.md` is not a note to resume: it holds old sections, so search it (`grep -n`) when HANDOFF.md lacks something.
 3. The user's artifacts: list them, look for titles starting with "HANDOFF —", and read the match.
 4. No note anywhere: the work probably stopped before a note was written. Find the earlier chat (a link the user gives, recent_chats, or conversation_search on the task's key words), search inside it for its last steps (conversation_search with within_conversation_id) and read there with read_conversation. Rebuild a note from it with every line marked "(unverified)", and show it to the user before acting on it.
 5. Still nothing: ask the user to attach the note or name the work. Don't rebuild from guesses.
