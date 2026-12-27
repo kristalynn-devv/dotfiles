@@ -15,6 +15,7 @@ that is not a quick question, read and follow:
 - `~/.claude/DB-ACCESS.md` — before any database connection; then the full rules and the DB map in `~/.claude/skills/db-access/SKILL.md`
 - `~/.claude/skills/build-steps/SKILL.md` — before a build step that has its own skill (tests, a hard bug, UI, review, merge conflict)
 - `~/.claude/CLAUDE.md` › Cross-repo docs — before writing into another repo
+- `~/.claude/skills/ui-rules/SKILL.md` — before changing a screen or any words a user reads
 
 The files use Claude Code's names (the `Agent` tool, hooks, `/clear`). Read each
 as this harness's own equivalent; where there is none, follow the rule's own fallback. A project's `CLAUDE.md` or

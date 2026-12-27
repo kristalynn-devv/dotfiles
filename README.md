@@ -9,7 +9,7 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `CLAUDE.md` — every global rule in one file (merged 2026-11-28), in sections: Workflow (plan versus build,
     `implement` builds, run-to-the-end lists), The dev (how the dev works and how to keep learning it), Git (the word
     "push", commit on judgment), Cross-repo docs, Working rules (numbered items); it ends with `@DB-ACCESS.md`
-  - `RULES-HISTORY.md` — the long form of the Working rules section (the why, the user's words, dates); not imported
+  - `RULES-HISTORY.md` — the long form of the rules, with the full text from before the 2026-12-27 shortening (the why, the user's words, dates); not imported
   - `DB-ACCESS.md` — gitignored (internal hosts): the always-loaded core of the DB rules; the rest is the `db-access` skill
 - `skills/` — Claude Code skills, one folder per skill (the folder name matches the `name:` in its `SKILL.md`) ·
   `sync.sh` links each one to `~/.claude/skills/<name>` · a real folder found at a link target is moved to `.backup/`,
@@ -29,6 +29,7 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `tester/` — one tester session per project: uses the running app and reports UX/UI and money faults before the user looks
   - `llm-wiki/` — Karpathy's LLM Wiki pattern; each project's wiki lives in `~/WORK/advisor/wiki/<project>/`
   - `feedback/` — run a batch of feedback to the end from the main session
+  - `ui-rules/` — the UI and wording rules (Working rules 12–12f), loaded before a screen or its words change
   - `db-access/` — gitignored (internal hosts): the full DB rules and the DB map; copy it to a new machine by hand
   - `cursor-dispatch/` — the builder for larger work while Working rules 4g says so, or on request: hand a settled build slice to Cursor's agent CLI (`cursor-agent -p`)
     in its own git worktree, then verify the result in Claude · needs `cursor-agent` (`curl https://cursor.com/install -fsS | bash`)
@@ -92,7 +93,7 @@ is optional: a missing one is named with the command to install it, and the step
 
 | What | From | Install |
 |---|---|---|
-| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `tester`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch` | `skills/` in this repo | `sync.sh` |
+| `implement`, `dispatch`, `pause`, `resume`, `advisor`, `ask-advisor`, `tester`, `llm-wiki`, `feedback`, `build-steps`, `cursor-dispatch`, `ui-rules` | `skills/` in this repo | `sync.sh` |
 | `mattpocock-skills` (wayfinder, tdd, diagnosing-bugs, code-review, research, …) | plugin | `claude plugin marketplace add anthropics/claude-plugins-official` (a fresh machine may not have it yet), then `claude plugin install mattpocock-skills@claude-plugins-official` |
 | `context7` (library docs) | plugin | `claude plugin install context7@claude-plugins-official` |
 | `impeccable` (UI structure and checks) | plugin | `claude plugin marketplace add pbakaus/impeccable && claude plugin install impeccable@impeccable` |
