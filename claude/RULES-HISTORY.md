@@ -804,3 +804,10 @@ Every project, every session, every subagent. The why of each rule, with the use
 ## Databases
 
 `DB-ACCESS.md` (imported)
+
+## 13 / 13a: no hardcode, reuse components (2026-12-28)
+
+The user, mid-work on the toll date picker (tlt-ops): «จดกฎไว้ด้วย ห้าม hardcode และพยายามใช้และทำเป็น reuse components». Every project.
+Rule 13 already banned hardcoded values, so it gained the line on repeated sizes, limits, labels and messages; 13a is new. The check
+sits in skill `implement` › `references/review.md` › Optimize, because no-hardcode had been said before. Found the same day: two toll
+screens laid out their own from/to date pair beside the shared `TollDateRange`.

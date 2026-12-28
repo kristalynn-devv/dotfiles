@@ -261,7 +261,10 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
 13. **No hardcoded values in any project file**, helper scripts, seeds and gitignored files included: hosts, ports, URLs, DB
     and container names, users, secrets, tokens, IDs, phone numbers come from env, config/constants or a parameter; read a
     value where the project defines it · test data is made at run time or from fixtures · an existing hardcode →
-    `HANDOFF.md`.
+    `HANDOFF.md` · a size, limit, label or message used in several places is one constant, token or prop.
+13a. **Reuse before building**: search for a component, composable, util or constant that already does it; close but not enough →
+    extend it with a prop, never copy its markup or logic · the same block in 2 or more places becomes one shared component, and
+    the places found with it move to it in the same work · used once → stays in its file; a project's own split rule wins.
 
 ## Money
 
