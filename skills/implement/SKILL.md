@@ -65,6 +65,8 @@ question is answered, not walked.
     without waiting for an OK. Questions → wait only if the answer changes what gets built; otherwise take the pick and say so.
   - *High-risk (4g: auth, money, migration, deleting data) or anything touching production or real data* → the card also has
     **ข้อมูลชุดไหน · จำนวนที่คาดไว้ · ห้ามแตะ**, and nothing is written until the user has confirmed it. A count that differs from the card when run → stop and ask.
+  - *Work that replaces or rebuilds something an older system does* → the card also has **ของเดิมทำยังไง**, with the source named
+    (older docs, original code, legacy data; Working rules 2, 2a) or "ไม่พบ", filled in before any option is offered.
   - One card per task, once. Follow-ups change the line that changed, not the whole card. The card goes into the builder's brief,
     and into `HANDOFF.md` when the work has one; the final report checks itself against "เสร็จเมื่อ".
   - In a run-to-the-end list nobody is asked mid-run: the cards and their questions come together before it starts; one that turns up later is picked or parked.
@@ -95,7 +97,7 @@ Can't read a gate's file → its step's rule here is the rule; a split or autopi
 
 ## §2 Safety rules while building
 
-- **The §1 task list is the scope boundary.** A file it doesn't name is out of bounds: a real problem there is written down (`HANDOFF.md`) and reported in §8, not fixed in this change. A file that genuinely blocks the work → say out loud that you're widening the scope, and why, *before* touching it.
+- **The §1 task list is the scope boundary.** A file it doesn't name is out of bounds: a bug found there is fixed too, in its own commit with its own proof, after the task's own change (`~/.claude/CLAUDE.md` › The dev, "Finish, then report once", says when not); any other problem there is written down (`HANDOFF.md`) and reported in §8, not fixed in this change. A file that genuinely blocks the work → say out loud that you're widening the scope, and why, *before* touching it.
 - **What you did not write is not yours.** Changes already in the tree, files that appear mid-task, commits you did not make — they belong to another session or a person. Don't commit, stash, revert, reformat, or tidy them. One of them blocks the work → return it (§0). The one exception is a byproduct of a command this session ran — a file a dev server, CLI, or test run generated into the tree: read it, remove it before the report, and name it in §8.
 - **Anything reaching an environment you don't solely control needs a known way back — before the first edit, not after the failure.** The exact revert command or rollback step, written down, and known to work; name it in §8 beside what changed. A dev cluster or DB the team shares counts, not just production. No way back — a one-way migration, a message already consumed, mail already sent — is not yours to decide: say so and return it (§0).
 - **Verify the target environment before testing against it.** Checked means you ran something that names the target (cluster context, namespace, host, connection string) and read the answer back; a branch name, a file you opened, or a config labelled "dev" is not checking. Checked dev → test it hard. Not verified, or only fairly sure → ask before the first smoke test. Databases: `~/dotfiles/claude/DB-ACCESS.md` and skill `db-access` first.

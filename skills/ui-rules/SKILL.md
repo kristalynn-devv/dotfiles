@@ -40,6 +40,10 @@ description: The user's rules for any UI or wording change, every project - miss
 A new layout, control, animation, font or size, and any set of options to choose from: look at how the project already does it, then
 at an official guideline or how comparable products do it (Working rules 2b), before drawing. Name the source beside each option.
 
+**Show it before building it.** A new layout or flow, or a choice of look: a clickable mock first, and wait for the pick before
+touching app code. A small fix to an existing screen skips this. When the work is done, offer the running screen to try. In a
+run-to-the-end list nobody is asked mid-run: take the pick and show it in the end report.
+
 # Look before showing
 
 Run this on screenshots of the real app before saying a screen is done, and again after every fix. In the order the user has

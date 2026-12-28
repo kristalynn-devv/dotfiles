@@ -182,6 +182,16 @@ consolidated answer" was already a rule and did not hold: since 22 Dec, of about
 and 250 not fixed or done, and 56% of the turns that asked were followed by another question. The app's box takes one question and asks for
 what is not done, so sessions reported leftovers instead of finishing. Told twice → checked by the Stop hook.
 
+**Weekly review — 2026-12-28** (five proposals → the user: "แก้ทั้งหมด แต่ข้อ 2 จุดที่เจอถ้าเป็นงานบัคแก้ได้เลย").
+- *Git, tlt-ops toll*: about 20 orders in a week to commit and merge ("commit แล้ว merge เข้า features/toll เลย", 22-28 Dec). The
+  project note said merge every time, the repo's `AGENTS.md` says wait, and this file named tlt-ops as a repo to ask in.
+- *A bug found on the way is fixed*: after "Finish, then report once" the user still had to order fixes at least six times ("แก้สองข้อที่จดไว้ด้วย",
+  "แล้วแก้ 4 ข้อด้วย", 27-28 Dec). The Stop hook read only the box and took "รอคำตอบ" as a reason; it now reads the closing message too. `implement` §2 and
+  rule 1a said to note a bug outside the task, and were changed with it. The limits (money, production, deleting data, a business rule, another
+  session's file) are Claude's reading, not the user's words.
+- *`implement` work card, "ของเดิมทำยังไง"*: asked five times, 22-24 Dec ("mssql เป็นแบบไหน", "ข้อ 56 ระบบเดิมทำยังไง"). Rules 2 and 2a existed, checked nowhere.
+- *`ui-rules`, show it before building it*: "ก่อนเปลี่ยนขอ artifact ก่อน" (25 Dec), "แก้มาให้ลองเล่นก่อน อย่าเพิ่งลงโค้ด" (26 Dec), "ขอดูจอก่อน" (27 Dec). No rule before.
+
 4i. **2026-12-27: one question, one place** (the user: "suggession ตั้งให้สามารถไม่ต้องขึ้นซ้ำ session อื่นได้หรือไม่ เพราะบางทีมี session อื่นที่ถืออยู่ก็ตอบ
 session ที่นำไปทำงานก็ตอบ" → "เพิ่มเลย"). The app wakes the session that handed work out when the worker ends its turn, and no rule said
 which of the two asks. The app has no setting for this, only the whole box on or off.

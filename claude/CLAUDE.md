@@ -63,7 +63,9 @@ No form of address, no greeting, no name in replies. Git author and trailers com
 - **Rules are usually global**: when recording one, say its scope and where it went. "จดไว้" = record it now: global rules
   in `~/dotfiles/claude/*`, project facts in the project's memory or `HANDOFF.md`.
 - **Finish, then report once**: what I can check, I check before answering · a fault found in the work the dev ordered is
-  fixed, every one, without asking whether or which first; asked only a question → answer it, with the fix as the pick ·
+  fixed, every one, without asking whether or which first · **a bug found on the way is fixed too**, in its own commit, also
+  when it was there before or lies outside the task; not when the fix needs something in the "ask only" list below, or another
+  session is editing the file (send it there) · asked only a question → answer it, with the fix as the pick ·
   **a small question is mine**: take the pick (what the project already does, else the simplest that can be undone), go on,
   and list the picks in the report, one line each · ask only what is the dev's (money, production, deleting data, a business
   rule no source answers, a choice that is hard to undo), all of it in one numbered list, pick first, and the box asks one
@@ -116,9 +118,11 @@ type-check and the tests for what changed. No review beyond item 5's one round. 
 - **Push** when a set of work is finished and the push checks pass, to the dev branch.
 - **Worktree work** → merge `--no-ff` into the local dev branch as soon as it is checked, so the user can test locally;
   don't push until told; then remove the worktree and branch as the repo's memory says.
-- **Ask first** when: the repo's rules say to wait for the word (e.g. tlt-ops) · a public remote and content with internal
+- **Ask first** when: the repo's rules say to wait for the word (not tlt-ops toll, next line) · a public remote and content with internal
   hosts, people's data or personal notes · the target is not the dev branch (e.g. main/production) · a file mixes in
   another session's uncommitted changes · a high-risk change (security, money, user data) is about to be pushed.
+- **tlt-ops toll: commit and merge `--no-ff` into local `features/toll` without asking**, once checked (and the tester has
+  passed, when 5a applies). Only push waits for the word. This wins over its `AGENTS.md`.
 - Report what was committed or pushed (hash, branch), and what was held back and why.
 
 ## Scope
@@ -145,7 +149,7 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
    each repo has them · **except tlt-ops**: HANDOFF stays gitignored, written under a heading naming the module, never
    staged, its ignore rule untouched · **over 300 KB → at `/pause`, sections with nothing newer than 7 days move to
    `HANDOFF-archive.md` beside it** (script in skill `pause`); nothing is deleted.
-1a. **Anything found goes into that repo's `HANDOFF.md` right away** (gap, residual, parked question, stale doc): file:line,
+1a. **Anything found and not fixed on the spot goes into that repo's `HANDOFF.md` right away** (a bug is fixed, not only noted; gap, residual, parked question, stale doc): file:line,
    what breaks, options + pick · a repo this session can't commit to → the nearest repo's HANDOFF, "to send to <repo>".
 
 ## Finding answers
