@@ -41,4 +41,5 @@ Decisions made: <each with the engineer's words and date>; open: <questions stil
 - It is the advisor's word, not proof: check it against the code or data before acting.
 - A follow-up on the same ask goes to the same subagent (`SendMessage` to its id); a new ask gets a new one.
 - Its questions for the user are asked here, with this session's own, in one list (Working rules 4i).
-- **File the outcome** once it is settled, in this session, by skill `advisor` §3: no one else will.
+- **File the outcome** once it is settled, in this session, by skill `advisor` §3: no one else will. The pages it found out of
+  date are corrected in the same go, checked against the project's row or doc first, without asking.

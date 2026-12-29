@@ -19,7 +19,9 @@ Read in this order before answering, only what the ask needs:
 
 1. The project's wiki, `~/WORK/advisor/wiki/<project>/`: `index.md` first, then the pages it points to. `<project>` is the
    `wiki` column of the repo's row in `~/WORK/advisor/projects.md`. Another project's wiki when the question needs it (a
-   shared DB or domain).
+   shared DB or domain). Then `python3 ~/.claude/skills/llm-wiki/wiki_stale.py <project>`: for a page you opened that it
+   lists, read those decision rows in the project before relying on the page; no `Decisions:` line → compare the page with the
+   project's docs. The project's docs and code win over the wiki; the correction goes under `จดลง wiki`.
 2. `~/WORK/advisor/HANDOFF.md` › `Advisor · <project>`: questions still open and what waits on whom. `grep` for the topic.
 3. The project repo: its CLAUDE.md, memory, HANDOFF.md, PRDs and code (Working rules 2, 2a).
 4. What none of these settle: official docs (context7, the web), Working rules 2b.

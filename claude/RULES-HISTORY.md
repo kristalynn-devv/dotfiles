@@ -821,3 +821,10 @@ The user, mid-work on the toll date picker (tlt-ops): «จดกฎไว้ด
 Rule 13 already banned hardcoded values, so it gained the line on repeated sizes, limits, labels and messages; 13a is new. The check
 sits in skill `implement` › `references/review.md` › Optimize, because no-hardcode had been said before. Found the same day: two toll
 screens laid out their own from/to date pair beside the shared `TollDateRange`.
+
+## Wikis checked against decisions (2026-12-29)
+
+The user: «แล้วมี hook หรือทำแบบไนให้ wiki up to date ตลอดเวลา» → «ทำเลย». No hook: comparing pages with the code files they cite
+flagged every page that cites one (34 of 34 and 7 of 7), as files change daily. `wiki_stale.py` in skill `llm-wiki` compares them with the
+project's decision rows instead, run by the advisor when it opens a page and weekly in `rules-review`. Pages keep the why, not progress:
+the two found stale that day were both wrong on progress.

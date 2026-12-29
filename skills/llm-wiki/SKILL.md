@@ -65,6 +65,14 @@ One source at a time unless the user asks for a batch.
 3. An answer worth keeping (comparison, analysis, a connection found) → offer to file it as `pages/analyses/<name>.md`,
    link it from related pages and `index.md`, log `## [YYYY-MM-DD] query | <question>`.
 
+### stale (pages behind the project's decisions)
+
+`python3 ~/.claude/skills/llm-wiki/wiki_stale.py <project> [--days 7]` lists pages whose cited decision rows changed after the
+page was last committed; `--days` adds new decisions no page cites and pages that say something is waiting. It costs no tokens
+and never says a page is wrong: read the row, then correct the page, or leave its text and set `ตรวจกับมติ: <YYYY-MM-DD>` under
+its title, which clears the hit. A page brought up to a decision already made needs no approval. The files that hold decisions
+are named in the wiki's `SCHEMA.md` (`Decisions: ...`, files with `| TD12 |` rows or a folder of ADR files). Code file changes are not used: they flagged every page that cites code.
+
 ### lint (health check)
 
 Report, then fix what the user approves: contradictions between pages, claims superseded by newer sources, orphan
@@ -76,6 +84,8 @@ links, pages missing from `index.md`, gaps worth a new source or question. Log `
 - `raw/` is read-only after a source lands. Pages are the agent's; the user reads them.
 - Every claim on a page traces to a source page or a raw file. Interpretations are labelled as such.
 - Never put credentials, tokens, connection strings or personal data from a source into a page; note "redacted" instead.
+- **A page keeps the why**: the decision's id and the user's words, the options not taken, the traps. Progress ("not fixed yet",
+  "waiting for the user") stays in the project's docs or HANDOFF, and the page points there; that is what goes stale first.
 - Log lines start with `## [YYYY-MM-DD] <op> |` so `grep "^## \[" wiki/log.md | tail` works.
 - Committing the wiki follows the repo it lives in (the advisor repo by default) and `~/.claude/CLAUDE.md` › Git; this skill does not commit.
 - Past a few hundred pages, `index.md` alone gets slow: suggest a local search tool (e.g. qmd) instead of building one
