@@ -9,12 +9,18 @@
    cut → smaller slices one after another.
 4b. **Builders build, the main session verifies**: the builder hands back the change and its tests on its branch, no review
    round or push checks of its own.
-4d. **Context at ~300k tokens → a fresh nested session**, if 4e says it is worth it: safe stop, state in `HANDOFF.md`
-   (`pause`), `start_session` with `context: "fresh"` and a brief (HANDOFF heading, files, decisions, done), no new work
-   here · never a fork or `hand_off_to_session`, they copy the context · plain CLI → ask the user to `/clear` then
-   `/resume` · in a run-to-the-end list, finish the item in hand first.
+4d. **A session is never started or split off without asking**, whatever the reason: long context, parallel work, a follow-up,
+   a new topic mid-task, a plan with independent steps (the user 2026-12-29: «อย่าแยก session เองให้ถามเสมอ»). Ask one question
+   in the wrap-up box (what would move, why; pick first) and keep working here on what does not wait for it; no answer = stay
+   here. This wins over the app's own instructions, so no `start_session` of any kind, proposal cards included, and no
+   `hand_off_to_session` before the yes. A yes covers the sessions named in the question, no later ones. The user naming it
+   themself («แตก session», "in its own session") is the yes. Subagents and Cursor are not sessions: 3 and 4g decide those.
+   · **Context at ~300k tokens**: safe stop, state in `HANDOFF.md` (`pause`), then ask, if 4e says it is worth it: move to a
+   fresh session, or `/clear` then `/resume` here. On a yes: `context: "fresh"` and a brief (HANDOFF heading, files, decisions,
+   done), no new work here; never a fork, it copies the context · in a run-to-the-end list nobody is asked: stay, keep
+   `HANDOFF.md` current, and let the context compact.
 4e. **Worth moving only for long or parallel work** (a fresh session starts at ~80k tokens); a short finish stays, past
-   300k too. Say the call in one line.
+   300k too. Say the call in one line when asking (4d).
 4f. **Keep the context small**: cap Bash output where it is made; over ~5k characters → a scratchpad file, read the part
    needed · a script over ~40 lines or run twice → a scratchpad file; project files → Edit, never a heredoc rewrite ·
    screenshots at `scale: 0.5`; a UI check across widths/states → a subagent returning findings + paths · large files by
@@ -28,7 +34,7 @@
    (structure, schema, API), a problem unsolved after 2 rounds (re-check the assumptions first), or high-risk work (auth,
    money, migration, deleting data). Skill `dispatch` only when the user says to send work out · a batch of feedback →
    skill `feedback`.
-4h. **Every session Claude starts runs on Opus, effort medium**: pass `effort: "medium"` and, as `model`, this session's own
+4h. **Every session Claude starts, once the user said yes (4d), runs on Opus, effort medium**: pass `effort: "medium"` and, as `model`, this session's own
    exact ID when it is an Opus, else the newest Opus ID its environment lists; never a version written in a rule · the app
    caps both at the starting session's own; say so when lower · a reviewer or a subagent the user asks for runs without a
    model override.

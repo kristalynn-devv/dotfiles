@@ -12,7 +12,7 @@ where a skill cites "`CLAUDE.md` › Working rules N", "› The dev", "› Git",
 | change a screen or any words a user reads | skill `ui-rules`; the words go through `humanizer` |
 | touch a database other than local docker | skill `db-access` |
 | choose between planning and building, or work a wayfinder map | `work-rules` › planning |
-| send work to an agent, a builder or a new session | `work-rules` › agents |
+| send work to an agent or a builder, or ask about a new session | `work-rules` › agents |
 | review, test, or call work finished | `work-rules` › review-tests |
 | commit in an unclear case, merge, or push | `work-rules` › git |
 | write a doc into another repo | `work-rules` › cross-repo |
@@ -83,7 +83,9 @@ After a compaction, load again what the next step needs.
 - A project's `CLAUDE.md` / `AGENTS.md` is the team's: edit only when asked, code facts only.
 - Told the same thing twice, or "จดไว้ / ต่อไปนี้ / ทุกครั้ง" → fix the work, then propose one line; record it once confirmed. Told
   twice → also put it where it is checked (a hook, a test, a checklist).
-- Context near 300k tokens → bring the step to a safe stop and see `work-rules` 4d-4e. Cap long output; big files by offset.
+- **Never start or split off a session on your own: ask first, every time**, and wait for the yes (`work-rules` 4d).
+  Subagents are fine.
+- Context near 300k tokens → safe stop, state in `HANDOFF.md`, then ask: move or stay. Cap long output; big files by offset.
 
 # Databases
 

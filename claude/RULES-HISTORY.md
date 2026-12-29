@@ -843,3 +843,9 @@ Push through `HEAD:refs/heads/<dev>` is allowed from a temporary merge worktree:
 because the dev branch is often checked out in another worktree. The other two: tlt-ops migrations (docker first, then CI at push, the
 user 2026-12-25) and `btn-sm` in toll tables and side dialogs (2026-12-11), brought into the files that still said otherwise. Where
 practice breaks an order of the user (AI trailers on 31 commits), the order stands.
+
+## A session is never split off without asking (2026-12-29)
+
+The user, right after having 61 side sessions deleted: «อย่าแยก session เองให้ถามเสมอ». 4d used to start a fresh session by itself at
+~300k tokens, and the app's own instructions let Claude start one or put up a card. Now one question first, every time. The
+`context-check.sh` reminder said to start one, so it was changed too. Subagents and Cursor are unchanged.
