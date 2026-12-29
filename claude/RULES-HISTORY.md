@@ -177,6 +177,11 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+5a. **2026-12-29: the tester is a subagent, not a session** (the user: "ตอนนี้เหมือนมี subagent เป็น test เอา tester ออกได้เลยไหม?" → "เปลี่ยนเลย"). The app
+refuses to start a session on a turn another session's message began, so the skill fell back to a subagent: 39 times since 23 Dec, two ways
+doing one job. The tester sessions grew to about 365-370k tokens. The test itself stays: it found a double charge at the booth on 27 Dec.
+Notes stay in each project's memory, split into a short current file and an archive.
+
 **Finish, then report once — 2026-12-27** (the user: "ยังไม่ได้ตรวจยังไม่ได้แก้ที่เจอทำไมต้องถามมาทีละนิดเพราะอะไร" → "ใส่เลย", and "ไม่อยากต้องมาคอยตอบคำถามเล็กๆน้อยที่เจอ"). "Check fully, then give one
 consolidated answer" was already a rule and did not hold: since 22 Dec, of about 1,390 wrap-ups some 370 said something was not checked
 and 250 not fixed or done, and 56% of the turns that asked were followed by another question. The app's box takes one question and asks for

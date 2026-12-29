@@ -27,7 +27,7 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `advisor/` — a session in `~/WORK/advisor` per project (`advisor-<project>`): the project's wiki and memory,
     answers, research, filing, review on request; sends no work
   - `ask-advisor/` — from a project session: bring a question, research, a review or a decision to file to the advisor
-  - `tester/` — one tester session per project: uses the running app and reports UX/UI and money faults before the user looks
+  - `tester/` — a fresh subagent that did not build the work: uses the running app and reports UX/UI and money faults before the user looks
   - `llm-wiki/` — Karpathy's LLM Wiki pattern; each project's wiki lives in `~/WORK/advisor/wiki/<project>/`
   - `feedback/` — run a batch of feedback to the end from the main session
   - `ui-rules/` — the UI and wording rules (Working rules 12–12f), loaded before a screen or its words change

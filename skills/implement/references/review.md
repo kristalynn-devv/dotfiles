@@ -23,7 +23,7 @@ Review deliberately, not repeatedly. One pass by a reader that didn't write the 
 ## Tester — UX/UI and money work
 
 `~/.claude/CLAUDE.md` › Working rules 5a. After the review's fixes and Optimize, before the user is asked to look, send
-the work to `tester-<project>` through skill `tester`. Small work (Working rules 4g) gets no tester
+the work to a fresh tester subagent through skill `tester`. Small work (Working rules 4g) gets no tester
 unless it touches money or the user asks: open the changed screen and look at it yourself. §8 names what the tester covered, or says it could not run and why.
 
 ## Optimize — one pass, then stop
