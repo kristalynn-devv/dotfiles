@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(os.environ.get("ADVISOR_ROOT", "~/WORK/advisor")).expanduser()
 ROW = re.compile(r"^\|\s*[~*]*([A-Z]{1,3}\d+)[~*]*\s*\|(.*)$", re.M)
-WAITING = re.compile(r"รอผู้ใช้|รอคำตอบ|รอบัญชี|ยังไม่ทำซ้ำ|ยังไม่แก้|ยังไม่ลงมือ|ยังรั่ว")
+WAITING = re.compile(r"รอผู้ใช้|รอคำตอบ|รอบัญชี|ยังไม่ทำซ้ำ|ยังไม่แก้|ยังไม่ลงมือ|ยังรั่ว|[Nn]ot built|Open for the|Asked back|[Ww]aiting (?:on|for)|not pushed")
 SHOW = 160
 
 
