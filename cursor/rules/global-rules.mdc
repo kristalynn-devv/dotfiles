@@ -8,13 +8,14 @@ alwaysApply: true
 The user's rules are the same files Claude Code loads: `~/dotfiles/claude/`, linked into `~/.claude/`. Before a task
 that is not a quick question, read and follow:
 
-- `~/.claude/CLAUDE.md` › The dev — how the user works; replies are in Thai
-- `~/.claude/CLAUDE.md` › Working rules — tracking work, finding answers, agents, checks, UI, code, money
-- `~/.claude/CLAUDE.md` › Git — commit, merge and push
-- `~/.claude/CLAUDE.md` › Workflow — plan versus build; every code change goes through `~/.claude/skills/implement/SKILL.md`
+- `~/.claude/CLAUDE.md` — the short core of every rule; replies are in Thai
+- `~/.claude/skills/work-rules/references/dev.md` — how the user works
+- `~/.claude/skills/work-rules/references/building.md`, `agents.md`, `review-tests.md` — tracking work, finding answers, code, money; agents; checks
+- `~/.claude/skills/work-rules/references/git.md` — commit, merge and push
+- `~/.claude/skills/work-rules/references/planning.md` — plan versus build; every code change goes through `~/.claude/skills/implement/SKILL.md`
 - `~/.claude/DB-ACCESS.md` — before any database connection; then the full rules and the DB map in `~/.claude/skills/db-access/SKILL.md`
 - `~/.claude/skills/build-steps/SKILL.md` — before a build step that has its own skill (tests, a hard bug, UI, review, merge conflict)
-- `~/.claude/CLAUDE.md` › Cross-repo docs — before writing into another repo
+- `~/.claude/skills/work-rules/references/cross-repo.md` — before writing into another repo
 - `~/.claude/skills/ui-rules/SKILL.md` — before changing a screen or any words a user reads
 
 The files use Claude Code's names (the `Agent` tool, hooks, `/clear`). Read each

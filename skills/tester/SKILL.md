@@ -58,7 +58,8 @@ Test data it may change: <local docker database, or a private one>
   - A fault outside the scope: one line under "นอกขอบเขต" in the report, not followed up.
   - The request lists more than this → test the scope and say in the report what was left out.
 - **UX/UI**, on the changed screens
-  - The states the change can affect: empty, loading, error, long text, many rows, disabled. At phone, tablet and desktop width.
+  - The states the change can affect: empty, loading, error, long text, many rows, disabled. At the widths the project supports: its own notes
+    first (tlt-ops toll has no phone layout), else phone, tablet and desktop.
   - Buttons the same size, on one row, evenly divided (12e). Picking from a list is an autocomplete (12f). No "—" (12).
   - Skill `ui-rules` › Look before showing, on the changed screens.
   - The same word for the same thing on the changed screen, its sister screens and its print-outs.

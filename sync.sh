@@ -24,6 +24,11 @@ for f in "$D"/claude/*.md; do
   link "$f" "$HOME/.claude/$(basename "$f")"
 done
 
+# 1b. Rules that load only with matching files (their `paths:` header)
+for f in "$D"/claude/rules/*.md; do
+  link "$f" "$HOME/.claude/rules/$(basename "$f")"
+done
+
 # 2. Skills: link each skills/<name>/ to ~/.claude/skills/<name>
 #    (an existing real folder there is moved to .backup/ in this repo, never deleted;
 #    left beside the link it would load as a second copy of the skill)

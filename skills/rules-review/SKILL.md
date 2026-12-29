@@ -11,7 +11,7 @@ Goal: the user says a thing once. Read-only until they confirm (the wikis in ste
    like corrections, by project. It matches words, so drop plain questions about data and one-off requests.
 2. **Group** what is left by idea, not by wording. Keep a group only when it came up twice or more, counting earlier weeks
    (`--days 60`, and the dates in the notes).
-3. **Look for the rule**: `~/.claude/CLAUDE.md`, the skills in `~/dotfiles/skills/`, the project's memory folder. Then say which it is:
+3. **Look for the rule**: `~/.claude/CLAUDE.md` and its full text in skill `work-rules`, the skills in `~/dotfiles/skills/`, the project's memory folder. Then say which it is:
    - no rule → propose one line, and where it goes;
    - a rule that was not followed → rewording it won't help: propose where it gets checked (a skill's checklist, a test, a hook);
    - a rule out of reach (a note in another folder's memory, a project moved, a line nobody loads) → propose the move;

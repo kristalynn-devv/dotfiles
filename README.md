@@ -6,9 +6,9 @@ The single source of truth for the rule files and skills Claude Code reads.
 
 - `claude/` — the source files (edit here only) · `~/.claude/CLAUDE.md` is a symlink to `claude/CLAUDE.md`, and its
   `@import`s resolve from the real path in `claude/`
-  - `CLAUDE.md` — every global rule in one file (merged 2026-11-28), in sections: Workflow (plan versus build,
-    `implement` builds, run-to-the-end lists), The dev (how the dev works and how to keep learning it), Git (the word
-    "push", commit on judgment), Cross-repo docs, Working rules (numbered items); it ends with `@DB-ACCESS.md`
+  - `CLAUDE.md` — the short core loaded every time (under 100 lines, since 2026-12-29); the full text of each rule is in
+    skill `work-rules`; it ends with `@DB-ACCESS.md`
+  - `rules/` — rules that load only when a matching file is touched (`paths:` header); `sync.sh` links them to `~/.claude/rules/`
   - `RULES-HISTORY.md` — the long form of the rules, with the full text from before the 2026-12-27 shortening (the why, the user's words, dates); not imported
   - `DB-ACCESS.md` — gitignored (internal hosts): the always-loaded core of the DB rules; the rest is the `db-access` skill
 - `skills/` — Claude Code skills, one folder per skill (the folder name matches the `name:` in its `SKILL.md`) ·
@@ -17,6 +17,7 @@ The single source of truth for the rule files and skills Claude Code reads.
   - `implement/` — the build rules for any code change (gathered from the retired leancode, 2026-11-28): plan and
     goal, proof per kind, build lean, verify, review on risk, audit, land, report; a small core with `references/` read
     at each step
+  - `work-rules/` — the full text of the global rules, one reference file per subject, read when the core says so
   - `pause/` — `/pause`: save the context, where work stopped and any open decision to `HANDOFF.md`; also checkpoints;
     `trim_handoff.py` moves old sections of a note over 300 KB to `HANDOFF-archive.md`
   - `resume/` — `/resume`: find the note, check it against reality, settle the open decision, continue
@@ -122,7 +123,8 @@ claude.ai from loading beside the ones in use.
 
 ## Adding a rule
 
-1. Rules that apply to every project go into the right section of `claude/CLAUDE.md`, not in Claude auto-memory; the
+1. Rules that apply to every project go into the matching file of `skills/work-rules/references/`, with a line in `claude/CLAUDE.md`
+   only when it is needed every time (merge or cut one there: under 100 lines), not in Claude auto-memory; the
    why goes into `claude/RULES-HISTORY.md`.
 2. Anything with internal hosts or data goes into the gitignored `claude/DB-ACCESS.md` or a gitignored skill, never
    into `CLAUDE.md` (the remote is public).

@@ -50,8 +50,8 @@ bash ~/.claude/skills/cursor-dispatch/dispatch.sh --workspace <worktree> --brief
 
 ## 5. Verify what comes back
 
-Read the full diff yourself. Read the commands and results Cursor reports instead of running the same checks again (Working rules 6); no results reported → run the light check. Screens changed → open them and run skill `ui-rules` › Look before showing: Cursor's word is not a look. Review it as the repo's workflow says (`~/.claude/CLAUDE.md` › Working rules 5: a review round only on high-risk work). Files outside the brief's list are a finding: revert them or send them back. A failure goes back to Cursor with `--resume` and the exact output, or gets fixed in the main session — say which.
+Read the full diff yourself. Read the commands and results Cursor reports instead of running the same checks again (Working rules 6); no results reported → run the light check. Screens changed → open them and run skill `ui-rules` › Look before showing: Cursor's word is not a look. Review it as the repo's workflow says (`~/.claude/CLAUDE.md` › Working rules 5: by size, ordinary work gets one separate reviewer, high-risk a reviewer and then the user). Files outside the brief's list are a finding: revert them or send them back. A failure goes back to Cursor with `--resume` and the exact output, or gets fixed in the main session — say which.
 
 ## 6. Land and clean up
 
-Commit, merge and push only when the user asked, following their git rules (one change per commit, staged by path, merged into the dev branch the way they require). Remove the worktree afterwards (`git worktree remove <path>`); keep the branch until the change is merged.
+Commit and merge once it is checked, and push, as the user's git rules say (skill `work-rules` › `references/git.md`; one change per commit, staged by path, merged into the dev branch the way they require). Remove the worktree afterwards (`git worktree remove <path>`); keep the branch until the change is merged.

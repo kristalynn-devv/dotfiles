@@ -828,3 +828,10 @@ The user: «แล้วมี hook หรือทำแบบไนให้ w
 flagged every page that cites one (34 of 34 and 7 of 7), as files change daily. `wiki_stale.py` in skill `llm-wiki` compares them with the
 project's decision rows instead, run by the advisor when it opens a page and weekly in `rules-review`. Pages keep the why, not progress:
 the two found stale that day were both wrong on progress.
+
+## Short core, full text in skill work-rules (2026-12-29)
+
+The user asked whether the whole setup was good and for simpler ways, picked «แบบ 2 แกนสั้น» (a core of at most 100 lines, details moved
+out), then «ใช้ทั้งชุด». Measured first: 279 lines against the official advice of under 200, 33 commits to the file since 8 Dec, and
+screen size and alignment still had to be repeated. The rules were moved word for word; the numbers did not change. Plugin
+task-observer was turned off the same day: loaded 86 times in 30 days, about 40 KB each, and no log of it was ever written.
