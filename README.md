@@ -24,9 +24,9 @@ The single source of truth for the rule files and skills Claude Code reads.
     (loads only when a build step needs it)
   - `dispatch/` — the project's main session slices medium to large work, starts a worker session per slice, follows,
     checks and merges
-  - `advisor/` — a session in `~/WORK/advisor` per project (`advisor-<project>`): the project's wiki and memory,
-    answers, research, filing, review on request; sends no work
-  - `ask-advisor/` — from a project session: bring a question, research, a review or a decision to file to the advisor
+  - `advisor/` — how the advisor works: a fresh read-only subagent per ask that reads the project's wiki in
+    `~/WORK/advisor` and answers; the main session files the outcome
+  - `ask-advisor/` — from a project session: start the advisor subagent for a hard decision, a stuck problem, a review or research
   - `tester/` — a fresh subagent that did not build the work: uses the running app and reports UX/UI and money faults before the user looks
   - `llm-wiki/` — Karpathy's LLM Wiki pattern; each project's wiki lives in `~/WORK/advisor/wiki/<project>/`
   - `feedback/` — run a batch of feedback to the end from the main session

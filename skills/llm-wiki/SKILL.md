@@ -19,7 +19,7 @@ user 2026-11-28 (advisor workflow, "ใช่ทั้งหมด").
 - Called from a project session: find the project's row in `projects.md` by its repo path and use that folder. A project
   not listed yet → add its row (repo, origin default, base "repo rules", wiki = repo folder name in kebab-case).
 - No advisor repo on this machine, or the repo already has its own `wiki/` folder → use `<project root>/wiki/`.
-- Writes land in the advisor repo, not the project repo; the advisor commits them (`~/.claude/CLAUDE.md` › Git).
+- Writes land in the advisor repo, not the project repo; the session that writes commits them at once, by path (skill `advisor` §3; `~/.claude/CLAUDE.md` › Git).
 
 ## Layout (per wiki)
 

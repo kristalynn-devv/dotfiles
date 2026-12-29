@@ -192,8 +192,8 @@ Every project, session and subagent. GitLab/CI facts: `~/Documents/GitLab/CLAUDE
 4g. **Who writes code.** Small = at most 2 files (tests not counted) and not high-risk → the main session. Larger or
    high-risk → **the builder: for now Cursor** (skill `cursor-dispatch`, `--model auto`; this line is that skill's standing
    ask); Cursor cannot run → a Sonnet subagent (`Agent`, `model: "sonnet"`), and say so. Switching builder = this line only.
-   The main session plans, verifies, reviews and commits. It calls **the advisor** (skill `ask-advisor`; one session per
-   project, `advisor-<project>`, repo `~/WORK/advisor`, sidebar section `advisor`) only for a hard-to-reverse decision
+   The main session plans, verifies, reviews and commits. It calls **the advisor** (skill `ask-advisor`; a fresh read-only
+   subagent that reads the project's wiki in `~/WORK/advisor`, no session of its own; this session files the outcome there) only for a hard-to-reverse decision
    (structure, schema, API), a problem unsolved after 2 rounds (re-check the assumptions first), or high-risk work (auth,
    money, migration, deleting data). Skill `dispatch` only when the user says to send work out · a batch of feedback →
    skill `feedback`.

@@ -1,61 +1,44 @@
 ---
 name: "ask-advisor"
-description: "From the project's main session, call the project's advisor session (~/WORK/advisor) only when needed: a decision that is hard to reverse (structure, schema, API), a problem not solved after two rounds, high-risk work (auth, money, migration, deleting data), a question the repo cannot answer, research, a review, or a decision to file in the wiki; and work the engineer says to send out. Use in those cases and when the engineer says to ask the advisor (ถาม advisor, ปรึกษา advisor, /ask-advisor). Not for ordinary build work: the main session builds it."
+description: "From the project's main session, ask the project's advisor (a fresh read-only subagent that reads the project's wiki in ~/WORK/advisor) only when needed: a decision that is hard to reverse (structure, schema, API), a problem not solved after two rounds, high-risk work (auth, money, migration, deleting data), a question the repo cannot answer, research, or a review; then file the outcome in the wiki. Use in those cases and when the engineer says to ask the advisor (ถาม advisor, ปรึกษา advisor, /ask-advisor). Not for ordinary build work: the main session builds it."
 ---
 
-# ask-advisor — the project session's line to the advisor
+# ask-advisor: the main session's second opinion
 
-Set by the user 2026-12-15 (brief "ปรับ workflow ให้เร็วขึ้น", `~/.claude/CLAUDE.md` › Working rules 4g): this session
-runs the build itself (small changes itself, larger ones through the builder of Working rules 4g); the advisor (its own repo, `~/WORK/advisor`, skill `advisor`) keeps the wiki and is called
-only when needed.
+`~/.claude/CLAUDE.md` › Working rules 4g. This session runs the build. The advisor is a subagent started here for one ask (the
+user 2026-12-29: «เปลี่ยนเลย»); do not look for, start or message an `advisor-<project>` session.
 
-## When to send
+## When
 
-- **A decision that is hard to reverse** — structure, schema, API (Ask: decision).
-- **A problem not solved after 2 rounds** — re-check the assumptions here first; still unclear → the advisor (Ask:
-  stuck, with the assumptions and what was tried) or the user.
-- **High-risk work** — auth, money, migration, deleting data (Ask: review, or decision before starting).
-- **A question this repo cannot answer**, research, or a decision worth keeping in the wiki (Ask: question, research,
-  file).
-- **The engineer says to send work out** (Ask: work, quoting the engineer's words).
-- Not for ordinary build work, and not for every summary.
-- Before sending, search here first (`~/.claude/CLAUDE.md` › Working rules 2a) and put what was found in the message,
-  so the advisor does not redo it.
+- **A decision that is hard to reverse**: structure, schema, API (Ask: decision).
+- **A problem not solved after 2 rounds**: re-check the assumptions here first; still unclear → Ask: stuck, with the
+  assumptions and what was tried.
+- **High-risk work**: auth, money, migration, deleting data (Ask: review, or decision before starting).
+- **A question this repo cannot answer**, or research (Ask: question, research).
+- Not for ordinary build work. Search here first (Working rules 2a) and put what was found in the brief.
+- Only something to file, nothing to ask → no advisor: file it here (skill `advisor` §3). Work the engineer says to send out →
+  skill `dispatch`, here.
 
-## Sending
+## Asking
 
-1. Find this project's advisor (one per project, the user 2026-12-10: "แยก session ต่อโปรเจค"): `<project>` = the
-   `wiki` column of this repo's row in `~/WORK/advisor/projects.md` (no row → the repo folder name in kebab-case; the
-   advisor adds the row). `mcp__ccd_session_mgmt__list_sessions` and look for a session titled `advisor-<project>`
-   whose folder is `~/WORK/advisor` and which is not archived. Found → `SendMessage` with `to` = its `local_…` id. A
-   session titled only `advisor` is not this project's advisor.
-2. None → start it: `start_session` with `initiation: "user_asked"` (the engineer's word, or this skill's standing
-   rule, sent it there), `context: "fresh"`, `cwd: "~/WORK/advisor"` (absolute path), `use_worktree: false`,
-   `title: "advisor-<project>"`, model and effort per 4h (`~/.claude/CLAUDE.md` › Working rules
-   4h), the message below as its brief, prefixed with "Load skill advisor first;
-   you are the advisor for <project>." Before the call: a bold title line and one sentence. Refused (this turn began
-   with another session's message) → `initiation: "own_initiative"` with the same brief, and tell the engineer.
-3. The message, in this shape:
+1. `Agent`, `subagent_type: "general-purpose"`, no model override, in the background. One ask per subagent; asks that do not
+   depend on each other may run at once.
+2. The brief:
 
 ```
-From: <project> session <this session's local_… id>
-Repo: <absolute repo path> · base branch <coding base branch> · current branch <branch>
-Ask: decision | stuck | review | question | research | file | work
-What: <the decision and its options, what was tried, the diff to review, or the question; the engineer's words where possible, with the date they said it>
-Work (if any): <goal; files + lines found; the exact change; UI copy; what done looks like; prototype or screenshot paths>
+You are the advisor for <project>. Read ~/.claude/skills/advisor/SKILL.md first and follow it, limits included.
+Repo: <absolute repo or worktree path> · base branch <branch> · current branch <branch>
+Ask: decision | stuck | review | question | research
+What: <the decision and its options, what was tried, the diff or plan to review, or the question; the engineer's words where possible, with the date they said it>
 Found here already: <files:lines, HANDOFF headings, what was ruled out>
 Decisions made: <each with the engineer's words and date>; open: <questions still open, numbered, pick first>
-Reply to: this session, in Thai; for work, report here only when done or blocked on the engineer
 ```
 
-4. Tell the engineer in one line what was sent, linked as [advisor-<project>](#local_<id>).
+3. Tell the engineer in one line what was asked. Do not poll; carry on with what does not depend on the answer.
 
-## After sending
+## After the answer
 
-- Do not poll. The advisor's answers and its done / blocked reports arrive as messages; relay each to the engineer in Thai, short,
-  with what is left.
-- An answer or review finding is the advisor's word, not proof: check it against the code or data before acting.
-  For work sent out, check the merge is there (`git log <base> --oneline -5`) before calling it done.
-- A follow-up on the same ask (a correction, an answer to its question) goes to the same advisor, quoting the
-  engineer's words.
-- Carry on meanwhile with what does not depend on the answer.
+- It is the advisor's word, not proof: check it against the code or data before acting.
+- A follow-up on the same ask goes to the same subagent (`SendMessage` to its id); a new ask gets a new one.
+- Its questions for the user are asked here, with this session's own, in one list (Working rules 4i).
+- **File the outcome** once it is settled, in this session, by skill `advisor` §3: no one else will.

@@ -177,6 +177,11 @@ Moved out of the Claude auto-memory of workspace `~/Documents/GitLab` on 2026-09
 reached 1.8 MB and 257 sections, too large to read whole. Sections move by age because most held words like "ยังไม่แก้", so
 done and open could not be told apart from the text.
 
+4g. **2026-12-29: the advisor is a subagent too** (the user: "แบบไหนคุมได้ง่ายกว่า", "ทั้ง tester และ advisor" → "เปลี่ยนเลย"). The user hardly ever talked to
+the advisor sessions directly, their knowledge is in the wiki, and the tlt-ops one had reached 861k tokens. Replaces "one advisor session per
+project" (2026-12-10) and work sent out through the advisor: `dispatch` runs in the session it was ordered in. The advisor only answers; the
+main session files the outcome, so two sessions do not write the same page unseen.
+
 5a. **2026-12-29: the tester is a subagent, not a session** (the user: "ตอนนี้เหมือนมี subagent เป็น test เอา tester ออกได้เลยไหม?" → "เปลี่ยนเลย"). The app
 refuses to start a session on a turn another session's message began, so the skill fell back to a subagent: 39 times since 23 Dec, two ways
 doing one job. The tester sessions grew to about 365-370k tokens. The test itself stays: it found a double charge at the booth on 27 Dec.
