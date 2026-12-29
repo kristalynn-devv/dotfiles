@@ -44,7 +44,7 @@ The single source of truth for the rule files and skills Claude Code reads.
     irreversible shell commands (moved out of leancode 2026-11-28)
   - `rules-review/` — weekly: what the user had to say again, whether a rule covers it, and one proposed line each
 - `claude/hooks/` — called from `~/.claude/settings.json` (added by hand, `install.sh` prints the lines):
-  `context-check.sh` (UserPromptSubmit) says when the context passes 300k tokens; `ui-look-check.py` (Stop) sends a turn back once when it ends on "not checked / not fixed yet" without a reason, and asks once for
+  `ui-look-check.py` (Stop) sends a turn back once when it ends on "not checked / not fixed yet" without a reason, and asks once for
   a look at changed screens before the turn ends
 - `ORDER-TEMPLATE.md` — for the user: a short form to copy when giving a new or large task (Thai); not loaded by Claude
 - `sync.sh` — links every `claude/*.md` and every `skills/<name>/` into `~/.claude/`, and `cursor/` into `~/.cursor/`

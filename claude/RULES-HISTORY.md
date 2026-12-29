@@ -844,8 +844,10 @@ because the dev branch is often checked out in another worktree. The other two: 
 user 2026-12-25) and `btn-sm` in toll tables and side dialogs (2026-12-11), brought into the files that still said otherwise. Where
 practice breaks an order of the user (AI trailers on 31 commits), the order stands.
 
-## A session is never split off without asking (2026-12-29)
+## The rules that split sessions are gone (2026-12-29)
 
-The user, right after having 61 side sessions deleted: «อย่าแยก session เองให้ถามเสมอ». 4d used to start a fresh session by itself at
-~300k tokens, and the app's own instructions let Claude start one or put up a card. Now one question first, every time. The
-`context-check.sh` reminder said to start one, so it was changed too. Subagents and Cursor are unchanged.
+The user, after having 61 side sessions deleted: «อย่าแยก session เองให้ถามเสมอ» → «ไม่ใช่เปลี่ยนกฎแต่ให้ลบกฎที่แตก session และตั้ง auto compact
+400k». Deleted: 4d (move to a fresh session at ~300k tokens), 4e (when it is worth it) and `context-check.sh`, the reminder that ran them.
+Long sessions now stay and compact: `autoCompactWindow` 400000 in
+`settings.json` (it fires about 33k below the window: ~367k measured at 400k, ~467k at 500k). One line stays in the core, never split without asking, because the app's own instructions still
+offer it. The numbers 4d and 4e are not reused.

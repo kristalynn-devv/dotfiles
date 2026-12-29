@@ -111,7 +111,7 @@ Can't read a gate's file → its step's rule here is the rule; a split or autopi
 Only files on disk and git state survive a new session. Single-sitting work needs no note; create `HANDOFF.md` (repo root, template in `references/handoff.md`; sections Goal, Steps, State, Decisions, Next action, Blockers, Found, not fixed — `pause` and `resume` find them by name) as soon as any of these is true, whichever comes first:
 
 - more than 3 steps still open, or one step you can't finish in a single go (a long build, a deploy, a review round);
-- remaining context is under 20%, or the session has been compacted once (and `~/.claude/CLAUDE.md` › Working rules 4d at ~300k tokens);
+- remaining context is under 20%, or the session has been compacted once;
 - about to start anything irreversible or long-running;
 - a rate limit, a context reset (`/clear`), or an interrupt already in sight.
 
