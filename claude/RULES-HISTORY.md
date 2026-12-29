@@ -835,3 +835,11 @@ The user asked whether the whole setup was good and for simpler ways, picked «�
 out), then «ใช้ทั้งชุด». Measured first: 279 lines against the official advice of under 200, 33 commits to the file since 8 Dec, and
 screen size and alignment still had to be repeated. The rules were moved word for word; the numbers did not change. Plugin
 task-observer was turned off the same day: loaded 86 times in 30 days, about 40 KB each, and no log of it was ever written.
+
+## Rules set to how the work is done (2026-12-29)
+
+A clean-session check found rules that disagreed. The user: «ถ้าให้นำการทำงานปัจจุบันมาวิเคราะห์แล้วทำตามนั้นได้ไหม?» → «แก้ทั้ง 3 จุด».
+Push through `HEAD:refs/heads/<dev>` is allowed from a temporary merge worktree: 13 of 29 tlt-ops push commands on 15-29 Dec did it,
+because the dev branch is often checked out in another worktree. The other two: tlt-ops migrations (docker first, then CI at push, the
+user 2026-12-25) and `btn-sm` in toll tables and side dialogs (2026-12-11), brought into the files that still said otherwise. Where
+practice breaks an order of the user (AI trailers on 31 commits), the order stands.

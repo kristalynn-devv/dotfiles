@@ -6,7 +6,9 @@
 
 - Find the dev branch in the repo (`git symbolic-ref refs/remotes/origin/HEAD` or its CLAUDE.md), don't guess.
 - On another branch → update the local dev branch, `git merge --no-ff <branch>`, `git push origin <dev>`; never
-  fast-forward, never `git push origin HEAD:<dev>`.
+  fast-forward. The local dev branch is checked out in another worktree → merge `--no-ff` in a detached temporary worktree
+  cut from the freshly fetched `origin/<dev>` (from the local dev branch when it holds commits origin lacks), push
+  `HEAD:refs/heads/<dev>` from there, remove it. `HEAD:<dev>` is for that merge only, never for a work branch's own HEAD.
 - Not committed yet → commit only this session's files (each path named, never `git add -A` / `.`), then push; "push" is
   the instruction to commit too.
 
